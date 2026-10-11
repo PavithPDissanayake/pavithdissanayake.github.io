@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pavith P. Dissanayake — Physics &amp; Astronomy · Data Analyst</title>
+<meta name="description" content="Portfolio of Pavith P. Dissanayake — BSc Physics & Astronomy graduate, data analyst, aspiring researcher in astronomy and astrophysics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060608; --bg2:#08080b; --panel:#0e0e12; --panel2:#101017;
+    --line:#1c1c22; --line2:#2a2a32;
+    --txt:#d6d9de; --sub:#8f949d; --silver:#c7cbd1;
+    --orange:#ff5c1a; --hd:64px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{background:var(--bg);color:var(--txt);font-family:'Archivo',sans-serif;font-size:15px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--orange);color:#000}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:#0a0a0e}
+  ::-webkit-scrollbar-thumb{background:#26262e;border:2px solid #0a0a0e}
+  ::-webkit-scrollbar-thumb:hover{background:var(--orange)}
+  :focus-visible{outline:1px solid var(--orange);outline-offset:3px}
+  a{color:inherit}
+  .mono{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  [data-icon]{display:inline-flex;width:16px;height:16px;flex:none}
+  [data-icon] svg{width:100%;height:100%}
+
+  /* ---------- fixed texture layers ---------- */
+  .sf{position:fixed;inset:0;pointer-events:none;z-index:0;background-repeat:repeat}
+  #sf1{opacity:.5}#sf2{opacity:.35}
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:95;opacity:.07;background-repeat:repeat;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+  main,footer{position:relative;z-index:1}
+
+  /* ---------- header ---------- */
+  #topbar{position:fixed;top:0;left:0;right:0;height:var(--hd);z-index:100;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 24px;background:rgba(6,6,8,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+  .bmark{width:30px;height:30px;border:1px solid var(--orange);color:var(--orange);display:grid;place-items:center;font-weight:800;font-size:12px;letter-spacing:.05em;font-variation-settings:'wdth' 120;flex:none}
+  .btxt{color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mainnav{display:flex;gap:26px}
+  .mainnav a{text-decoration:none;color:var(--sub);transition:color .2s;position:relative;padding:4px 0}
+  .mainnav a .nn{color:var(--orange);margin-right:5px;opacity:.75}
+  .mainnav a:hover{color:var(--txt)}
+  .mainnav a.on{color:var(--txt)}
+  .mainnav a.on::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--orange)}
+  #burger{display:none;background:none;border:1px solid var(--line2);color:var(--silver);width:38px;height:38px;align-items:center;justify-content:center;cursor:pointer}
+  #burger [data-icon]{width:18px;height:18px}
+  #burger .mx{display:none}
+  body.menu-open #burger .mx{display:inline-flex}
+  body.menu-open #burger .mm{display:none}
+  body.menu-open{overflow:hidden}
+  .progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--orange);transform:scaleX(0);transform-origin:left;z-index:2}
+
+  #menu{position:fixed;inset:0;z-index:99;background:rgba(5,5,7,.96);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;padding:40px 28px;opacity:0;pointer-events:none;transition:opacity .3s}
+  body.menu-open #menu{opacity:1;pointer-events:auto}
+  .mlink{display:flex;align-items:baseline;gap:16px;text-decoration:none;color:var(--txt);font-weight:800;font-variation-settings:'wdth' 120;font-size:clamp(2rem,9vw,3.4rem);text-transform:uppercase;line-height:1.25;border-bottom:1px solid var(--line);padding:10px 0}
+  .mlink .mono{color:var(--orange)}
+  .mfoot{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;color:var(--sub)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;cursor:crosshair;border-bottom:1px solid var(--line)}
+  #reel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .hero-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,6,8,.86) 0%,rgba(6,6,8,.5) 40%,rgba(6,6,8,0) 68%),linear-gradient(0deg,rgba(6,6,8,.85),rgba(6,6,8,0) 34%)}
+  .hero-inner{width:100%;max-width:1240px;margin:0 auto;padding:120px 28px 122px;position:relative}
+  @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  .hero-inner>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards}
+  .hero-inner>*:nth-child(1){animation-delay:.15s}
+  .hero-inner>*:nth-child(2){animation-delay:.28s}
+  .hero-inner>*:nth-child(3){animation-delay:.42s}
+  .hero-inner>*:nth-child(4){animation-delay:.54s}
+  .hero-inner>*:nth-child(5){animation-delay:.68s}
+  .eyebrow{color:var(--orange);display:flex;align-items:center;gap:10px}
+  .eyebrow .sq{width:8px;height:8px;background:var(--orange);display:inline-block}
+  .name{font-weight:900;font-variation-settings:'wdth' 125;text-transform:uppercase;line-height:.9;letter-spacing:-.015em;font-size:clamp(2.6rem,9.5vw,7.8rem);margin-top:18px}
+  .name .outline{color:transparent;-webkit-text-stroke:1.5px var(--silver)}
+  @supports not (-webkit-text-stroke:1px #fff){.name .outline{color:var(--silver)}}
+  .name .outline i{font-style:normal;color:var(--orange);-webkit-text-stroke:0}
+  .role{color:var(--silver);border-left:2px solid var(--orange);padding-left:12px;margin:20px 0 14px}
+  .intro{max-width:58ch;color:#b4b9c1;font-size:15.5px}
+  .hero-cta-row{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:30px}
+  .socials{display:flex;gap:10px;flex-wrap:wrap}
+  .ibtn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 16px;border:1px solid var(--line2);background:rgba(10,10,14,.55);color:var(--silver);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;cursor:pointer;text-decoration:none;transition:all .25s}
+  .ibtn:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-2px)}
+  .cta{position:relative;display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#0b0604;font-weight:700;font-size:12px;letter-spacing:.12em;padding:0 22px;height:46px;text-decoration:none;border:1px solid var(--orange);cursor:pointer;font-family:'Archivo',sans-serif;text-transform:uppercase;transition:background .25s}
+  .cta:hover{background:#ff7137}
+  .cta::after{content:'';position:absolute;inset:-1px;border:1px solid var(--orange);animation:ring 2.8s cubic-bezier(.2,.6,.35,1) infinite;pointer-events:none}
+  @keyframes ring{0%{transform:scale(1);opacity:.8}75%,100%{transform:scale(1.18);opacity:0}}
+
+  .hud{position:absolute;inset:0;pointer-events:none;color:var(--sub)}
+  .hud>div{position:absolute}
+  .hud-tl{top:82px;left:34px;display:flex;align-items:center}
+  .hud-tr{top:82px;right:34px}
+  .hud-br{bottom:82px;right:34px;color:var(--silver)}
+  .hud-side{right:14px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;letter-spacing:.22em;color:#4a4f58}
+  .rec{width:7px;height:7px;background:var(--orange);border-radius:50%;display:inline-block;margin-right:9px;animation:blink 1.6s steps(2) infinite;vertical-align:1px}
+  @keyframes blink{50%{opacity:.15}}
+  .mark{position:absolute;font-family:'Space Mono',monospace;color:#3a3a44;font-size:14px}
+  .m1{top:80px;left:12px}.m2{top:80px;right:12px}.m3{bottom:80px;left:12px}.m4{bottom:80px;right:12px}
+
+  .hero-foot{position:absolute;left:0;right:0;bottom:0;height:56px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 28px;background:rgba(6,6,8,.55);backdrop-filter:blur(6px)}
+  .coords{color:var(--sub)}
+  .sndbtn{display:inline-flex;align-items:center;gap:10px;background:none;border:1px solid var(--line2);color:var(--sub);padding:8px 14px;cursor:pointer;transition:all .25s;pointer-events:auto}
+  .sndbtn:hover{color:var(--orange);border-color:var(--orange)}
+  .sndbtn .i-on{display:none}
+  .sndbtn.on .i-on{display:inline-flex}
+  .sndbtn.on .i-off{display:none}
+  .sndbtn.on{color:var(--orange);border-color:var(--orange)}
+  .scrolldn{color:var(--sub);display:flex;align-items:center;gap:12px}
+  .sline{width:34px;height:1px;background:var(--line2);position:relative;overflow:hidden;display:inline-block}
+  .sline::after{content:'';position:absolute;left:0;top:0;height:100%;width:40%;background:var(--orange);animation:scanline 2s linear infinite}
+  @keyframes scanline{from{left:-40%}to{left:100%}}
+
+  /* ---------- marquee ---------- */
+  .marquee{border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:13px 0}
+  .mq{display:flex;width:max-content;animation:mq 34s linear infinite}
+  .marquee:hover .mq{animation-play-state:paused}
+  .mq-set{display:flex;align-items:center;flex:none}
+  .mq-set span{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--sub);white-space:nowrap}
+  .mq-set i{font-style:normal;color:var(--orange);padding:0 24px}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  .sec{position:relative;border-top:1px solid var(--line)}
+  .sec.alt{background:var(--bg2)}
+  .sec-tab{position:absolute;top:0;left:28px;transform:translateY(-50%);background:var(--bg);border:1px solid var(--line);border-top-color:var(--line);padding:5px 14px;color:var(--orange);z-index:3}
+  .sec.alt .sec-tab{background:var(--bg2)}
+  .wrap{max-width:1240px;margin:0 auto;padding:76px 28px 92px}
+  .shead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:46px}
+  .shead .eyebrow{margin-bottom:14px}
+  .big{font-weight:800;font-variation-settings:'wdth' 122;text-transform:uppercase;line-height:.95;letter-spacing:-.01em;font-size:clamp(2.3rem,5.4vw,4.3rem)}
+  .snote{color:var(--sub);text-align:right;max-width:300px;line-height:1.8}
+
+  [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.16,.68,.3,1) var(--d,0ms)}
+  [data-reveal].in{opacity:1;transform:none}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:5fr 7fr;gap:52px;align-items:start}
+  .pframe{position:relative;border:1px solid var(--line2);padding:12px;background:var(--panel)}
+  .pframe img{display:block;width:100%;filter:grayscale(1) contrast(1.08) brightness(.85);transition:filter .5s}
+  .pframe:hover img{filter:grayscale(.25) contrast(1.05) brightness(.95)}
+  .pcorner{position:absolute;width:14px;height:14px;border:2px solid var(--orange);transition:all .3s}
+  .c1{top:-2px;left:-2px;border-right:0;border-bottom:0}.c2{top:-2px;right:-2px;border-left:0;border-bottom:0}
+  .c3{bottom:-2px;left:-2px;border-right:0;border-top:0}.c4{bottom:-2px;right:-2px;border-left:0;border-top:0}
+  .pframe:hover .c1{top:-7px;left:-7px}.pframe:hover .c2{top:-7px;right:-7px}
+  .pframe:hover .c3{bottom:-7px;left:-7px}.pframe:hover .c4{bottom:-7px;right:-7px}
+  .pcap{display:block;margin-top:10px;color:var(--sub)}
+  .abody p{margin-bottom:16px;color:#b4b9c1;max-width:62ch}
+  .specs{margin-top:30px}
+  .spec{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+  .spec dt{color:var(--sub)}
+  .spec dd{color:var(--txt);font-size:14px}
+  .spec dd.st{color:var(--orange);display:flex;align-items:center;gap:10px}
+  .pulse-dot{width:8px;height:8px;background:var(--orange);border-radius:50%;display:inline-block;animation:blink 1.8s steps(2) infinite;flex:none}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line2);margin-top:64px;background:rgba(10,10,14,.4)}
+  .stat{padding:24px 22px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0}
+  .stat .num{display:block;font-weight:800;font-variation-settings:'wdth' 118;font-size:clamp(2rem,3.4vw,2.9rem);line-height:1;color:var(--silver)}
+  .stat:first-child .num{color:var(--orange)}
+  .stat .lbl{display:block;margin-top:10px;color:var(--sub)}
+
+  /* ---------- experience ---------- */
+  .xgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+  .span7{grid-column:span 7}.span5{grid-column:span 5}
+  .flip{position:relative;perspective:1500px;min-height:330px}
+  .flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.75,.25,1)}
+  @media(hover:hover){.flip:hover .flip-inner{transform:rotateY(180deg)}}
+  .flip.flipped .flip-inner{transform:rotateY(180deg)}
+  .flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line2);background:var(--panel);padding:22px 24px;display:flex;flex-direction:column;overflow:hidden}
+  .flip-back{transform:rotateY(180deg);background:var(--panel2);border-top:2px solid var(--orange);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.014) 0 1px,transparent 1px 7px)}
+  .fc-top{display:flex;justify-content:space-between;color:var(--sub)}
+  .fc-top .idx{color:var(--orange)}
+  .flip h3{font-weight:800;font-variation-settings:'wdth' 116;text-transform:uppercase;font-size:22px;margin-top:14px;line-height:1.05}
+  .org{color:var(--sub);margin:7px 0 14px;font-size:10px}
+  .flip-front p{color:#a9aeb5;font-size:13.5px}
+  .fc-foot{margin-top:auto;display:flex;align-items:center;gap:8px;color:#5b606a;padding-top:16px}
+  .fc-foot [data-icon]{width:13px;height:13px}
+  .ghost{position:absolute;top:2px;right:12px;font-weight:900;font-variation-settings:'wdth' 125;font-size:82px;line-height:1.2;color:transparent;-webkit-text-stroke:1px #26262e;pointer-events:none}
+  .fb-head{color:var(--orange);margin-bottom:8px}
+  .flip-back ul{list-style:none}
+  .flip-back li{font-size:12.5px;color:#b9bec6;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .flip-back li::before{content:'— ';color:var(--orange)}
+  .sig{margin-top:auto;padding-top:14px;border-top:1px solid var(--line2)}
+  .sig .lbl{color:var(--orange);margin-bottom:7px}
+  .sig p{font-size:12.5px;color:var(--silver)}
+
+  .man-title{border:1px solid var(--line2);border-bottom:0;background:var(--panel);padding:12px 18px;color:var(--sub);margin-top:52px;display:flex;justify-content:space-between}
+  .man-title b{color:var(--orange);font-weight:400}
+  .manifest-head,.mrow{display:grid;grid-template-columns:84px 1.4fr 1fr 76px;align-items:center}
+  .manifest-head{background:var(--panel2);border:1px solid var(--line2);border-bottom:1px solid var(--line2);color:var(--sub);padding:0}
+  .manifest-head span,.mrow span{padding:12px 18px}
+  .mrow{border:1px solid var(--line);border-top:0;background:rgba(10,10,14,.35);transition:all .2s}
+  .mrow:hover{background:#101017;box-shadow:inset 3px 0 0 var(--orange)}
+  .mrow .code{color:var(--orange)}
+  .mrow .cred{color:var(--txt);font-size:14px;font-family:'Archivo',sans-serif;letter-spacing:0;text-transform:none}
+  .mrow .iss,.mrow .yr{color:var(--sub)}
+  .cvlink{width:100%;border:1px solid var(--line2);border-top:0;background:var(--panel);color:var(--silver);padding:15px 18px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:all .25s;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .cvlink [data-icon]{width:14px;height:14px}
+  .cvlink .end{margin-left:auto}
+  .cvlink:hover{color:var(--orange);border-color:var(--orange)}
+
+  /* ---------- projects ---------- */
+  .tabs{display:flex;gap:2px;border-bottom:1px solid var(--line2);margin-bottom:30px;flex-wrap:wrap}
+  .tab{background:none;border:none;color:var(--sub);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:13px 18px;cursor:pointer;position:relative;transition:color .2s}
+  .tab:hover{color:var(--txt)}
+  .tab .n{opacity:.55;margin-left:6px}
+  .tab.on{color:var(--orange)}
+  .tab.on::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--orange)}
+  .cviewport{overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+  .cviewport.dragging{cursor:grabbing}
+  .ctrack{display:flex;gap:16px;will-change:transform;position:relative;transition:opacity .18s}
+  .pcard{flex:0 0 auto;width:min(var(--w,460px),84vw);border:1px solid var(--line2);background:var(--panel);padding:20px 22px 18px;display:flex;flex-direction:column;gap:13px;transition:transform .25s,border-color .25s}
+  .pcard:hover{transform:translateY(-3px);border-color:#3d3d48}
+  .pc-h{display:flex;justify-content:space-between;align-items:center}
+  .pid{color:var(--orange)}
+  .tag{color:var(--sub);border:1px solid var(--line2);padding:3px 8px;font-size:9px}
+  .pcard h3{font-weight:800;font-variation-settings:'wdth' 118;text-transform:uppercase;font-size:20px;letter-spacing:.01em}
+  .fig{border:1px solid var(--line);background:#0a0a0f;padding:10px}
+  .figsvg{width:100%;height:auto;display:block}
+  .pcard .desc{font-size:13px;color:#a9aeb5;line-height:1.5;flex:1}
+  .pc-f{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--sub);border-top:1px solid var(--line);padding-top:13px}
+  .pc-f .met{color:var(--orange)}
+  .plink{margin-left:auto;width:34px;height:34px;border:1px solid var(--line2);display:inline-flex;align-items:center;justify-content:center;color:var(--silver);transition:all .25s}
+  .plink:hover{border-color:var(--orange);color:var(--orange)}
+  .plink [data-icon]{width:15px;height:15px}
+  .cctrl{display:flex;align-items:center;gap:16px;margin-top:26px}
+  .navbtn{width:42px;height:42px;border:1px solid var(--line2);background:none;color:var(--silver);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s}
+  .navbtn:hover{border-color:var(--orange);color:var(--orange)}
+  .cprog{flex:1;height:1px;background:var(--line2);position:relative}
+  #cbar{position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--orange);transition:width .1s linear}
+  .cidx{color:var(--sub);white-space:nowrap}
+
+  /* ---------- contact ---------- */
+  .cgrid{display:grid;grid-template-columns:7fr 5fr;gap:52px;align-items:start}
+  .bigmail{display:inline-flex;align-items:center;gap:16px;font-weight:700;font-variation-settings:'wdth' 110;font-size:clamp(1.05rem,2.6vw,1.8rem);text-decoration:none;color:var(--silver);border-bottom:1px solid var(--line2);padding-bottom:12px;transition:color .25s,border-color .25s;word-break:break-all}
+  .bigmail:hover{color:var(--orange);border-color:var(--orange)}
+  .bigmail [data-icon]{width:22px;height:22px;transition:transform .25s;flex:none}
+  .bigmail:hover [data-icon]{transform:translate(3px,-3px)}
+  .crows{margin-top:38px;border-bottom:1px solid var(--line)}
+  .crow{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:18px;padding:18px 8px;border-top:1px solid var(--line);text-decoration:none;transition:all .25s;background:none;border-left:0;border-right:0;border-bottom:0;cursor:pointer;font-family:inherit;text-align:left;width:100%}
+  .crow .ico{width:46px;height:46px;border:1px solid var(--line2);display:grid;place-items:center;color:var(--silver);transition:all .25s}
+  .crow .ico [data-icon]{width:19px;height:19px}
+  .cmid{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .clab{color:var(--sub)}
+  .cval{font-size:15px;color:var(--txt);word-break:break-all}
+  .carr{color:var(--sub);transition:all .25s}
+  .crow:hover{background:#0c0c12;padding-left:20px}
+  .crow:hover .ico{border-color:var(--orange);color:var(--orange)}
+  .crow:hover .carr{color:var(--orange);transform:translate(2px,-2px)}
+  .cmeta{border:1px solid var(--line2);background:rgba(10,10,14,.4);padding:10px 26px}
+  .meta-row{display:grid;grid-template-columns:112px 1fr;gap:16px;padding:15px 0;border-top:1px solid var(--line)}
+  .meta-row:first-child{border-top:0}
+  .meta-row .k{color:var(--sub)}
+  .meta-row .v{font-size:14px;color:var(--txt);display:flex;align-items:center;gap:10px}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);background:var(--bg)}
+  .frow{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:22px 28px;max-width:1240px;margin:0 auto;color:var(--sub)}
+  .frow a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:color .2s}
+  .frow a:hover{color:var(--orange)}
+
+  /* ---------- dockbar ---------- */
+  .dockbar{position:fixed;left:0;right:0;bottom:0;z-index:110;display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;padding:0 20px env(safe-area-inset-bottom);background:rgba(8,8,11,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line2);transform:translateY(110%);transition:transform .55s cubic-bezier(.22,1.45,.36,1)}
+  .dockbar.on{transform:translateY(0)}
+  .dstat{display:flex;align-items:center;gap:12px;color:var(--silver)}
+  .dact{display:flex;align-items:center;gap:8px}
+  .dico{width:40px;height:40px;border:1px solid var(--line2);display:inline-flex;align-items:center;justify-content:center;color:var(--silver);transition:all .25s}
+  .dico:hover{border-color:var(--orange);color:var(--orange)}
+  .dico [data-icon]{width:17px;height:17px}
+  .cta.small{height:40px;padding:0 18px;font-size:11px}
+
+  #toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,16px);opacity:0;transition:.35s;z-index:150;background:#0d0d12;border:1px solid var(--line2);border-left:2px solid var(--orange);padding:13px 18px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;pointer-events:none;color:var(--txt);max-width:calc(100vw - 40px);text-align:center}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- CV MODAL ---------- */
+  body.cv-open{overflow:hidden}
+  .cvwrap{position:fixed;inset:0;z-index:140;display:grid;place-items:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+  .cvwrap.open{opacity:1;visibility:visible;transition:opacity .35s ease}
+  .cvbackdrop{position:absolute;inset:0;background:rgba(3,3,5,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .cvpanel{position:relative;width:min(940px,100%);max-height:min(90vh,940px);display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line2);border-top:2px solid var(--orange);box-shadow:0 40px 120px rgba(0,0,0,.65);transform:translateY(28px) scale(.985);transition:transform .5s cubic-bezier(.2,.85,.25,1)}
+  .cvwrap.open .cvpanel{transform:none}
+  .cvhead{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 22px;border-bottom:1px solid var(--line2);background:var(--panel);flex:none}
+  .cvkicker{color:var(--orange);margin-bottom:6px;display:flex;align-items:center}
+  .cvhead h2{font-weight:900;font-variation-settings:'wdth' 122;text-transform:uppercase;font-size:clamp(1.15rem,2.8vw,1.7rem);line-height:1}
+  .cvsub{color:var(--sub);margin-top:6px}
+  .cvhact{display:flex;gap:10px;align-items:center;flex:none}
+  .cvprint{height:44px;padding:0 16px;background:none;border:1px solid var(--line2);color:var(--silver);cursor:pointer;transition:all .25s;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .cvprint:hover{border-color:var(--orange);color:var(--orange)}
+  .cvx{width:44px;height:44px;border:1px solid var(--line2);background:none;color:var(--silver);cursor:pointer;display:grid;place-items:center;transition:all .3s}
+  .cvx:hover{border-color:var(--orange);color:var(--orange);transform:rotate(90deg)}
+  .cvx [data-icon]{width:18px;height:18px}
+  .cvbody{overflow-y:auto;overscroll-behavior:contain;padding:6px 26px 26px;flex:1;scrollbar-width:thin;scrollbar-color:#26262e #0a0a0e}
+  .cvbody::-webkit-scrollbar{width:8px}
+  .cvbody::-webkit-scrollbar-track{background:#0a0a0e}
+  .cvbody::-webkit-scrollbar-thumb{background:#26262e}
+  .cvbody::-webkit-scrollbar-thumb:hover{background:var(--orange)}
+  .cvsec{display:grid;grid-template-columns:172px 1fr;gap:8px 26px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .cvsec:last-child{border-bottom:0}
+  .cvsec-h{grid-column:1;color:var(--sub);display:flex;gap:10px;align-items:baseline}
+  .cvsec-h .n{color:var(--orange)}
+  .cvc{grid-column:2;min-width:0}
+  .cvc p{color:#b4b9c1;font-size:14px;max-width:66ch}
+  .cvc p+p{margin-top:10px}
+  .cvc p b{color:var(--orange);font-weight:600}
+  .event{margin-bottom:16px}
+  .event:last-child{margin-bottom:0}
+  .event h4{font-weight:800;font-variation-settings:'wdth' 114;text-transform:uppercase;font-size:15.5px;line-height:1.2;color:var(--txt)}
+  .event .meta{color:var(--sub);margin:4px 0 7px;font-size:10px;line-height:1.7}
+  .event p{font-size:13.5px;color:#b4b9c1}
+  .cvlist{list-style:none}
+  .cvlist li{font-size:13px;color:#b9bec6;padding:5px 0;border-bottom:1px dashed var(--line)}
+  .cvlist li::before{content:'— ';color:var(--orange)}
+  .cvrow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13.5px;color:var(--txt)}
+  .cvrow:last-child{border-bottom:0}
+  .cvrow .iss{color:var(--sub);white-space:nowrap;font-size:10px;text-align:right}
+  .cvtags{display:flex;flex-wrap:wrap;gap:8px}
+  .cvtag{border:1px solid var(--line2);padding:5px 11px;font-size:12.5px;color:var(--silver);background:rgba(255,255,255,.02)}
+  .cvsk{display:grid;grid-template-columns:150px 1fr;gap:6px 18px;align-items:start;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .cvsk:last-child{border-bottom:0}
+  .cvsk .k{color:var(--sub);padding-top:6px}
+  .lnks{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .lnks a{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);padding:6px 11px;text-decoration:none;color:var(--silver);font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.12em;transition:all .25s}
+  .lnks a:hover{border-color:var(--orange);color:var(--orange)}
+  .lnks a [data-icon]{width:11px;height:11px}
+  .lnk-note{color:#5b606a;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.12em;align-self:center}
+  .lang{display:grid;grid-template-columns:120px 1fr auto;align-items:center;gap:16px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .lang:last-child{border-bottom:0}
+  .lang .nm{font-size:13.5px;color:var(--txt)}
+  .notches{display:flex;gap:4px}
+  .notch{width:24px;height:6px;background:var(--line2)}
+  .notch.on{background:var(--orange)}
+  .lang .lv{color:var(--sub)}
+  .refs{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+  .ref{padding:12px 0;border-bottom:1px dashed var(--line)}
+  .ref h5{font-size:14px;font-weight:700;color:var(--txt)}
+  .ref .r{color:var(--sub);font-size:11.5px;margin:3px 0 7px;line-height:1.6}
+  .ref a{display:flex;align-items:center;gap:8px;color:var(--silver);font-size:12.5px;text-decoration:none;transition:color .2s;padding:2px 0;word-break:break-all}
+  .ref a:hover{color:var(--orange)}
+  .ref a [data-icon]{width:12px;height:12px;color:var(--orange)}
+  .cvcontact{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+  .cvc-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13px;color:var(--silver);text-decoration:none;min-width:0}
+  .cvc-row:hover .t{color:var(--orange)}
+  .cvc-row [data-icon]{width:15px;height:15px;color:var(--orange);flex:none}
+  .cvc-row .t{word-break:break-all;transition:color .2s}
+  .cvc-row .k{color:var(--sub);flex:none}
+  .cvcopy{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line2);color:var(--silver);padding:5px 9px;cursor:pointer;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.12em;transition:all .25s;flex:none}
+  .cvcopy:hover{border-color:var(--orange);color:var(--orange)}
+  .cvcopy [data-icon]{width:11px;height:11px;color:currentColor}
+  .cvnote{grid-column:1/-1;color:#5b606a;font-size:10px;padding-top:10px}
+  .cvfoot{display:flex;justify-content:space-between;gap:14px;padding:12px 22px;border-top:1px solid var(--line2);color:var(--sub);flex:none;background:var(--panel)}
+
+  /* ---------- print: only the CV, on white ---------- */
+  @media print{
+    html.printing-cv{background:#fff}
+    html.printing-cv body>*:not(#cvModal){display:none!important}
+    html.printing-cv body{background:#fff!important;overflow:visible!important;color:#111}
+    html.printing-cv .cvwrap{position:static!important;opacity:1!important;visibility:visible!important;padding:0;display:block;transition:none}
+    html.printing-cv .cvbackdrop{display:none!important}
+    html.printing-cv .cvpanel{width:100%;max-width:100%;max-height:none;border:0;box-shadow:none;transform:none;background:#fff!important}
+    html.printing-cv .cvhead{background:#fff!important;border-bottom:2px solid #111}
+    html.printing-cv .cvprint,html.printing-cv .cvx,html.printing-cv .cvfoot{display:none!important}
+    html.printing-cv .cvbody{overflow:visible!important;padding:0}
+    html.printing-cv .cvpanel *{background:transparent!important;color:#111!important;border-color:#ccc!important}
+    html.printing-cv .cvkicker,html.printing-cv .cvsec-h .n,html.printing-cv .event h4{color:#c2410c!important}
+    html.printing-cv .cvtag{border:1px solid #bbb!important}
+    html.printing-cv .notch{border:1px solid #999;background:#fff!important}
+    html.printing-cv .notch.on{background:#c2410c!important}
+    html.printing-cv .cvsec{break-inside:avoid}
+  }
+
+  /* ---------- responsive ---------- */
+  @media(max-width:1100px){.hud-side,.mark{display:none}}
+  @media(max-width:900px){
+    .mainnav{display:none}#burger{display:inline-flex}
+    .xgrid .span7,.xgrid .span5{grid-column:span 12}
+    .about-grid,.cgrid{grid-template-columns:1fr;gap:40px}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){border-left:0}.stat{border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:0}
+    .shead{flex-direction:column;align-items:flex-start}.snote{text-align:left}
+    .coords,.hud-tl{display:none}
+    .spec{grid-template-columns:112px 1fr}
+    .flip{min-height:360px}
+    .cvsec{grid-template-columns:1fr;gap:4px;padding:18px 0}
+    .cvc{grid-column:1}
+    .cvsub{display:none}
+  }
+  @media(max-width:700px){
+    .manifest-head,.mrow{grid-template-columns:60px 1fr 58px}
+    .mi{display:none}
+    .mrow .cred{font-size:12.5px}
+    .dstat{display:none}
+    .hero-cta-row{flex-direction:column;align-items:flex-start}
+    .btxt{display:none}
+    .refs,.cvcontact{grid-template-columns:1fr}
+    .cvhead{padding:14px 16px}
+    .cvbody{padding:4px 16px 20px}
+    .cvprint span{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .mq,.cta::after,.rec,.sline::after,.pulse-dot{animation:none!important}
+    [data-reveal]{transition:none;opacity:1;transform:none}
+    .hero-inner>*{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="sf" id="sf1"></div>
+<div class="sf" id="sf2"></div>
+<div class="grain" id="grain"></div>
+
+<header id="topbar">
+  <a class="brand" href="#home" aria-label="Back to top">
+    <span class="bmark">PD</span>
+    <span class="btxt mono">PAVITH P. DISSANAYAKE — PHYSICS &amp; ASTRONOMY</span>
+  </a>
+  <nav class="mainnav mono" aria-label="Primary">
+    <a href="#about" data-nav="about"><span class="nn">01</span>ABOUT</a>
+    <a href="#experience" data-nav="experience"><span class="nn">02</span>EXPERIENCE</a>
+    <a href="#projects" data-nav="projects"><span class="nn">03</span>PROJECTS</a>
+    <a href="#contact" data-nav="contact"><span class="nn">04</span>CONTACT</a>
+  </nav>
+  <button id="burger" aria-label="Toggle menu"><i data-icon="menu" class="mm"></i><i data-icon="x" class="mx"></i></button>
+  <span class="progress" id="prog"></span>
+</header>
+
+<div id="menu">
+  <nav aria-label="Mobile">
+    <a class="mlink" href="#about"><span class="mono">01</span>ABOUT</a>
+    <a class="mlink" href="#experience"><span class="mono">02</span>EXPERIENCE</a>
+    <a class="mlink" href="#projects"><span class="mono">03</span>PROJECTS</a>
+    <a class="mlink" href="#contact"><span class="mono">04</span>CONTACT</a>
+  </nav>
+  <div class="mfoot mono">
+    <a class="ibtn" href="https://github.com/PavithPDissanayake" target="_blank" rel="noopener"><i data-icon="gh"></i>GITHUB</a>
+    <a class="ibtn" href="https://www.linkedin.com/in/pavith-dissanayake-354120203" target="_blank" rel="noopener"><i data-icon="li"></i>LINKEDIN</a>
+    <button class="ibtn" id="cvBtnM"><i data-icon="eye"></i>VIEW CV</button>
+    <span>PAVITHDISSANAYAKE@GMAIL.COM</span>
+  </div>
+</div>
+
+<main>
+  <!-- ============ HERO / REEL ============ -->
+  <section id="home" class="hero">
+    <canvas id="reel" aria-hidden="true"></canvas>
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="hud mono" aria-hidden="true">
+      <div class="hud-tl"><span class="rec"></span>REEL_001 — ORBITAL_SIM</div>
+      <div class="hud-tr">SLOW-MO 0.25× · <span id="fps">60</span> FPS</div>
+      <div class="hud-br" id="tc">T+00:00.0</div>
+      <div class="hud-side">RENDERED LIVE IN CANVAS — NO VIDEO FILE — CLICK REEL FOR AUDIO</div>
+      <span class="mark m1">+</span><span class="mark m2">+</span>
+      <span class="mark m3">+</span><span class="mark m4">+</span>
+    </div>
+
+    <div class="hero-inner" id="heroInner">
+      <p class="mono eyebrow"><span class="sq"></span>WELCOME — PORTFOLIO / 2025</p>
+      <h1 class="name">PAVITH P.<br><span class="outline">DISSANAYAKE<i>.</i></span></h1>
+      <p class="role mono">MSC PHYSICS CANDIDATE — ASTRONOMY &amp; ASTROPHYSICS</p>
+      <p class="intro">BSc graduate in Physics, Mathematics and Astronomy with a deep curiosity for space science. Currently a data analyst bringing insights to life with Power BI — aiming squarely at a research career in astronomy and astrophysics.</p>
+      <div class="hero-cta-row">
+        <div class="socials">
+          <a class="ibtn" href="https://github.com/PavithPDissanayake" target="_blank" rel="noopener"><i data-icon="gh"></i>GITHUB</a>
+          <a class="ibtn" href="https://www.linkedin.com/in/pavith-dissanayake-354120203" target="_blank" rel="noopener"><i data-icon="li"></i>LINKEDIN</a>
+          <button class="ibtn" id="cvBtn"><i data-icon="eye"></i>VIEW CV</button>
+        </div>
+        <a href="#contact" class="cta" id="heroCta">GET IN TOUCH<i data-icon="ax"></i></a>
+      </div>
+    </div>
+
+    <div class="hero-foot mono">
+      <div class="coords" id="coords">RA 00:00:00 · DEC +00:00:00</div>
+      <button class="mono sndbtn" id="sndBtn" aria-pressed="false">
+        <i data-icon="volx" class="i-off"></i><i data-icon="vol" class="i-on"></i>
+        <span id="sndLbl">AUDIO OFF — CLICK REEL TO UNMUTE</span>
+      </button>
+      <div class="scrolldn">SCROLL<span class="sline"></span></div>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="mq">
+      <div class="mq-set" id="mqSet">
+        <span>SPHERICAL ASTRONOMY</span><i>·</i><span>STELLAR ASTRONOMY</span><i>·</i>
+        <span>PLASMA PHYSICS &amp; SPACE SCIENCE</span><i>·</i><span>PLANETARY GEOSCIENCE</span><i>·</i>
+        <span>MEDICAL PHYSICS</span><i>·</i><span>DATA VISUALIZATION</span><i>·</i>
+        <span>POWER BI</span><i>·</i><span>PYTHON</span><i>·</i><span>SQL</span><i>·</i>
+        <span>MACHINE LEARNING</span><i>·</i><span>OBJECT DETECTION — YOLO</span><i>·</i>
+        <span>TENSORFLOW</span><i>·</i><span>WEB DEVELOPMENT</span><i>·</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="sec">
+    <div class="sec-tab mono">SEC.01 / ABOUT</div>
+    <div class="wrap">
+      <div class="shead">
+        <div>
+          <p class="mono eyebrow" data-reveal>01 / PROFILE</p>
+          <h2 class="big" data-reveal style="--d:80ms">CURIOSITY,<br>WITH RIGOR.</h2>
+        </div>
+        <p class="snote mono" data-reveal style="--d:160ms">FIG.01 PORTRAIT — SWAP THE PLACEHOLDER FOR YOUR OWN PHOTO</p>
+      </div>
+      <div class="about-grid">
+        <figure data-reveal>
+          <div class="pframe">
+            <img src="./assets/potraitforportfolio.jpg" alt="Portrait of Pavith P. Dissanayake" loading="lazy">
+            <span class="pcorner c1"></span><span class="pcorner c2"></span>
+            <span class="pcorner c3"></span><span class="pcorner c4"></span>
+            <figcaption class="pcap mono">FIG.01 — P. DISSANAYAKE / SRI LANKA / 2025</figcaption>
+          </div>
+        </figure>
+        <div class="abody">
+          <p data-reveal>I'm an enthusiastic BSc graduate in Physics, Mathematics and Astronomy, with a deep curiosity for space science and a passion for grasping the universe's most fundamental mysteries.</p>
+          <p data-reveal style="--d:90ms">I love coding, and I'm currently working as a data analyst — bringing insights to life through data visualization with Power BI.</p>
+          <p data-reveal style="--d:180ms">My objective is a research-oriented academic career in astronomy and astrophysics. My BSc studies provided thorough grounding in observational, mathematical and planetary sciences — and I'm enthusiastic about contributing to this fascinating and evolving domain.</p>
+          <dl class="specs" data-stagger>
+            <div class="spec" data-reveal><dt class="mono">FOCUS</dt><dd>Astronomy &amp; astrophysics · data analytics</dd></div>
+            <div class="spec" data-reveal><dt class="mono">DEGREE</dt><dd>BSc Physics &amp; Astronomy — First Division, University of Lucknow (2022–2025)</dd></div>
+            <div class="spec" data-reveal><dt class="mono">FINAL YEAR PROJECT</dt><dd>Applications of linear accelerators in the medical field</dd></div>
+            <div class="spec" data-reveal><dt class="mono">TOOLCHAIN</dt><dd>Python · Power BI · SQL · TensorFlow · LaTeX · Git</dd></div>
+            <div class="spec" data-reveal><dt class="mono">LANGUAGES</dt><dd>English (C1) · Sinhala (native) · Hindi · French</dd></div>
+            <div class="spec" data-reveal><dt class="mono">STATUS</dt><dd class="st"><i class="pulse-dot"></i>Open to MSc &amp; research positions — 2025/26</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="stats" data-stagger>
+        <div class="stat" data-reveal><span class="num" data-count="8.5" data-dec="1">0.0</span><span class="lbl mono">SGPA / 10 — ASTRONOMY</span></div>
+        <div class="stat" data-reveal><span class="num" data-count="2">0</span><span class="lbl mono">INTERNATIONAL HONORS</span></div>
+        <div class="stat" data-reveal><span class="num" data-count="8">0</span><span class="lbl mono">YEARS — VOLUNTEER EMT</span></div>
+        <div class="stat" data-reveal><span class="num" data-count="100" data-suf="%">0</span><span class="lbl mono">FUNDED — ICCR SCHOLARSHIP</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience" class="sec">
+    <div class="sec-tab mono">SEC.02 / EXPERIENCE</div>
+    <div class="wrap">
+      <div class="shead">
+        <div>
+          <p class="mono eyebrow" data-reveal>02 / TRACK RECORD</p>
+          <h2 class="big" data-reveal style="--d:80ms">WHERE I'VE<br>PUT IN THE HOURS.</h2>
+        </div>
+        <p class="snote mono" data-reveal style="--d:160ms">HOVER / TAP A CARD TO FLIP — CERTIFICATIONS &amp; SIGNATURE WORK ON THE REVERSE</p>
+      </div>
+
+      <div class="xgrid">
+        <article class="flip span7" data-reveal>
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <span class="ghost">01</span>
+              <div class="fc-top mono"><span class="idx">01</span><span>JAN 2025 — DEC 2025</span></div>
+              <h3>Business Data Analyst (Intern)</h3>
+              <div class="org mono">ROEL HOLDING (PVT) LTD — SRI LANKA</div>
+              <p>Turning raw business data into decisions — designing Power BI dashboards and reports that keep the numbers honest, current, and impossible to ignore.</p>
+              <div class="fc-foot mono"><i data-icon="rot"></i>DETAILS ON REVERSE</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="fb-head mono">CERTIFICATIONS</div>
+              <ul>
+                <li>Microsoft Azure AI Fundamentals — Microsoft, 2023</li>
+                <li>Python — University of Moratuwa, 2023</li>
+              </ul>
+              <div class="sig">
+                <div class="lbl mono">SIGNATURE WORK</div>
+                <p>Executive dashboards — raw data in, decisions out.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip span5" data-reveal style="--d:90ms">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <span class="ghost">02</span>
+              <div class="fc-top mono"><span class="idx">02</span><span>SINCE 2017</span></div>
+              <h3>Volunteer EMT</h3>
+              <div class="org mono">SAUKYADANA MOVEMENT OF SRI LANKA</div>
+              <p>Providing emergency medical assistance and first aid as part of community health initiatives — eight years of showing up when it matters.</p>
+              <div class="fc-foot mono"><i data-icon="rot"></i>DETAILS ON REVERSE</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="fb-head mono">CERTIFICATIONS</div>
+              <ul>
+                <li>Senior Certification of First Aid and Healthcare — 2017</li>
+              </ul>
+              <div class="sig">
+                <div class="lbl mono">SIGNATURE WORK</div>
+                <p>First responder at community events across Sri Lanka.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip span5" data-reveal>
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <span class="ghost">03</span>
+              <div class="fc-top mono"><span class="idx">03</span><span>2024 — 2025</span></div>
+              <h3>Final Year Project</h3>
+              <div class="org mono">"APPLICATIONS OF LINEAR ACCELERATORS IN THE MEDICAL FIELD"</div>
+              <p>Medical physics — radiotherapy fundamentals and medical imaging with X-ray and MRI, with first-hand observation of clinical operations in hospitals and medical facilities.</p>
+              <div class="fc-foot mono"><i data-icon="rot"></i>DETAILS ON REVERSE</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="fb-head mono">SCOPE &amp; METHOD</div>
+              <ul>
+                <li>Radiotherapy fundamentals</li>
+                <li>Medical imaging — X-ray &amp; MRI</li>
+                <li>Hospital &amp; facility field visits</li>
+              </ul>
+              <div class="sig">
+                <div class="lbl mono">SIGNATURE OUTPUT</div>
+                <p>Full project report, defended and submitted to the Department of Physics, University of Lucknow.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip span7" data-reveal style="--d:90ms">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <span class="ghost">04</span>
+              <div class="fc-top mono"><span class="idx">04</span><span>2022 — PRESENT</span></div>
+              <h3>International Recognition</h3>
+              <div class="org mono">OPEN DOORS PRIZE-WINNER × ICCR SCHOLAR</div>
+              <p>Prize-winner of the Russian Open Doors Project Olympiad — Physical Science &amp; Technology (Masters) track, 2025–2026 session — and holder of the fully-funded Indian Government ICCR scholarship, 2022–2025.</p>
+              <div class="fc-foot mono"><i data-icon="rot"></i>DETAILS ON REVERSE</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="fb-head mono">VERIFICATION</div>
+              <ul>
+                <li>od.globaluni.ru — winners list</li>
+                <li>iccr.gov.in — scholarship certificate</li>
+              </ul>
+              <div class="sig">
+                <div class="lbl mono">SIGNATURE FACT</div>
+                <p>Funded twice over — earned both times.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="man-title mono" data-reveal><span>CREDENTIAL MANIFEST</span><b>06 ENTRIES</b></div>
+      <div class="manifest-head mono" data-reveal>
+        <span>CODE</span><span>CREDENTIAL</span><span class="mi">ISSUER</span><span>YEAR</span>
+      </div>
+      <div data-stagger>
+        <div class="mrow" data-reveal><span class="mono code">CR-01</span><span class="cred">Microsoft Azure AI Fundamentals</span><span class="mono iss mi">Microsoft</span><span class="mono yr">2023</span></div>
+        <div class="mrow" data-reveal><span class="mono code">CR-02</span><span class="cred">Python</span><span class="mono iss mi">University of Moratuwa, Sri Lanka</span><span class="mono yr">2023</span></div>
+        <div class="mrow" data-reveal><span class="mono code">CR-03</span><span class="cred">Particle Physics: An Introduction</span><span class="mono iss mi">University of Geneva · Coursera</span><span class="mono yr">2020</span></div>
+        <div class="mrow" data-reveal><span class="mono code">CR-04</span><span class="cred">Senior Certification of First Aid &amp; Healthcare</span><span class="mono iss mi">Saukyadana Movement of Sri Lanka</span><span class="mono yr">2017</span></div>
+        <div class="mrow" data-reveal><span class="mono code">CR-05</span><span class="cred">Space &amp; Planetary Geoscience Workshop</span><span class="mono iss mi">PGIS Peradeniya × Louisiana State University</span><span class="mono yr">2023</span></div>
+        <div class="mrow" data-reveal><span class="mono code">CR-06</span><span class="cred">Open Doors Olympiad — Prize-winner</span><span class="mono iss mi">Physical Science &amp; Technology Track</span><span class="mono yr">2025</span></div>
+      </div>
+      <button class="cvlink" id="cvBtn2" data-reveal>VIEW FULL CV — EVERY CREDENTIAL, PROJECT &amp; REFERENCE<i data-icon="eye" class="end"></i></button>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects" class="sec alt">
+    <div class="sec-tab mono">SEC.03 / PROJECTS</div>
+    <div class="wrap">
+      <div class="shead">
+        <div>
+          <p class="mono eyebrow" data-reveal>03 / SELECTED WORK</p>
+          <h2 class="big" data-reveal style="--d:80ms">BUILT, TESTED,<br>DEFENDED.</h2>
+        </div>
+        <p class="snote mono" data-reveal style="--d:160ms">DRAG TO EXPLORE — AUTO-ADVANCES EVERY 6S — RUBBER-BAND PHYSICS INCLUDED</p>
+      </div>
+
+      <div class="tabs" role="group" aria-label="Project filters">
+        <button class="tab on" data-cat="all">ALL <span class="n">06</span></button>
+        <button class="tab" data-cat="research">RESEARCH <span class="n">03</span></button>
+        <button class="tab" data-cat="data">DATA &amp; ML <span class="n">02</span></button>
+        <button class="tab" data-cat="web">WEB <span class="n">01</span></button>
+      </div>
+
+      <div class="cviewport" id="cviewport">
+        <div class="ctrack" id="ctrack"></div>
+      </div>
+
+      <div class="cctrl">
+        <button class="navbtn" id="pprev" aria-label="Previous project"><i data-icon="chl"></i></button>
+        <button class="navbtn" id="pnext" aria-label="Next project"><i data-icon="chr"></i></button>
+        <div class="cprog"><span id="cbar"></span></div>
+        <div class="mono cidx" id="cidx">01 / 06</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="sec">
+    <div class="sec-tab mono">SEC.04 / CONTACT</div>
+    <div class="wrap">
+      <div class="shead">
+        <div>
+          <p class="mono eyebrow" data-reveal>04 / TRANSMISSION</p>
+          <h2 class="big" data-reveal style="--d:80ms">SEND A SIGNAL.</h2>
+        </div>
+        <p class="snote mono" data-reveal style="--d:160ms">RESPONSE &lt; 48H — ALL CHANNELS BELOW · SRI LANKA (GMT+5:30)</p>
+      </div>
+      <div class="cgrid">
+        <div>
+          <a class="bigmail" href="mailto:pavithdissanayake@gmail.com" data-reveal>pavithdissanayake@gmail.com<i data-icon="ax"></i></a>
+          <div class="crows" data-stagger>
+            <a class="crow" href="mailto:pavithdissanayake@gmail.com" data-reveal>
+              <span class="ico"><i data-icon="mail"></i></span>
+              <span class="cmid"><span class="clab mono">EMAIL</span><span class="cval">pavithdissanayake@gmail.com</span></span>
+              <span class="carr"><i data-icon="ax"></i></span>
+            </a>
+            <a class="crow" href="https://wa.me/94778971225" target="_blank" rel="noopener" data-reveal>
+              <span class="ico"><i data-icon="wa"></i></span>
+              <span class="cmid"><span class="clab mono">WHATSAPP</span><span class="cval">+94 77 897 1225</span></span>
+              <span class="carr"><i data-icon="ax"></i></span>
+            </a>
+            <a class="crow" href="https://t.me/+94778971225" target="_blank" rel="noopener" data-reveal>
+              <span class="ico"><i data-icon="tg"></i></span>
+              <span class="cmid"><span class="clab mono">TELEGRAM</span><span class="cval">+94 77 897 1225</span></span>
+              <span class="carr"><i data-icon="ax"></i></span>
+            </a>
+            <a class="crow" href="#" id="wcRow" data-reveal>
+              <span class="ico"><i data-icon="wc"></i></span>
+              <span class="cmid"><span class="clab mono">WECHAT — TAP TO COPY ID</span><span class="cval">wxid_aa5pkvpudilm22</span></span>
+              <span class="carr"><i data-icon="copy"></i></span>
+            </a>
+            <a class="crow" href="https://www.linkedin.com/in/pavith-dissanayake-354120203" target="_blank" rel="noopener" data-reveal>
+              <span class="ico"><i data-icon="li"></i></span>
+              <span class="cmid"><span class="clab mono">LINKEDIN</span><span class="cval">/in/pavith-dissanayake-354120203</span></span>
+              <span class="carr"><i data-icon="ax"></i></span>
+            </a>
+            <a class="crow" href="https://github.com/PavithPDissanayake" target="_blank" rel="noopener" data-reveal>
+              <span class="ico"><i data-icon="gh"></i></span>
+              <span class="cmid"><span class="clab mono">GITHUB</span><span class="cval">github.com/PavithPDissanayake</span></span>
+              <span class="carr"><i data-icon="ax"></i></span>
+            </a>
+          </div>
+        </div>
+        <aside class="cmeta" data-reveal style="--d:120ms">
+          <div class="meta-row"><span class="k mono">STATUS</span><span class="v"><i class="pulse-dot"></i>Open to MSc &amp; research positions — 2025/26</span></div>
+          <div class="meta-row"><span class="k mono">LOCATION</span><span class="v">Sri Lanka · GMT+5:30 ·<p class="mono eyebrow" data-reveal><span id="local-time"></p></span></div>
+          <div class="meta-row"><span class="k mono">ALT. EMAIL</span><span class="v">pavithpd@outlook.com</span></div>
+          <div class="meta-row"><span class="k mono">BEST FOR</span><span class="v">Research collaborations, MSc &amp; PhD applications, data &amp; analytics roles</span></div>
+          <div class="meta-row"><span class="k mono">NOTE</span><span class="v">If your subject line contains a physics question, I will read it first.</span></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frow mono">
+    <span>© 2025 PAVITH P. DISSANAYAKE — PHYSICS &amp; ASTRONOMY</span>
+    <span>HAND-BUILT · ONE HTML FILE · NO FRAMEWORKS · NO TRACKERS</span>
+    <a href="#home">BACK TO TOP<i data-icon="aup"></i></a>
+  </div>
+</footer>
+
+<div class="dockbar" id="dockbar">
+  <div class="dstat mono"><i class="pulse-dot"></i>OPEN TO MSC &amp; RESEARCH POSITIONS — 2025/26</div>
+  <div class="dact">
+    <a class="dico" href="mailto:pavithdissanayake@gmail.com" aria-label="Email Pavith"><i data-icon="mail"></i></a>
+    <a class="dico" href="https://wa.me/94778971225" target="_blank" rel="noopener" aria-label="WhatsApp"><i data-icon="wa"></i></a>
+    <a class="dico" href="https://t.me/+94778971225" target="_blank" rel="noopener" aria-label="Telegram"><i data-icon="tg"></i></a>
+    <a class="dico" href="https://www.linkedin.com/in/pavith-dissanayake-354120203" target="_blank" rel="noopener" aria-label="LinkedIn"><i data-icon="li"></i></a>
+    <a class="cta small" href="#contact">CONTACT<i data-icon="ax"></i></a>
+  </div>
+</div>
+
+<!-- ============ CV MODAL ============ -->
+<div id="cvModal" class="cvwrap" role="dialog" aria-modal="true" aria-labelledby="cvTitle">
+  <div class="cvbackdrop" data-close></div>
+  <div class="cvpanel">
+    <header class="cvhead">
+      <div>
+        <p class="mono cvkicker"><span class="rec"></span>DOCUMENT — CURRICULUM VITAE / 2025</p>
+        <h2 id="cvTitle">PAVITH P. DISSANAYAKE</h2>
+        <p class="cvsub mono">BSC PHYSICS &amp; ASTRONOMY · DATA ANALYST · SRI LANKA</p>
+      </div>
+      <div class="cvhact">
+        <button class="cvprint" id="cvPrint"><span>PRINT / PDF</span></button>
+        <button class="cvx" id="cvClose" aria-label="Close CV"><i data-icon="x"></i></button>
+      </div>
+    </header>
+
+    <div class="cvbody" id="cvBody" tabindex="-1">
+
+      <section class="cvsec">
+        <h3 class="mono cvsec-h"><span class="n">01</span>PROFILE</h3>
+        <div class="cvc">
+          <p>I am an enthusiastic BSc graduate in Physics, Mathematics, and Astronomy, with a deep curiosity for space science and a passion for grasping the universe's most fundamental mysteries. I love coding and am currently working as a data analyst, where I bring insights to life through data visualization with Power BI.</p>
+          <p><b>Objective —</b> I am eager to pursue a research-oriented academic career in Astronomy and Astrophysics. My BSc studies in astronomy have provided thorough grounding in observational, mathematical, and planetary sciences, and I am enthusiastic about contributing to this fascinating and evolving scientific domain.</p>
+        </div>
+      </section>
+
+      <section class="cvsec">
+        <h3 class="mono cvsec-h"><span class="n">02</span>EDUCATION</h3>
+        <div class="cvc">
+          <div class="event">
+            <h4>BSc in Physics and Astronomy — First Division</h4>
+            <p class="meta mono">UNIVERSITY OF LUCKNOW · INDIA · 2022 – 2025</p>
+            <ul class="cvlist">
+              <li>Final Year Project on "Medical Physics"</li>
+              <li>Astronomy subject GPA 8.5 / 10 — two years of astronomy study</li>
+              <li>Indian Government ICCR scholarship — fully funded, 2022–2025</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="cvsec">
+        <h3 class="mono cvsec-h"><span class="n">03</span>FINAL YEAR PROJECT</h3>
+        <div class="cvc">
+          <div class="event">
+            <h4>"Applications of Linear Accelerators in the Medical Field"</h4>
+            <p class="meta mono">BSC FINAL YEAR PROJECT · DEPARTMENT OF PHYSICS · 2024 – 2025</p>
+            <p>My final year project focused on medical physics, specifically exploring radiotherapy fundamentals and medical imaging using X-ray and MRI. I aimed to understand the basics of linear accelerators and their applications in the medical field. As part of the research, I visited a hospital and some medical facilities to observe X-ray and MRI operations first-hand. At the end, I prepared my project and submitted it to my department.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cvsec">
+        <h3 class="mono cvsec-h"><span class="n">04</span>RELEVANT COURSEWORK</h3>
+        <div class="cvc">
+          <div class="cvtags">
+            <span class="cvtag">Spherical Astronomy</span>
+            <span class="cvtag">Spherical Trigonometry</span>
+            <span class="cvtag">Plasma Physics &amp; Space Science</span>
+            <span class="cvtag">General Astronomy</span>
+            <span class="cvtag">Stellar Astronomy</span>
+            <span class="cvtag">Planetary Geoscience — Elective, Dept. of Geology</span>
+            <span class="cvtag">Core Physics, Mathematics &amp; Statistics</span>
+          </div>
+          <p style="margin-top:12px">Studied astronomy for two years and achieved an SGPA of <b>8.5</b> in astronomy.</p>
+        </div>
+      </section>
+
+      <section class="cvsec">
+        <h3 class="mono cvsec-h"><span class="n">05</span>EXPERIENCE</h3>
+        <div class="cvc">
+          <div class="event">
+            <h4>Business Data Analyst — Intern</h4>
+            <p class="meta mono">ROEL HOLDING (PVT) LTD · SRI LANKA · JAN 2025 – DEC 2025</p>
+            <p>Data visualization and business intelligence with Power BI — building the dashboards and reports the business runs on.</p>
+          </div>
+          <div class="event">
+            <h4>Volunteer EMT</h4>
+            <p class="meta mono">SAUKYADANA MOVEMENT OF SRI LANKA · SINCE 2017</p>
+            <p>Provide emergency medical assistance and first aid as part of community health initiatives.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cvsec">
+        <h3 class="mono cvsec-h"><span class="n">06</span>CERTIFICATIONS</h3>
+        <div class="cvc">
+          <div class="cvrow"><span>Microsoft Azure AI Fundamentals</span><span class="iss mono">MICROSOFT · SEP 2023</span></div>
+          <div class="cvrow"><span>Particle Physics: An Introduction</span><span class="iss mono">UNIVERSITY OF GENEVA — COURSERA · AUG 2020</span></div>
+          <div class="cvrow"><span>Python</span><span class="iss mono">UNIVERSITY OF MORATUWA, SRI LANKA · MAR 2023</span></div>
+          <div class="cvrow"><span>Senior Certification of First Aid and Healthcare</span><span class="iss mono">SAUKYADANA MOVEMENT · 2017</span></div>
+        </div>
+      </section>
+
+      <section class="cvsec">
+        <h3 class="mono cvsec-h"><span class="n">07</span>WORKSHOPS &amp; CONFERENCES</h3>
+        <div class="cvc">
+          <div class="event">
+            <h4>Workshop to Establish a Flagship Space and Planetary Geoscience Research Program in Sri Lanka</h4>
+            <p class="meta mono">POSTGRADUATE INSTITUTE OF SCIENCE, UNIVERSITY OF PERADENIYA — IN COLLABORATION WITH LOUISIANA STATE UNIVERSITY, USA · JUN 2023</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cvsec">
+        <h3 class="mono cvsec-h"><span class="n">08</span>ACHIEVEMENTS &amp; HONORS</h3>
+        <div class="cvc">
+          <div class="event">
+            <h4>Open Doors — Russian Olympiad · Prize-winner</h4>
+            <p class="meta mono">PHYSICAL SCIENCE &amp; TECHNOLOGY (MASTERS) TRACK · 2025 – 2026 SESSION</p>
+            <div class="lnks">
+              <a href="https://od.globaluni.ru" target="_blank" rel="noopener">OD.GLOBALUNI.RU<i data-icon="ax"></i></a>
+              <a href="https://od.globaluni.ru" target="_blank" rel="noopener">LIST OF WINNERS<i data-icon="ax"></i></a>
+            </div>
+          </div>
+          <div class="event">
+            <h4>ICCR Scholarship · Winner</h4>
+            <p class="meta mono">INDIAN GOVERNMENT SPONSORED — FULLY FUNDED · 2022 – 2025</p>
+            <div class="lnks">
+              <a href="https://iccr.gov.in" target="_blank" rel="noopener">ICCR.GOV.IN<i data-icon="ax"></i></a>
+              <span class="lnk-note">CERTIFICATE AVAILABLE ON REQUEST</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cvsec">
+        <h3 class="mono cvsec-h"><span class="n">09</span>PROFESSIONAL SKILLS</h3>
+        <div class="cvc">
+          <div class="cvsk"><span class="k mono">DATA ANALYSIS</span><div class="cvtags"><span class="cvtag">Python</span><span class="cvtag">Power BI</span><span class="cvtag">SQL</span><span class="cvtag">Excel</span><span class="cvtag">Tableau</span></div></div>
+          <div class="cvsk"><span class="k mono">MACHINE LEARNING</span><div class="cvtags"><span class="cvtag">Anaconda</span><span class="cvtag">Jupyter</span><span class="cvtag">TensorFlow</span><span class="cvtag">Object Detection — YOLO</span><span class="cvtag">Azure</span></div></div>
+          <div class="cvsk"><span class="k mono">FRONT-END WEB</span><div class="cvtags"><span class="cvtag">HTML</span><span class="cvtag">CSS</span><span class="cvtag">JavaScript</span><span class="cvtag">SASS</span></div></div>
+          <div class="cvsk"><span class="k mono">TOOLS</span><div class="cvtags"><span class="cvtag">Git</span><span class="cvtag">GitHub</span><span class="cvtag">VS Code</span><span class="cvtag">Figma</span><span class="cvtag">Docker</span></div></div>
+          <div class="cvsk"><span class="k mono">OTHER</span><div class="cvtags"><span class="cvtag">LaTeX</span><span class="cvtag">MS Office</span><span class="cvtag">Adobe Photoshop</span><span class="cvtag">Audacity</span><span class="cvtag">Blender</span></div></div>
+        </div>
+      </section>
+
+      <section class="cvsec">
+        <h3 class="mono cvsec-h"><span class="n">10</span>LANGUAGES</h3>
+        <div class="cvc">
+          <div class="lang"><span class="nm">English</span><span class="notches"><span class="notch on"></span><span class="notch on"></span><span class="notch on"></span><span class="notch"></span></span><span class="lv mono">FLUENT — C1</span></div>
+          <div class="lang"><span class="nm">Sinhala</span><span class="notches"><span class="notch on"></span><span class="notch on"></span><span class="notch on"></span><span class="notch on"></span></span><span class="lv mono">NATIVE</span></div>
+          <div class="lang"><span class="nm">Hindi</span><span class="notches"><span class="notch on"></span><span class="notch"></span><span class="notch"></span><span class="notch"></span></span><span class="lv mono">BASIC</span></div>
+          <div class="lang"><span class="nm">French</span><span class="notches"><span class="notch on"></span><span class="notch"></span><span class="notch"></span><span class="notch"></span></span><span class="lv mono">BEGINNER</span></div>
+        </div>
+      </section>
+
+      <section class="cvsec">
+        <h3 class="mono cvsec-h"><span class="n">11</span>REFERENCES</h3>
+        <div class="cvc">
+          <div class="refs">
+            <div class="ref">
+              <h5>Dr. Brijesh Kumar</h5>
+              <p class="r">Professor · Dept. of Physics and Astrophysics, University of Delhi, India</p>
+              <a href="mailto:kumar0111@gmail.com"><i data-icon="mail"></i>kumar0111@gmail.com</a>
+            </div>
+            <div class="ref">
+              <h5>Dr. Manoj Kumar Sharma</h5>
+              <p class="r">Professor · Dept. of Physics, University of Lucknow, India</p>
+              <a href="mailto:manojamu76@gmail.com"><i data-icon="mail"></i>manojamu76@gmail.com</a>
+              <a href="tel:+919837382558"><i data-icon="phone"></i>+94 91 98373 82558</a>
+            </div>
+            <div class="ref">
+              <h5>Dr. N V C Shukla</h5>
+              <p class="r">Associate Professor · Dept. of Mathematics and Astronomy, University of Lucknow, India</p>
+              <a href="mailto:nvcshukla72@gmail.com"><i data-icon="mail"></i>nvcshukla72@gmail.com</a>
+              <a href="tel:+919450639931"><i data-icon="phone"></i>+91 94506 39931</a>
+            </div>
+            <div class="ref">
+              <h5>Dr. R P Singh</h5>
+              <p class="r">Professor · Director International Cell, University of Lucknow, India</p>
+              <a href="mailto:rpsingh.lu@gmail.com"><i data-icon="mail"></i>rpsingh.lu@gmail.com</a>
+              <a href="tel:+919415159137"><i data-icon="phone"></i>+91 94151 59137</a>
+            </div>
+            <div class="ref">
+              <h5>Mr. Kasun Sachintha</h5>
+              <p class="r">MSc Scholar in Medical Physics · Dept. of Nuclear Science, University of Colombo, Sri Lanka</p>
+              <a href="mailto:sachikasun96@gmail.com"><i data-icon="mail"></i>sachikasun96@gmail.com</a>
+              <a href="tel:+94719177739"><i data-icon="phone"></i>+94 71 917 7739</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cvsec">
+        <h3 class="mono cvsec-h"><span class="n">12</span>CONTACT</h3>
+        <div class="cvc">
+          <div class="cvcontact">
+            <a class="cvc-row" href="tel:+94778971225"><i data-icon="phone"></i><span class="k mono">PHONE</span><span class="t">+94 77 897 1225</span></a>
+            <a class="cvc-row" href="mailto:pavithdissanayake@gmail.com"><i data-icon="mail"></i><span class="k mono">EMAIL</span><span class="t">pavithdissanayake@gmail.com</span></a>
+            <a class="cvc-row" href="mailto:pavithpd@outlook.com"><i data-icon="mail"></i><span class="k mono">ALT. EMAIL</span><span class="t">pavithpd@outlook.com</span></a>
+            <a class="cvc-row" href="https://wa.me/94778971225" target="_blank" rel="noopener"><i data-icon="wa"></i><span class="k mono">WHATSAPP</span><span class="t">+94 77 897 1225</span></a>
+            <a class="cvc-row" href="https://t.me/+94778971225" target="_blank" rel="noopener"><i data-icon="tg"></i><span class="k mono">TELEGRAM</span><span class="t">+94 77 897 1225</span></a>
+            <span class="cvc-row">
+              <i data-icon="wc"></i><span class="k mono">WECHAT</span><span class="t">wxid_aa5pkvpudilm22</span>
+              <button class="cvcopy" id="wcCopy"><i data-icon="copy"></i>COPY ID</button>
+            </span>
+            <a class="cvc-row" href="https://github.com/PavithPDissanayake" target="_blank" rel="noopener"><i data-icon="gh"></i><span class="k mono">GITHUB</span><span class="t">github.com/PavithPDissanayake</span></a>
+            <a class="cvc-row" href="https://www.linkedin.com/in/pavith-dissanayake-354120203" target="_blank" rel="noopener"><i data-icon="li"></i><span class="k mono">LINKEDIN</span><span class="t">/in/pavith-dissanayake-354120203</span></a>
+            <span class="cvc-row"><i data-icon="pin"></i><span class="k mono">LOCATION</span><span class="t">Sri Lanka</span></span>
+            <span class="cvnote mono">WECHAT — TAP "COPY ID", THEN PASTE INTO WECHAT SEARCH TO FIND ME</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="cvfoot mono"><span>PAVITH P. DISSANAYAKE — CURRICULUM VITAE</span><span>PRINT-READY · UPDATED 2025</span></footer>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>
+(()=>{ 'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= icons ================= */
+const S=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">${d}</svg>`;
+const F=(d)=>`<svg viewBox="0 0 24 24" fill="currentColor">${d}</svg>`;
+const ICONS={
+  gh:F('<path d="M12 .3C5.4.3 0 5.7 0 12.3c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.8-1.6 8.2-6.1 8.2-11.4C24 5.7 18.6.3 12 .3z"/>'),
+  li:F('<path d="M20.4 20.5h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.5c0 1 .8 1.8 1.8 1.8h20.4c1 0 1.8-.8 1.8-1.8V1.7c0-.9-.8-1.7-1.8-1.7z"/>'),
+  wa:F('<path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4m-5.4 7.4h-.1a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.9 9.9 0 0 1-1.5-5.3c0-5.4 4.4-9.9 9.9-9.9 2.6 0 5.1 1 7 2.9a9.8 9.8 0 0 1 2.9 7c0 5.5-4.4 9.9-9.9 9.9m8.4-18.3A11.8 11.8 0 0 0 12 0C5.5 0 .2 5.3.2 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7a11.9 11.9 0 0 0 5.7 1.5c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.4z"/>'),
+  tg:S('<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>'),
+  wc:S('<circle cx="8.5" cy="8.5" r="5.5"/><circle cx="16" cy="15.5" r="4.5"/><circle cx="6.6" cy="7.4" r="0.3" fill="currentColor"/><circle cx="10.2" cy="7.4" r="0.3" fill="currentColor"/><circle cx="14.7" cy="14.8" r="0.3" fill="currentColor"/><circle cx="17.3" cy="14.8" r="0.3" fill="currentColor"/>'),
+  phone:S('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/>'),
+  pin:S('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>'),
+  copy:S('<rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
+  eye:S('<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>'),
+  mail:S('<rect x="2" y="4" width="20" height="16" rx="1"/><path d="m2 6 10 7L22 6"/>'),
+  ax:S('<line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>'),
+  aup:S('<line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>'),
+  chl:S('<polyline points="15 18 9 12 15 6"/>'),
+  chr:S('<polyline points="9 18 15 12 9 6"/>'),
+  menu:S('<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'),
+  x:S('<line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/>'),
+  vol:S('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>'),
+  volx:S('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/>'),
+  rot:S('<polyline points="1 4 1 10 7 10"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/>')
+};
+
+/* ================= project figures (generated SVG plots) ================= */
+const RNG=s=>{let x=s;return()=>((x=(x*48271)%2147483647)/2147483647);};
+function plot(fn,xl,yl){
+  const W=320,H=156,L=38,R=10,T=12,B=26,pw=W-L-R,ph=H-T-B;
+  let g='';
+  for(let i=0;i<=3;i++){const y=(T+ph*i/3).toFixed(1);g+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#1b1b21"/>`;}
+  for(let i=0;i<=4;i++){const x=(L+pw*i/4).toFixed(1);g+=`<line x1="${x}" y1="${T+ph}" x2="${x}" y2="${T+ph+4}" stroke="#2a2a32"/><line x1="${x}" y1="${T}" x2="${x}" y2="${T+ph}" stroke="#15151a"/>`;}
+  g+=`<line x1="${L}" y1="${T}" x2="${L}" y2="${T+ph}" stroke="#2a2a32"/><line x1="${L}" y1="${T+ph}" x2="${W-R}" y2="${T+ph}" stroke="#2a2a32"/>`;
+  g+=`<text x="${L+pw/2}" y="${H-6}" fill="#6d727c" font-size="8" font-family="Space Mono,monospace" text-anchor="middle" letter-spacing="1">${xl}</text>`;
+  g+=`<text x="${L-6}" y="${T-3}" fill="#6d727c" font-size="8" font-family="Space Mono,monospace" text-anchor="end" letter-spacing="1">${yl}</text>`;
+  return `<svg class="figsvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${g+fn(L,T,pw,ph)}</svg>`;
+}
+const FIGS={
+  /* PDD — radiotherapy depth-dose curve (medical physics) */
+  pdd:()=>plot((L,T,pw,ph)=>{
+    const f=u=>{const dep=u*22;const dose=(1-Math.exp(-dep*3.2))*Math.exp(-dep*0.14);
+      const pk=(1-Math.exp(-1.4*3.2))*Math.exp(-1.4*0.14);return clamp(dose/pk*0.92+0.03,0,0.97);};
+    let d='';for(let i=0;i<=150;i++){const u=i/150;d+=`${i?'L':'M'}${(L+pw*u).toFixed(1)} ${(T+ph*(1-f(u))).toFixed(1)}`;}
+    const dx=L+pw*(1.4/22);
+    return `<path d="${d}" fill="none" stroke="#ff5c1a" stroke-width="1.5"/>`+
+      `<line x1="${dx.toFixed(1)}" y1="${(T+ph*0.10).toFixed(1)}" x2="${dx.toFixed(1)}" y2="${T+ph}" stroke="#6d727c" stroke-dasharray="2 3" stroke-width="0.8"/>`+
+      `<text x="${(dx+5).toFixed(1)}" y="${(T+ph*0.10+8).toFixed(1)}" fill="#8f949d" font-size="8" font-family="Space Mono">dmax</text>`+
+      `<text x="${(L+pw-4).toFixed(1)}" y="${(T+ph*0.92).toFixed(1)}" fill="#5b606a" font-size="8" font-family="Space Mono" text-anchor="end">6 MV X-RAY</text>`;
+  },'DEPTH [CM]','REL. DOSE'),
+  /* YOLO-style detection frame */
+  detect:()=>plot((L,T,pw,ph)=>{
+    const box=(x,y,w,h,c,shape)=>{
+      const lw=(c.length*5.4+10).toFixed(1);
+      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="none" stroke="#ff5c1a" stroke-width="1.1"/>`+
+        `<rect x="${x.toFixed(1)}" y="${(y-12).toFixed(1)}" width="${lw}" height="10" fill="#ff5c1a"/>`+
+        `<text x="${(x+4).toFixed(1)}" y="${(y-4).toFixed(1)}" fill="#0b0604" font-size="7.5" font-family="Space Mono">${c}</text>`+shape;
+    };
+    return box(L+pw*0.08,T+ph*0.20,pw*0.32,ph*0.36,'SRC 0.97',
+        `<circle cx="${(L+pw*0.24).toFixed(1)}" cy="${(T+ph*0.38).toFixed(1)}" r="${(ph*0.10).toFixed(1)}" fill="none" stroke="#c7cbd1" stroke-width="1.2"/>`)+
+      box(L+pw*0.52,T+ph*0.30,pw*0.38,ph*0.30,'SRC 0.91',
+        `<rect x="${(L+pw*0.61).toFixed(1)}" y="${(T+ph*0.36).toFixed(1)}" width="${(pw*0.20).toFixed(1)}" height="${(ph*0.17).toFixed(1)}" fill="none" stroke="#c7cbd1" stroke-width="1.2" transform="rotate(12 ${(L+pw*0.71).toFixed(1)} ${(T+ph*0.44).toFixed(1)})"/>`)+
+      box(L+pw*0.22,T+ph*0.68,pw*0.26,ph*0.24,'OBJ 0.84',
+        `<polygon points="${(L+pw*0.27).toFixed(1)},${(T+ph*0.87).toFixed(1)} ${(L+pw*0.35).toFixed(1)},${(T+ph*0.73).toFixed(1)} ${(L+pw*0.43).toFixed(1)},${(T+ph*0.87).toFixed(1)}" fill="none" stroke="#c7cbd1" stroke-width="1.2"/>`);
+  },'FRAME 0421','DETECTIONS'),
+  /* Power BI dashboard mock */
+  dash:()=>plot((L,T,pw,ph)=>{
+    let g='';
+    for(let i=0;i<4;i++){const x=L+pw*0.02+i*pw*0.25;
+      g+=`<line x1="${x.toFixed(1)}" y1="${T+6}" x2="${(x+18).toFixed(1)}" y2="${T+6}" stroke="#ff5c1a" stroke-width="2"/>`+
+         `<line x1="${x.toFixed(1)}" y1="${T+14}" x2="${(x+34).toFixed(1)}" y2="${T+14}" stroke="#5b606a" stroke-width="2"/>`;}
+    const by=T+ph*0.44,bh=ph*0.48;
+    for(let i=0;i<7;i++){const h=bh*(0.25+((i*37)%53)/53*0.7);const x=L+pw*0.06+i*(pw*0.88/7);
+      g+=`<rect x="${x.toFixed(1)}" y="${(by+bh-h).toFixed(1)}" width="${(pw*0.88/7-8).toFixed(1)}" height="${h.toFixed(1)}" fill="${i===4?'#ff5c1a':'#3a3a44'}"/>`;}
+    let d='';for(let i=0;i<=8;i++){const u=i/8;d+=`${i?'L':'M'}${(L+pw*0.04+u*pw*0.92).toFixed(1)} ${(T+ph*0.30+Math.sin(u*3.1)*ph*0.09-u*ph*0.07).toFixed(1)}`;}
+    g+=`<path d="${d}" fill="none" stroke="#c7cbd1" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+    return g;
+  },'FY 2025 — QUARTERLY','REVENUE / KPI'),
+  /* phase-folded variable star light curve */
+  phasefold:()=>plot((L,T,pw,ph)=>{
+    const r=RNG(9);let g='',d='';
+    for(let i=0;i<=120;i++){const u=i/120;const m=0.5+0.22*Math.sin(u*2*Math.PI);
+      d+=`${i?'L':'M'}${(L+pw*u).toFixed(1)} ${(T+ph*(1-m)).toFixed(1)}`;}
+    for(let i=0;i<34;i++){const u=r();const m=0.5+0.22*Math.sin(u*2*Math.PI)+(r()-0.5)*0.06;
+      g+=`<circle cx="${(L+pw*u).toFixed(1)}" cy="${(T+ph*(1-m)).toFixed(1)}" r="1.9" fill="#c7cbd1" opacity="0.85"/>`;}
+    return g+`<path d="${d}" fill="none" stroke="#ff5c1a" stroke-width="1.3"/>`;
+  },'PHASE','MAG'),
+  /* crater size-frequency distribution (log-log) */
+  sfd:()=>plot((L,T,pw,ph)=>{
+    const r=RNG(23);let g='',pts=[];
+    for(let i=0;i<9;i++){const u=0.06+i/8*0.9;const v=0.92-Math.pow(u,1.35)*0.85;
+      pts.push([u,clamp(v+(r()-0.5)*0.05,0.05,0.95)]);}
+    let d='';pts.forEach((p,i)=>{d+=`${i?'L':'M'}${(L+pw*p[0]).toFixed(1)} ${(T+ph*(1-p[1])).toFixed(1)}`;});
+    g+=`<path d="${d}" fill="none" stroke="#5b606a" stroke-width="1" stroke-dasharray="3 4"/>`;
+    pts.forEach(p=>{const x=L+pw*p[0],y=T+ph*(1-p[1]);
+      g+=`<line x1="${x.toFixed(1)}" y1="${(y-5).toFixed(1)}" x2="${x.toFixed(1)}" y2="${(y+5).toFixed(1)}" stroke="#c7cbd1" stroke-width="1" opacity="0.6"/>`+
+         `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.3" fill="#0a0a0f" stroke="#ff5c1a" stroke-width="1.3"/>`;});
+    return g;
+  },'LOG D [KM]','LOG N(>D)'),
+  /* layout wireframe of this site */
+  wire:()=>plot((L,T,pw,ph)=>{
+    const b=(x,y,w,h,l,hot)=>`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${hot?'rgba(255,92,26,0.08)':'rgba(255,255,255,0.03)'}" stroke="${hot?'#ff5c1a':'#3a3a44'}" stroke-width="1"/>`+
+      (l?`<text x="${(x+5).toFixed(1)}" y="${(y+11).toFixed(1)}" fill="#8f949d" font-size="7.5" font-family="Space Mono">${l}</text>`:'');
+    let g=b(L+6,T+6,pw-12,14,'NAV');
+    g+=b(L+6,T+28,pw*0.62,ph*0.44,'HERO / CANVAS',true);
+    g+=b(L+pw*0.70,T+28,pw*0.28,ph*0.44,'CV');
+    g+=b(L+6,T+30+ph*0.44,pw*0.30,ph*0.24,'FLIP-01');
+    g+=b(L+pw*0.37,T+30+ph*0.44,pw*0.30,ph*0.24,'FLIP-02');
+    g+=b(L+pw*0.68,T+30+ph*0.44,pw*0.30,ph*0.24,'FLIP-03');
+    g+=b(L+6,T+34+ph*0.70,pw-12,ph*0.18,'CAROUSEL — DRAG');
+    return g;
+  },'LAYOUT MAP','GRID')
+};
+
+/* ================= projects render ================= */
+const GH='https://github.com/PavithPDissanayake';
+const PROJECTS=[
+  {id:'P-01',title:'LINAC-MED',cat:'research',tag:'RESEARCH / MEDICAL PHYSICS',w:520,fig:'pdd',
+   desc:'Final-year BSc project — applications of linear accelerators in the medical field: radiotherapy fundamentals, X-ray & MRI imaging, and first-hand observation of clinical operations in hospitals.',
+   stack:'FIELD RESEARCH · LATEX',metric:'SUBMITTED — DEPT. OF PHYSICS',repo:GH},
+  {id:'P-02',title:'MED-SCAN',cat:'data',tag:'MACHINE LEARNING / VISION',w:460,fig:'detect',
+   desc:'Real-time object-detection pipeline — annotating a custom dataset, training YOLO weights, and shipping an inference script that runs straight off a laptop camera.',
+   stack:'PYTHON · TENSORFLOW · YOLO',metric:'REAL-TIME INFERENCE',repo:GH},
+  {id:'P-03',title:'INSIGHT-DECK',cat:'data',tag:'DATA ANALYSIS / POWER BI',w:500,fig:'dash',
+   desc:'Business-intelligence dashboards built at Roel Holding — connecting SQL sources, modelling relationships, and visualising the KPIs the business actually runs on.',
+   stack:'POWER BI · SQL · EXCEL',metric:'LIVE KPI REPORTING',repo:GH},
+  {id:'P-04',title:'STAR-PULSE',cat:'research',tag:'ASTRONOMY / COURSEWORK',w:480,fig:'phasefold',
+   desc:'Stellar-astronomy coursework: photometry of a variable star, period search, and the phase-folded light curve — making a star make sense.',
+   stack:'PYTHON · ASTROPY · MATPLOTLIB',metric:'STELLAR ASTRONOMY — 2 YRS',repo:GH},
+  {id:'P-05',title:'CRATER-COUNT',cat:'research',tag:'PLANETARY GEOSCIENCE',w:460,fig:'sfd',
+   desc:'Planetary-geoscience elective (Dept. of Geology): counting impact craters on planetary imagery and fitting the size–frequency distribution to probe surface ages.',
+   stack:'PYTHON · IMAGE ANALYSIS',metric:'ELECTIVE — DEPT. OF GEOLOGY',repo:GH},
+  {id:'P-06',title:'THIS-SITE',cat:'web',tag:'FRONT-END / PORTFOLIO',w:520,fig:'wire',
+   desc:'The page you are reading — hand-built in a single HTML file: canvas orbital hero, drag-physics carousel, flip cards, and a printable CV viewer. No frameworks, no trackers.',
+   stack:'HTML · CSS · VANILLA JS',metric:'ONE FILE · ZERO FRAMEWORKS',repo:GH}
+];
+ $('#ctrack').innerHTML=PROJECTS.map(p=>`
+  <article class="pcard" data-cat="${p.cat}" style="--w:${p.w}px">
+    <header class="pc-h mono"><span class="pid">${p.id}</span><span class="tag">${p.tag}</span></header>
+    <h3>${p.title}</h3>
+    <div class="fig">${FIGS[p.fig]()}</div>
+    <p class="desc">${p.desc}</p>
+    <footer class="pc-f mono"><span>${p.stack}</span><span class="met">${p.metric}</span>
+      <a class="plink" href="${p.repo}" target="_blank" rel="noopener" aria-label="${p.title} on GitHub">${ICONS.gh}</a>
+    </footer>
+  </article>`).join('');
+
+/* icon injection for static markup */
+ $$('[data-icon]').forEach(el=>{el.innerHTML=ICONS[el.dataset.icon]||'';});
+
+/* ================= carousel: drag / rubber-band / auto ================= */
+const cbar=$('#cbar'),cidx=$('#cidx');
+class Carousel{
+  constructor(v,track){
+    this.v=v;this.track=track;this.x=0;this.vx=0;this.idx=0;this.max=0;
+    this.anim=null;this.drag=null;this.lastMoved=0;this.resumeAt=0;
+    this.hover=false;this.inView=true;this.timer=null;
+    this.slides=[...track.children];
+    this.measure();
+    v.addEventListener('pointerdown',e=>this.down(e));
+    addEventListener('pointermove',e=>this.move(e));
+    addEventListener('pointerup',e=>this.up(e));
+    addEventListener('pointercancel',e=>this.up(e));
+    v.addEventListener('mouseenter',()=>this.hover=true);
+    v.addEventListener('mouseleave',()=>this.hover=false);
+    v.addEventListener('dragstart',e=>e.preventDefault());
+    track.addEventListener('click',e=>{if(this.lastMoved>10){e.preventDefault();e.stopPropagation();this.lastMoved=0;}},true);
+    new IntersectionObserver(en=>this.inView=en[0].isIntersecting).observe(v);
+    let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{this.measure();this.goto(this.idx,true);},150);});
+    this.apply();this.auto();
+  }
+  visible(){return this.slides.filter(s=>s.style.display!=='none');}
+  measure(){this.max=Math.max(0,this.track.scrollWidth-this.v.clientWidth);}
+  target(i){
+    const s=this.visible();if(!s.length)return 0;
+    i=clamp(i,0,s.length-1);
+    return Math.max(-this.max,-s[i].offsetLeft);
+  }
+  down(e){
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    this.cancelAnim();
+    this.drag={x0:e.clientX,sx:this.x,moved:0,lx:e.clientX,lt:performance.now(),v:0};
+    this.v.classList.add('dragging');
+    this.v.setPointerCapture&&this.v.setPointerCapture(e.pointerId);
+    this.resumeAt=performance.now()+9000;
+  }
+  move(e){
+    if(!this.drag)return;
+    const now=performance.now(),dx=e.clientX-this.drag.x0;
+    this.drag.moved=Math.max(this.drag.moved,Math.abs(dx));
+    let nx=this.drag.sx-dx;
+    if(nx>0)nx*=0.3;
+    else if(nx<-this.max)nx=-this.max+(nx+this.max)*0.3;
+    this.x=nx;
+    const dt=now-this.drag.lt;
+    if(dt>0)this.drag.v=(this.drag.lx-e.clientX)/dt;
+    this.drag.lx=e.clientX;this.drag.lt=now;
+    this.apply();
+  }
+  up(){
+    if(!this.drag)return;
+    const v=this.drag.v,moved=this.drag.moved;
+    this.lastMoved=moved;this.drag=null;
+    this.v.classList.remove('dragging');
+    const s=this.visible();
+    const cx=clamp(this.x,-this.max,0);
+    let best=0,bd=1e9;
+    s.forEach((el,j)=>{const d=Math.abs(-el.offsetLeft-cx);if(d<bd){bd=d;best=j;}});
+    let i=this.idx;
+    if(moved>=8&&Math.abs(v)>0.35)i=clamp(this.idx+(v>0?1:-1),0,s.length-1);
+    else if(moved>=8)i=best;
+    this.idx=i;this.vx=0;
+    this.springTo(this.target(i));
+    this.resumeAt=performance.now()+9000;
+  }
+  springTo(t){
+    this.cancelAnim();
+    const step=()=>{
+      this.vx=(this.vx+(t-this.x)*0.11)*0.80;
+      this.x+=this.vx;
+      if(Math.abs(t-this.x)<0.5&&Math.abs(this.vx)<0.15){this.x=t;this.vx=0;this.apply();return;}
+      this.apply();this.anim=requestAnimationFrame(step);
+    };
+    this.anim=requestAnimationFrame(step);
+  }
+  cancelAnim(){if(this.anim){cancelAnimationFrame(this.anim);this.anim=null;}this.vx=0;}
+  apply(){
+    this.track.style.transform=`translate3d(${this.x.toFixed(2)}px,0,0)`;
+    const p=this.max>0?clamp(-this.x/this.max,0,1):0;
+    cbar.style.width=(p*100).toFixed(1)+'%';
+    const s=this.visible(),n=Math.max(1,s.length);
+    cidx.textContent=`${String(clamp(this.idx+1,1,n)).padStart(2,'0')} / ${String(n).padStart(2,'0')}`;
+  }
+  goto(i,instant){
+    const s=this.visible();this.idx=clamp(i,0,s.length-1);
+    const t=this.target(this.idx);
+    if(instant){this.cancelAnim();this.x=t;this.apply();}
+    else this.springTo(t);
+  }
+  next(){const s=this.visible();this.goto(this.idx>=s.length-1?0:this.idx+1);}
+  prev(){const s=this.visible();this.goto(this.idx<=0?s.length-1:this.idx-1);}
+  auto(){
+    clearTimeout(this.timer);
+    this.timer=setTimeout(()=>{
+      if(this.inView&&!this.hover&&!this.drag&&!document.hidden&&!RM&&performance.now()>this.resumeAt)this.next();
+      this.auto();
+    },6000);
+  }
+  filter(cat){
+    this.track.style.opacity='0';
+    setTimeout(()=>{
+      this.slides.forEach(sl=>sl.style.display=(cat==='all'||sl.dataset.cat===cat)?'':'none');
+      this.measure();this.cancelAnim();this.idx=0;this.x=this.target(0);this.apply();
+      this.track.style.opacity='1';this.resumeAt=performance.now()+6000;
+    },200);
+  }
+}
+const C=new Carousel($('#cviewport'),$('#ctrack'));
+ $('#pnext').addEventListener('click',()=>{C.next();C.resumeAt=performance.now()+9000;});
+ $('#pprev').addEventListener('click',()=>{C.prev();C.resumeAt=performance.now()+9000;});
+ $$('.tab').forEach(t=>t.addEventListener('click',()=>{
+  $$('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  C.filter(t.dataset.cat);
+}));
+
+/* ================= reveals, stagger, counters ================= */
+ $$('[data-stagger]').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--d',(i*80)+'ms')));
+function countUp(el){
+  if(el._c)return;el._c=1;
+  const t=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),suf=el.dataset.suf||'';
+  const t0=performance.now(),D=1400;
+  (function f(n){const p=Math.min(1,(n-t0)/D),e=1-Math.pow(1-p,3);
+    el.textContent=(t*e).toFixed(dec)+suf;if(p<1)requestAnimationFrame(f);})(t0);
+}
+const ro=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(countUp);
+    if(e.target.dataset.count)countUp(e.target);
+    ro.unobserve(e.target);
+  }
+}),{threshold:0.12,rootMargin:'0px 0px -6% 0px'});
+ $$('[data-reveal]').forEach(el=>ro.observe(el));
+
+/* ================= nav, menu, progress, dockbar ================= */
+const burger=$('#burger');
+burger.addEventListener('click',()=>document.body.classList.toggle('menu-open'));
+ $$('#menu a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-open')));
+
+const spy=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)$$('.mainnav a').forEach(a=>a.classList.toggle('on',a.dataset.nav===e.target.id));
+}),{rootMargin:'-45% 0px -50% 0px'});
+['about','experience','projects','contact'].forEach(id=>spy.observe($('#'+id)));
+
+const hero=$('#home'),heroInner=$('#heroInner'),prog=$('#prog'),dockbar=$('#dockbar');
+let scY=0,contactOn=false;
+new IntersectionObserver(en=>{contactOn=en[0].isIntersecting;dock();},{threshold:0.1}).observe($('#contact'));
+function dock(){
+  const past=scY>hero.offsetHeight*0.55;
+  const nearEnd=(scY+innerHeight)>document.documentElement.scrollHeight-140;
+  dockbar.classList.toggle('on',past&&!contactOn&&!nearEnd);
+}
+addEventListener('scroll',()=>{
+  scY=window.scrollY;
+  prog.style.transform=`scaleX(${scY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
+  if(scY<hero.offsetHeight){
+    heroInner.style.transform=`translateY(${(scY*0.22).toFixed(1)}px)`;
+    heroInner.style.opacity=Math.max(0,1-scY/(hero.offsetHeight*0.8)).toFixed(2);
+  }
+  dock();
+},{passive:true});
+
+/* ================= flip cards on touch ================= */
+const canHover=matchMedia('(hover:hover)').matches;
+if(!canHover)$$('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('flipped')));
+
+/* ================= toast + clipboard ================= */
+function toast(msg){
+  const t=$('#toast');t.textContent=msg;t.classList.add('on');
+  clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600);
+}
+const WCID='wxid_aa5pkvpudilm22';
+function copyText(txt){
+  const done=()=>toast('COPIED — '+txt);
+  const legacy=()=>{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(_){toast('COPY FAILED — '+txt);}ta.remove();};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(legacy);}
+  else legacy();
+}
+
+/* ================= CV MODAL ================= */
+const cvModal=$('#cvModal'),cvClose=$('#cvClose');
+let lastFocus=null;
+function openCv(){
+  if(cvModal.classList.contains('open'))return;
+  lastFocus=document.activeElement;
+  cvModal.classList.add('open');
+  document.body.classList.add('cv-open');
+  setTimeout(()=>cvClose.focus(),80);
+}
+function closeCv(){
+  cvModal.classList.remove('open');
+  document.body.classList.remove('cv-open');
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+ $('#cvBtn').addEventListener('click',openCv);
+ $('#cvBtnM').addEventListener('click',()=>{document.body.classList.remove('menu-open');openCv();});
+ $('#cvBtn2').addEventListener('click',openCv);
+cvClose.addEventListener('click',closeCv);
+ $('.cvbackdrop').addEventListener('click',closeCv);
+
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(cvModal.classList.contains('open'))closeCv();
+    else document.body.classList.remove('menu-open');
+  }
+  /* simple focus trap while the CV is open */
+  if(e.key==='Tab'&&cvModal.classList.contains('open')){
+    const f=[...cvModal.querySelectorAll('button,a[href]')].filter(el=>el.offsetParent!==null);
+    if(!f.length)return;
+    const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+});
+
+/* print: only the CV document, on white */
+ $('#cvPrint').addEventListener('click',()=>{
+  document.documentElement.classList.add('printing-cv');
+  setTimeout(()=>window.print(),80);
+});
+addEventListener('afterprint',()=>document.documentElement.classList.remove('printing-cv'));
+
+/* WeChat ID copy */
+ $('#wcCopy').addEventListener('click',e=>{e.stopPropagation();copyText(WCID);});
+ $('#wcRow').addEventListener('click',e=>{e.preventDefault();copyText(WCID);});
+
+/* ================= procedural audio (deep-space drone) ================= */
+let AC=null,master=null,audioOn=false;
+function buildAudio(){
+  AC=new (window.AudioContext||window.webkitAudioContext)();
+  master=AC.createGain();master.gain.value=0;master.connect(AC.destination);
+  const osc=(f,g)=>{const o=AC.createOscillator(),gn=AC.createGain();
+    o.frequency.value=f;gn.gain.value=g;o.connect(gn);gn.connect(master);o.start();};
+  osc(48,0.20);osc(72.4,0.10);osc(96.6,0.05);osc(24,0.12);
+  const sh=AC.createOscillator(),shg=AC.createGain(),lfo=AC.createOscillator(),lg=AC.createGain();
+  sh.frequency.value=144.3;shg.gain.value=0.03;lfo.frequency.value=0.06;lg.gain.value=0.025;
+  lfo.connect(lg);lg.connect(shg.gain);sh.connect(shg);shg.connect(master);lfo.start();sh.start();
+  const len=AC.sampleRate*2,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);
+  let last=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+0.02*w)/1.02;d[i]=last*3.5;}
+  const src=AC.createBufferSource();src.buffer=buf;src.loop=true;
+  const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=240;
+  const ng=AC.createGain();ng.gain.value=0.05;
+  src.connect(f);f.connect(ng);ng.connect(master);src.start();
+}
+function ping(){
+  if(!AC||!audioOn)return;
+  const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
+  o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(430,t+1.2);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.06,t+0.04);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+1.4);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+1.5);
+}
+function toggleAudio(){
+  if(!AC)buildAudio();
+  if(AC.state==='suspended')AC.resume();
+  audioOn=!audioOn;
+  master.gain.cancelScheduledValues(AC.currentTime);
+  master.gain.linearRampToValueAtTime(audioOn?0.6:0,AC.currentTime+0.8);
+  const b=$('#sndBtn');b.classList.toggle('on',audioOn);b.setAttribute('aria-pressed',audioOn);
+  $('#sndLbl').textContent=audioOn?'AUDIO ON — DEEP-SPACE DRONE':'AUDIO OFF — CLICK REEL TO UNMUTE';
+  toast(audioOn?'AUDIO ON — PROCEDURAL DRONE':'AUDIO MUTED');
+}
+ $('#sndBtn').addEventListener('click',toggleAudio);
+hero.addEventListener('click',e=>{if(e.target.closest('a,button'))return;toggleAudio();});
+
+/* ================= hero "reel": slow-motion orbital simulation ================= */
+const cv=$('#reel'),c=cv.getContext('2d');
+let W=0,H=0,DPR=1,neb=null,stars=[],sys=null;
+let heroVisible=true,meteor=null,nextMeteor=performance.now()+5000;
+const t0=performance.now();let lastT=t0,frames=0,fpsT=t0,hudT=0;
+
+function initStars(){
+  stars=[];const n=Math.round(W*H/9000);
+  for(let i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,z:Math.random(),
+    r:0.4+Math.random()**2*1.6,p:Math.random()*6.283,s:0.3+Math.random()*1.2,o:i%12===0});
+}
+function initSys(){
+  const m=W<760,s=m?Math.min(W,H)/900:Math.min(W,H)/780;
+  sys={cx:m?W*0.5:W*0.66,cy:m?H*0.30:H*0.42,
+    orbits:[
+      {rx:110*s,ry:44*s,rot:-0.35,w:0.16,a:1.2,size:3.4,col:'216,219,224',span:0.55},
+      {rx:180*s,ry:70*s,rot:0.30,w:0.10,a:2.2,size:5.2,col:'255,178,138',span:0.85,moon:{d:26*s,w:1.2,a:0,size:1.6}},
+      {rx:265*s,ry:100*s,rot:-0.12,w:0.062,a:4.4,size:4.0,col:'207,211,218',span:1.15}
+    ]};
+}
+function makeNebula(){
+  neb=document.createElement('canvas');neb.width=W*DPR;neb.height=H*DPR;
+  const g=neb.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);
+  const blob=(x,y,r,col)=>{const rg=g.createRadialGradient(x,y,0,x,y,r);
+    rg.addColorStop(0,col);rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(x-r,y-r,r*2,r*2);};
+  blob(sys.cx,sys.cy,Math.max(W,H)*0.38,'rgba(255,92,26,0.055)');
+  blob(W*0.18,H*0.25,W*0.42,'rgba(130,140,160,0.05)');
+  blob(W*0.55,H*1.0,W*0.5,'rgba(90,100,120,0.05)');
+  blob(W*0.85,H*0.15,W*0.3,'rgba(255,140,90,0.03)');
+}
+function orbPos(o,a){
+  const co=Math.cos(o.rot),si=Math.sin(o.rot),x=o.rx*Math.cos(a),y=o.ry*Math.sin(a);
+  return{x:sys.cx+x*co-y*si,y:sys.cy+x*si+y*co};
+}
+function resize(){
+  DPR=Math.min(2,devicePixelRatio||1);
+  W=cv.clientWidth;H=cv.clientHeight;
+  cv.width=W*DPR;cv.height=H*DPR;c.setTransform(DPR,0,0,DPR,0,0);
+  initStars();initSys();makeNebula();
+}
+resize();addEventListener('resize',resize);
+new IntersectionObserver(en=>heroVisible=en[0].isIntersecting,{rootMargin:'120px'}).observe(hero);
+
+/* fixed starfield tiles + grain drift */
+const grainEl=$('#grain'),sf1=$('#sf1'),sf2=$('#sf2');
+function starTileURL(n,size,rmax){
+  const R=RNG(n*13+size);let s='';
+  for(let i=0;i<n;i++)s+=`<circle cx="${(R()*size).toFixed(1)}" cy="${(R()*size).toFixed(1)}" r="${(0.3+R()*rmax).toFixed(2)}" fill="#cfd4db" opacity="${(0.12+R()*0.5).toFixed(2)}"/>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">${s}</svg>`)}")`;
+}
+sf1.style.backgroundImage=starTileURL(46,520,1.0);
+sf2.style.backgroundImage=starTileURL(16,900,1.6);
+
+function updateTextures(now){
+  const gy=((scY*0.15+now*0.006)%260+260)%260;
+  grainEl.style.backgroundPosition=`0px -${gy.toFixed(1)}px`;
+  sf1.style.backgroundPosition=`0px -${((scY*0.10)%520+520)%520}px`;
+  sf2.style.backgroundPosition=`0px -${((scY*0.035)%900+900)%900}px`;
+}
+
+const fpsEl=$('#fps'),tcEl=$('#tc');
+function fmt(sec){
+  const m=Math.floor(sec/60),s=Math.floor(sec%60),d=Math.floor((sec%1)*10);
+  return `T+${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${d}`;
+}
+
+function draw(now){
+  const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;
+  updateTextures(now);
+  if(!heroVisible||document.hidden){requestAnimationFrame(draw);return;}
+  const t=(now-t0)/1000;
+  frames++;if(now-fpsT>500){fpsEl.textContent=Math.round(frames*1000/(now-fpsT));frames=0;fpsT=now;}
+  if(now-hudT>100){hudT=now;tcEl.textContent=fmt(t);}
+
+  c.fillStyle='#060608';c.fillRect(0,0,W,H);
+  c.drawImage(neb,0,0,W,H);
+
+  for(const st of stars){
+    const par=scY*(0.04+st.z*0.16);
+    let y=(st.y-par)%H;if(y<0)y+=H;
+    let x=(st.x+t*(2+st.z*6))%W;
+    const tw=0.55+0.45*Math.sin(t*st.s+st.p);
+    c.globalAlpha=(0.22+st.z*0.6)*tw;
+    c.fillStyle=st.o?'#ffb089':'#d5d9df';
+    c.beginPath();c.arc(x,y,st.r,0,6.283);c.fill();
+  }
+  c.globalAlpha=1;
+
+  for(let i=0;i<sys.orbits.length;i++){
+    const o=sys.orbits[i];
+    c.strokeStyle='rgba(199,203,209,0.10)';c.lineWidth=1;
+    c.setLineDash(i===2?[2,6]:[]);
+    c.beginPath();c.ellipse(sys.cx,sys.cy,o.rx,o.ry,o.rot,0,6.283);c.stroke();
+    c.setLineDash([]);
+  }
+  for(const o of sys.orbits){
+    o.a+=o.w*dt;
+    for(let i=0;i<10;i++){
+      const a0=o.a-o.span*(i+1)/10,a1=o.a-o.span*i/10;
+      c.strokeStyle=`rgba(${o.col},${(0.32*(1-i/10)).toFixed(3)})`;c.lineWidth=1.4;
+      c.beginPath();c.ellipse(sys.cx,sys.cy,o.rx,o.ry,o.rot,a0,a1);c.stroke();
+    }
+    const p=orbPos(o,o.a);
+    c.fillStyle=`rgb(${o.col})`;
+    c.beginPath();c.arc(p.x,p.y,o.size,0,6.283);c.fill();
+    if(o.moon){
+      o.moon.a+=o.moon.w*dt;
+      const mx=p.x+Math.cos(o.moon.a)*o.moon.d,my=p.y+Math.sin(o.moon.a)*o.moon.d*0.5;
+      c.fillStyle='#9aa0a8';c.beginPath();c.arc(mx,my,o.moon.size,0,6.283);c.fill();
+    }
+  }
+  const Sp=Math.min(W,H)*0.09;
+  c.strokeStyle='rgba(255,180,140,0.26)';c.lineWidth=1;
+  c.beginPath();c.moveTo(sys.cx-Sp,sys.cy);c.lineTo(sys.cx+Sp,sys.cy);
+  c.moveTo(sys.cx,sys.cy-Sp);c.lineTo(sys.cx,sys.cy+Sp);c.stroke();
+  const Rg=Math.min(W,H)*0.075,g=c.createRadialGradient(sys.cx,sys.cy,0,sys.cx,sys.cy,Rg);
+  g.addColorStop(0,'rgba(255,244,235,0.9)');g.addColorStop(0.15,'rgba(255,150,80,0.35)');
+  g.addColorStop(0.5,'rgba(255,92,26,0.10)');g.addColorStop(1,'rgba(255,92,26,0)');
+  c.fillStyle=g;c.beginPath();c.arc(sys.cx,sys.cy,Rg,0,6.283);c.fill();
+  c.fillStyle='#fff6ef';c.beginPath();c.arc(sys.cx,sys.cy,3.5,0,6.283);c.fill();
+
+  if(!meteor&&now>nextMeteor){
+    meteor={x:W*(0.2+Math.random()*0.75),y:Math.random()*H*0.35,
+      vx:-(55+Math.random()*55),vy:45+Math.random()*45,born:now,life:2600+Math.random()*1200};
+    ping();
+  }
+  if(meteor){
+    const age=now-meteor.born;
+    if(age>meteor.life){meteor=null;nextMeteor=now+7000+Math.random()*8000;}
+    else{
+      meteor.x+=meteor.vx*dt;meteor.y+=meteor.vy*dt;
+      const sp=Math.hypot(meteor.vx,meteor.vy),k=Math.sin(Math.PI*age/meteor.life),len=72;
+      const tx=meteor.x-meteor.vx/sp*len,ty=meteor.y-meteor.vy/sp*len;
+      const mg=c.createLinearGradient(meteor.x,meteor.y,tx,ty);
+      mg.addColorStop(0,`rgba(255,235,220,${(0.8*k).toFixed(3)})`);mg.addColorStop(1,'rgba(255,235,220,0)');
+      c.strokeStyle=mg;c.lineWidth=1.6;
+      c.beginPath();c.moveTo(meteor.x,meteor.y);c.lineTo(tx,ty);c.stroke();
+    }
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+/* ================= cursor RA/DEC readout ================= */
+const coordsEl=$('#coords'),p2=n=>String(n).padStart(2,'0');
+hero.addEventListener('pointermove',e=>{
+  const r=hero.getBoundingClientRect(),u=(e.clientX-r.left)/r.width,v=clamp((e.clientY-r.top)/r.height,0,1);
+  const ra=u*24,dec=v*180-90;
+  const h=Math.floor(ra),m=Math.floor((ra-h)*60),s=Math.floor(((ra-h)*60-m)*60);
+  const sg=dec<0?'-':'+',ad=Math.abs(dec),d=Math.floor(ad),dm=Math.floor((ad-d)*60),ds=Math.floor(((ad-d)*60-dm)*60);
+  coordsEl.textContent=`RA ${p2(h)}:${p2(m)}:${p2(s)} · DEC ${sg}${p2(d)}°${p2(dm)}′${p2(ds)}″`;
+});
+
+/* duplicate marquee set for a seamless loop */
+const mq=document.querySelector('.mq');
+mq.appendChild($('#mqSet').cloneNode(true)).setAttribute('aria-hidden','true');
+})();
+</script>
+ <script>
+  function updateColomboTime() {
+    const options = {
+      timeZone: 'Asia/Colombo',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
+    };
+    const now = new Date();
+    document.getElementById('local-time').textContent =
+      now.toLocaleTimeString('en-US', options) + ' ';
+  }
+  updateColomboTime();
+  setInterval(updateColomboTime, 1000);
+</script>
+</body>
+</html>

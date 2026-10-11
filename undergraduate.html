@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undergraduate Presentations &amp; Projects — Pavith P. Dissanayake</title>
+<meta name="description" content="Undergraduate archive of Pavith P. Dissanayake — BSc Physics & Astronomy coursework presentations and the final-year project, University of Lucknow, 2022–2025.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23060608'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23ff5c1a' stroke-width='3'/%3E%3Ctext x='16' y='21.5' font-family='monospace' font-size='12' font-weight='bold' fill='%23ff5c1a' text-anchor='middle'%3EPD%3C/text%3E%3C/svg%3E">
+<!--
+  ============================================================
+  undergraduate.html — Undergraduate archive page
+  NOTES:
+  1. All file links live in ONE place: the LINKS object at the
+     top of the <script> (EDIT ZONE). Change them there only.
+  2. The FYP tile currently points to a LOCAL PDF:
+     assets/undergraduate-project.pdf
+     -> either name your PDF file exactly that, inside an
+        "assets" folder next to this page, or
+     -> replace that value with your OneDrive share link.
+  3. Back-links point to "index.html" — change if your
+     portfolio file is named differently.
+  4. "Next" card points to postgraduate.html — build that
+     page next, or update the href.
+  ============================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060608; --bg2:#08080b; --panel:#0e0e12; --panel2:#101017;
+    --line:#1c1c22; --line2:#2a2a32;
+    --txt:#d6d9de; --sub:#8f949d; --silver:#c7cbd1;
+    --orange:#ff5c1a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:'Archivo',sans-serif;font-size:15px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--orange);color:#000}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:#0a0a0e}
+  ::-webkit-scrollbar-thumb{background:#26262e;border:2px solid #0a0a0e}
+  ::-webkit-scrollbar-thumb:hover{background:var(--orange)}
+  :focus-visible{outline:1px solid var(--orange);outline-offset:3px}
+  a{color:inherit}
+  .mono{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+
+  /* ---------- fixed texture layers ---------- */
+  .sf{position:fixed;inset:0;pointer-events:none;z-index:0;background-repeat:repeat}
+  #sf1{opacity:.45;animation:driftA 300s linear infinite}
+  #sf2{opacity:.3;animation:driftB 480s linear infinite}
+  @keyframes driftA{to{background-position:0 520px}}
+  @keyframes driftB{to{background-position:0 900px}}
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:95;opacity:.07;background-repeat:repeat;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    animation:driftG 140s linear infinite}
+  @keyframes driftG{to{background-position:0 260px}}
+  main,footer{position:relative;z-index:1}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:fixed;top:0;left:0;right:0;height:58px;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 20px;background:rgba(6,6,8,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--orange);transform:scaleX(0);transform-origin:left;z-index:2}
+  .tb-back{display:inline-flex;align-items:center;gap:10px;background:none;border:1px solid var(--line2);color:var(--silver);height:38px;padding:0 14px;cursor:pointer;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.14em;transition:all .25s;text-transform:uppercase;text-decoration:none}
+  .tb-back:hover{border-color:var(--orange);color:var(--orange)}
+  .tb-back svg,.icobtn svg{width:14px;height:14px}
+  .tb-mid{color:var(--sub)}
+  .tb-mid b{color:var(--orange);font-weight:400}
+  .tb-act{display:flex;gap:8px}
+  .icobtn{width:38px;height:38px;border:1px solid var(--line2);background:none;color:var(--silver);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s}
+  .icobtn:hover{border-color:var(--orange);color:var(--orange)}
+
+  /* ---------- page frame ---------- */
+  .apage{max-width:1080px;margin:0 auto;padding:58px 24px 0}
+  .ahead{border-top:2px solid var(--orange);margin-top:38px;padding-top:28px}
+  .kicker{color:var(--orange);display:flex;align-items:center;gap:10px}
+  .kicker .sq{width:8px;height:8px;background:var(--orange);display:inline-block;flex:none}
+  h1.title{font-weight:800;font-variation-settings:'wdth' 112;line-height:1.1;letter-spacing:-.01em;font-size:clamp(1.75rem,4.4vw,2.9rem);margin-top:20px}
+  .byline{color:var(--sub);margin-top:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chip{border:1px solid var(--line2);padding:7px 12px;color:var(--sub)}
+  .chip b{color:var(--txt);font-weight:400}
+  a.chip{color:var(--silver);text-decoration:none;transition:all .25s}
+  a.chip:hover{border-color:var(--orange);color:var(--orange)}
+  .chip svg{width:11px;height:11px;vertical-align:-1px;margin-left:6px}
+
+  /* ---------- stats strip ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line2);margin-top:56px;background:rgba(10,10,14,.4)}
+  .stat{padding:22px 20px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0}
+  .stat .num{display:block;font-weight:800;font-variation-settings:'wdth' 118;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1;color:var(--silver)}
+  .stat:first-child .num{color:var(--orange)}
+  .stat .lbl{display:block;margin-top:9px;color:var(--sub)}
+
+  .lead{margin-top:34px;color:#b4b9c1;font-size:16px;line-height:1.75;max-width:68ch}
+
+  /* ---------- section heads ---------- */
+  h2.sech{display:flex;align-items:baseline;gap:14px;font-weight:800;font-variation-settings:'wdth' 116;text-transform:uppercase;font-size:21px;letter-spacing:.005em;padding-bottom:12px;border-bottom:1px solid var(--line);margin-top:64px}
+  h2.sech:first-of-type{margin-top:56px}
+  h2.sech .n{color:var(--orange);font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em}
+  .secnote{display:block;margin-top:10px;color:var(--sub)}
+
+  /* ---------- catalog index ---------- */
+  .man-title{border:1px solid var(--line2);border-bottom:0;background:var(--panel);padding:12px 18px;color:var(--sub);margin-top:34px;display:flex;justify-content:space-between}
+  .man-title b{color:var(--orange);font-weight:400}
+  .irow{display:grid;grid-template-columns:96px 1.6fr 1fr 86px;align-items:center;border:1px solid var(--line);border-top:0;background:rgba(10,10,14,.35);text-decoration:none;transition:all .2s}
+  .irow:hover{background:#101017;box-shadow:inset 3px 0 0 var(--orange)}
+  .irow>*{padding:12px 16px}
+  .irow .code{color:var(--orange)}
+  .irow .ttl{color:var(--txt);font-family:'Archivo',sans-serif;font-size:14px;letter-spacing:0;text-transform:none}
+  .irow .typ{color:var(--sub)}
+  .irow .go{color:var(--silver);display:flex;align-items:center;gap:7px}
+  .irow .go [data-icon]{width:11px;height:11px}
+  .irow:hover .go{color:var(--orange)}
+
+  /* ---------- tiles ---------- */
+  .uagrid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:34px}
+  .span7{grid-column:span 7}.span5{grid-column:span 5}.span12{grid-column:span 12}
+  .utile{border:1px solid var(--line2);background:var(--panel);padding:20px 22px 18px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,border-color .25s;scroll-margin-top:86px}
+  .utile:hover{transform:translateY(-3px);border-color:#3d3d48}
+  .pc-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .pid{color:var(--orange)}
+  .tag{color:var(--sub);border:1px solid var(--line2);padding:3px 8px;font-size:9px;white-space:nowrap}
+  .utile h3{font-weight:800;font-variation-settings:'wdth' 118;text-transform:uppercase;font-size:20px;letter-spacing:.01em;line-height:1.1}
+  .fig{border:1px solid var(--line);background:#0a0a0f;padding:10px;transition:border-color .25s}
+  .utile:hover .fig{border-color:#3d3d48}
+  .figsvg{width:100%;height:auto;display:block}
+  .utile .desc{font-size:13px;color:#a9aeb5;line-height:1.55;flex:1}
+  .pc-f{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--sub);border-top:1px solid var(--line);padding-top:13px}
+  .pbtn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:40px;padding:0 16px;border:1px solid var(--line2);background:none;color:var(--silver);font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.13em;cursor:pointer;transition:all .25s;text-decoration:none;text-transform:uppercase}
+  .pbtn:hover{border-color:var(--orange);color:var(--orange)}
+  .pbtn.primary{background:var(--orange);border-color:var(--orange);color:#0b0604;font-weight:700}
+  .pbtn.primary:hover{background:#ff7137;color:#0b0604}
+  .pbtn.block{width:100%}
+  .pbtn [data-icon]{width:14px;height:14px;flex:none}
+
+  /* ---------- FYP feature tile ---------- */
+  .utile.fyp{border-top:2px solid var(--orange)}
+  .utile.fyp:hover{border-color:#3d3d48;border-top:2px solid var(--orange)}
+  .fypin{display:grid;grid-template-columns:5fr 7fr;gap:24px;align-items:start}
+  .fypfig .figcap{display:block;margin-top:10px;color:var(--sub)}
+  .fypbody{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .fypmeta{color:var(--sub);line-height:1.8}
+  .fspecs{border-top:1px solid var(--line)}
+  .fspec{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line);align-items:baseline}
+  .fspec:last-child{border-bottom:0}
+  .fspec .k{color:var(--sub)}
+  .fspec .v{font-family:'Archivo',sans-serif;text-transform:none;letter-spacing:0;font-size:13.5px;color:#b4b9c1}
+
+  .aempty{margin-top:36px;border:1px dashed var(--line2);padding:24px;text-align:center;color:#5b606a}
+
+  /* ---------- author + prev/next ---------- */
+  .author{margin-top:64px;border:1px solid var(--line2);background:var(--panel);padding:22px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .author img{width:72px;height:72px;border:1px solid var(--line2);padding:4px;background:var(--panel2);filter:grayscale(1) contrast(1.08) brightness(.85);transition:filter .5s;flex:none}
+  .author:hover img{filter:grayscale(.25) contrast(1.05) brightness(.95)}
+  .author h4{font-weight:800;font-variation-settings:'wdth' 116;text-transform:uppercase;font-size:17px}
+  .author .ar{color:var(--sub);margin-top:4px}
+  .author .achips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .navrow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .navcard{display:flex;align-items:center;gap:18px;border:1px solid var(--line2);background:rgba(10,10,14,.35);padding:22px 24px;text-decoration:none;transition:all .25s}
+  .navcard:hover{border-color:var(--orange);transform:translateY(-2px)}
+  .navcard .ntxt{flex:1;min-width:0}
+  .navcard .nk{color:var(--orange)}
+  .navcard h4{font-weight:700;font-size:15.5px;line-height:1.35;margin-top:8px;font-variation-settings:'wdth' 106}
+  .navcard .na{color:var(--sub);transition:all .25s;flex:none}
+  .navcard:hover .na{color:var(--orange)}
+  .navcard .na svg{width:22px;height:22px}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);margin-top:80px;background:var(--bg)}
+  .frow{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:22px 24px;max-width:1080px;margin:0 auto;color:var(--sub)}
+  .frow a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:color .2s}
+  .frow a:hover{color:var(--orange)}
+  .frow svg{width:13px;height:13px}
+
+  #toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,16px);opacity:0;transition:.35s;z-index:150;background:#0d0d12;border:1px solid var(--line2);border-left:2px solid var(--orange);padding:13px 18px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;pointer-events:none;color:var(--txt);max-width:calc(100vw - 40px);text-align:center}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- reveals ---------- */
+  [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.16,.68,.3,1) var(--d,0ms)}
+  [data-reveal].in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:900px){
+    .apage .uagrid .span7,.apage .uagrid .span5{grid-column:span 12}
+    .fypin{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){border-left:0}
+    .stat{border-top:1px solid var(--line)}
+    .stat:nth-child(-n+2){border-top:0}
+    .tb-mid{display:none}
+    .irow{grid-template-columns:88px 1fr 72px}
+    .irow .typ{display:none}
+  }
+  @media(max-width:700px){
+    .apage{padding:58px 16px 0}
+    .navrow{grid-template-columns:1fr}
+    .fspec{grid-template-columns:92px 1fr}
+    .irow{grid-template-columns:70px 1fr 60px}
+    .irow>*{padding:11px 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #sf1,#sf2,.grain{animation:none!important}
+    [data-reveal]{transition:none;opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+  @media print{
+    .sf,.grain,.topbar,#toast,.navrow,.progress{display:none!important}
+    body{background:#fff!important;color:#111}
+    .apage{padding-top:0}
+    .utile,.stats,.author,.irow{border-color:#bbb!important;background:#fff!important}
+    .utile .desc,.fspec .v,.lead{color:#222!important}
+    .utile h3,h2.sech,.author h4,.irow .ttl{color:#000!important}
+    .pbtn.primary{background:#c2410c!important;border-color:#c2410c!important;color:#fff!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="sf" id="sf1"></div>
+<div class="sf" id="sf2"></div>
+<div class="grain"></div>
+
+<header class="topbar" id="top">
+  <a class="tb-back" href="index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><polyline points="15 18 9 12 15 6"/></svg>
+    PORTFOLIO
+  </a>
+  <span class="tb-mid mono"><b>UG-ARCHIVE</b> — PRESENTATIONS &amp; PROJECTS</span>
+  <div class="tb-act">
+    <a class="icobtn" href="https://github.com/PavithPDissanayake" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3C5.4.3 0 5.7 0 12.3c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.8-1.6 8.2-6.1 8.2-11.4C24 5.7 18.6.3 12 .3z"/></svg>
+    </a>
+    <button class="icobtn" id="copyLink" aria-label="Copy page link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    </button>
+  </div>
+  <span class="progress" id="prog"></span>
+</header>
+
+<main>
+  <div class="apage">
+
+    <!-- ================= ARCHIVE HEADER ================= -->
+    <header class="ahead" data-reveal>
+      <p class="mono kicker"><span class="sq"></span>ARCHIVE — UNDERGRADUATE / BSC PHYSICS &amp; ASTRONOMY</p>
+      <h1 class="title">Undergraduate Presentations &amp; Projects</h1>
+      <p class="byline mono">UNIVERSITY OF LUCKNOW · INDIA · 2022 – 2025</p>
+      <div class="chips mono">
+        <span class="chip">BSC · <b>2022 – 2025</b></span>
+        <span class="chip"><b>04</b> PRESENTATIONS · <b>01</b> PROJECT</span>
+        <span class="chip">SLIDES HOSTED ON <b>ONEDRIVE</b></span>
+        <a class="chip" href="index.html#about">GET TO KNOW ABOUT THE AUTHOR<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+      </div>
+    </header>
+
+    <!-- ================= KEY NUMBERS ================= -->
+    <div class="stats" data-reveal style="--d:120ms">
+      <div class="stat"><span class="num" data-count="5">0</span><span class="lbl mono">ENTRIES IN THIS ARCHIVE</span></div>
+      <div class="stat"><span class="num" data-count="4">0</span><span class="lbl mono">COURSEWORK PRESENTATIONS</span></div>
+      <div class="stat"><span class="num" data-count="1">0</span><span class="lbl mono">CAPSTONE PROJECT REPORT</span></div>
+      <div class="stat"><span class="num" data-count="3">0</span><span class="lbl mono">YEAR BSC PROGRAMME</span></div>
+    </div>
+
+    <p class="lead" data-reveal>Every seminar deck and defense from the BSc years — cataloged, described and linked in one place. The four presentations were prepared for astronomy coursework across the degree; the capstone tile carries the full final-year project report. Slide decks open directly from OneDrive; the project report is served as a PDF.</p>
+
+    <!-- ================= CATALOG INDEX ================= -->
+    <div class="man-title mono" data-reveal><span>CATALOG INDEX</span><b>05 ENTRIES</b></div>
+    <div id="idxwrap"></div>
+
+    <!-- ================= 01 PRESENTATIONS ================= -->
+    <h2 class="sech" data-reveal><span class="n">01</span>PRESENTATIONS — COURSEWORK SEMINARS</h2>
+    <span class="secnote mono" data-reveal>FOUR ASTRONOMY DECKS · PPTX · OPEN IN A NEW TAB VIA ONEDRIVE</span>
+    <div class="uagrid" id="deckgrid"></div>
+
+    <!-- ================= 02 CAPSTONE ================= -->
+    <h2 class="sech" data-reveal><span class="n">02</span>CAPSTONE — FINAL YEAR PROJECT</h2>
+    <span class="secnote mono" data-reveal>THE BSC CLOSES HERE — FULL PROJECT REPORT AS A PDF DOCUMENT</span>
+    <div class="uagrid" id="fypgrid"></div>
+
+    <div class="aempty mono" data-reveal>MORE ENTRIES ARE BEING CATALOGED — SEMINARS &amp; COURSEWORK TALKS ARE ADDED AS THEY ARE DIGITIZED</div>
+
+    <!-- ================= AUTHOR + PREV/NEXT ================= -->
+    <div class="author" data-reveal>
+      <img src="./assets/potraitforportfolio.jpg" alt="Pavith P. Dissanayake">
+      <div>
+        <h4>PAVITH P. DISSANAYAKE</h4>
+        <p class="ar mono">BSC PHYSICS &amp; ASTRONOMY · DATA ANALYST · ASPIRING ASTROPHYSICIST</p>
+        <div class="achips">
+          <a class="chip" href="index.html#about">GET TO KNOW ABOUT THE AUTHOR<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+          <a class="chip" href="index.html#contact">CONTACT<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="navrow">
+      <a class="navcard" href="geothermal.html" data-reveal>
+        <span class="na"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><polyline points="15 18 9 12 15 6"/></svg></span>
+        <span class="ntxt">
+          <span class="nk mono">PREVIOUS — RESEARCH ARTICLE RA-02</span>
+          <h4>A Study of the Potential Use Cases of Geothermal Energy for Societal Progress and Industrial Advancement in Sri Lanka</h4>
+        </span>
+      </a>
+      <a class="navcard" href="postgraduate.html" data-reveal style="--d:80ms">
+        <span class="ntxt" style="text-align:right">
+          <span class="nk mono">NEXT — POSTGRADUATE ARCHIVE</span>
+          <h4>MSc Presentations &amp; Research Output — From 2025 / 26</h4>
+        </span>
+        <span class="na"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+      </a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="frow mono">
+    <span>© 2025 PAVITH P. DISSANAYAKE — UNDERGRADUATE ARCHIVE</span>
+    <span style="display:flex;gap:22px">
+      <a href="index.html">BACK TO PORTFOLIO<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><polyline points="15 18 9 12 15 6"/></svg></a>
+      <a href="#top">BACK TO TOP<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></a>
+    </span>
+  </div>
+</footer>
+
+<div id="toast" role="status"></div>
+
+<script>
+(()=>{ 'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ==================================================================
+   =====  EDIT ZONE — ALL FILE LINKS LIVE HERE  =====================
+   ==================================================================
+   The four OneDrive presentation links are exact (share tokens
+   preserved). The FYP report currently points to a LOCAL PDF in
+   your assets folder — either name your file "undergraduate-project.pdf"
+   inside /assets, or replace the value below with your OneDrive
+   share link for the PDF.   ================================================================== */
+const LINKS={
+  hubble:'https://openuni-my.sharepoint.com/:p:/g/personal/s20001450_ousl_lk/IQDKqJ7dQZLuQJ6X1MJUOAQfAV16MFs1jywE_7yp5Ijtiho?e=adCH8Y',
+  asteroids:'https://openuni-my.sharepoint.com/:p:/g/personal/s20001450_ousl_lk/IQAYlwlM6PIvQao1FUtMZuMVAf7g5w71IQ4sHJW4zeUCZiE?e=btB4pk',
+  instruments:'https://openuni-my.sharepoint.com/:p:/g/personal/s20001450_ousl_lk/IQC13fDGMgAMSo2Dyl28jp30ARHiarGQdiViCCp0i1BRygw?e=ymQpv4',
+  clusters:'https://openuni-my.sharepoint.com/:p:/g/personal/s20001450_ousl_lk/IQC943leylXHTK_9XBaamLYRATwhACdSuJji9K5P_LTZ0-A?e=A6gxA7',
+  fyp:'assets/application in nuclear radiation in medical sciences.pdf'
+};
+
+/* ================= icons ================= */
+const S=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">${d}</svg>`;
+const F=(d)=>`<svg viewBox="0 0 24 24" fill="currentColor">${d}</svg>`;
+const ICONS={
+  gh:F('<path d="M12 .3C5.4.3 0 5.7 0 12.3c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.8-1.6 8.2-6.1 8.2-11.4C24 5.7 18.6.3 12 .3z"/>'),
+  ax:S('<line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>'),
+  copy:S('<rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
+  screen:S('<rect x="2" y="3" width="20" height="14" rx="1"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>'),
+  doc:S('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>')
+};
+const ico=n=>`<i data-icon="${n}"></i>`;
+function injectIcons(root=document){root.querySelectorAll('[data-icon]').forEach(el=>{if(!el.innerHTML)el.innerHTML=ICONS[el.dataset.icon]||'';});}
+
+/* ================= figure generators (same system as the portfolio) ================= */
+const RNG=s=>{let x=s;return()=>((x=(x*48271)%2147483647)/2147483647);};
+function plot(fn,xl,yl){
+  const W=320,H=156,L=38,R=10,T=12,B=26,pw=W-L-R,ph=H-T-B;
+  let g='';
+  for(let i=0;i<=3;i++){const y=(T+ph*i/3).toFixed(1);g+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#1b1b21"/>`;}
+  for(let i=0;i<=4;i++){const x=(L+pw*i/4).toFixed(1);g+=`<line x1="${x}" y1="${T+ph}" x2="${x}" y2="${T+ph+4}" stroke="#2a2a32"/><line x1="${x}" y1="${T}" x2="${x}" y2="${T+ph}" stroke="#15151a"/>`;}
+  g+=`<line x1="${L}" y1="${T}" x2="${L}" y2="${T+ph}" stroke="#2a2a32"/><line x1="${L}" y1="${T+ph}" x2="${W-R}" y2="${T+ph}" stroke="#2a2a32"/>`;
+  g+=`<text x="${L+pw/2}" y="${H-6}" fill="#6d727c" font-size="8" font-family="Space Mono,monospace" text-anchor="middle" letter-spacing="1">${xl}</text>`;
+  g+=`<text x="${L-6}" y="${T-3}" fill="#6d727c" font-size="8" font-family="Space Mono,monospace" text-anchor="end" letter-spacing="1">${yl}</text>`;
+  return `<svg class="figsvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${g+fn(L,T,pw,ph)}</svg>`;
+}
+function bareplot(fn){
+  const W=320,H=156;
+  return `<svg class="figsvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${fn(10,10,W-20,H-20)}</svg>`;
+}
+const FIGS={
+  /* Hubble's law: velocity-distance scatter + H0 trend */
+  hubble:()=>plot((L,T,pw,ph)=>{
+    const r=RNG(5);let g='';
+    g+=`<path d="M${(L+pw*0.05).toFixed(1)} ${(T+ph*0.92).toFixed(1)} L${(L+pw*0.95).toFixed(1)} ${(T+ph*0.10).toFixed(1)}" stroke="#ff5c1a" stroke-width="1.3" stroke-dasharray="4 4" fill="none"/>`;
+    for(let i=0;i<12;i++){const u=0.08+r()*0.85;let v=0.10+u*0.82+(r()-0.5)*0.14;v=clamp(v,0.05,0.95);
+      g+=`<circle cx="${(L+pw*u).toFixed(1)}" cy="${(T+ph*(1-v)).toFixed(1)}" r="2.1" fill="#c7cbd1" opacity="0.9"/>`;}
+    g+=`<text x="${(L+pw*0.94).toFixed(1)}" y="${(T+ph*0.10+14).toFixed(1)}" fill="#ff5c1a" font-size="8" font-family="Space Mono" text-anchor="end">H0 ~ 70</text>`;
+    return g;
+  },'D [MPC]','V [KM/S]'),
+  /* Main asteroid belt with Kirkwood gaps */
+  asteroids:()=>plot((L,T,pw,ph)=>{
+    const r=RNG(19);let g='';
+    const gaps=[{g:2.50,w:0.06},{g:2.82,w:0.045},{g:2.95,w:0.035},{g:3.27,w:0.045}];
+    const gx=au=>L+pw*((au-2.0)/1.4);
+    for(let i=0;i<26;i++){
+      const au=2.0+(i+0.5)*(1.4/26);
+      let m=1;gaps.forEach(gp=>{m*=clamp(Math.abs(au-gp.g)/gp.w,0.04,1);});
+      const base=0.55+0.45*Math.sin(Math.PI*clamp((au-2.0)/1.4,0,1));
+      const h=Math.min(ph*0.70,ph*0.70*base*m*(0.75+0.5*r()));
+      const x=L+pw*((au-2.0)/1.4),bw=pw/26*0.72;
+      g+=`<rect x="${(x-bw/2).toFixed(1)}" y="${(T+ph-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="#3a3f47" opacity="0.9"/>`;
+    }
+    gaps.forEach(gp=>{
+      g+=`<line x1="${gx(gp.g).toFixed(1)}" y1="${T-1}" x2="${gx(gp.g).toFixed(1)}" y2="${T+ph}" stroke="#ff5c1a" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.75"/>`;
+    });
+    g+=`<text x="${(gx(2.50)+4).toFixed(1)}" y="${(T+9).toFixed(1)}" fill="#ff5c1a" font-size="7" font-family="Space Mono">3:1</text>`;
+    g+=`<text x="${(gx(2.82)+4).toFixed(1)}" y="${(T+19).toFixed(1)}" fill="#ff5c1a" font-size="7" font-family="Space Mono">5:2</text>`;
+    g+=`<text x="${(L+pw*0.99).toFixed(1)}" y="${(T+9).toFixed(1)}" fill="#8f949d" font-size="7.5" font-family="Space Mono" text-anchor="end">KIRKWOOD GAPS</text>`;
+    return g;
+  },'SEMI-MAJOR AXIS [AU]','N BODIES'),
+  /* Newtonian reflector light path */
+  instruments:()=>bareplot((L,T,pw,ph)=>{
+    let g='';
+    const tubeL=L+pw*0.32,tubeR=L+pw*0.95,tubeT=T+ph*0.32,tubeB=T+ph*0.80;
+    const cy=(tubeT+tubeB)/2,dx=tubeL+(tubeR-tubeL)*0.18;
+    const rays=[cy-16,cy,cy+16];
+    g+=`<rect x="${tubeL.toFixed(1)}" y="${tubeT.toFixed(1)}" width="${(tubeR-tubeL).toFixed(1)}" height="${(tubeB-tubeT).toFixed(1)}" fill="rgba(255,255,255,0.02)" stroke="#3a3f47" stroke-width="1.2"/>`;
+    rays.forEach(y=>{
+      g+=`<line x1="${(L+4).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(tubeR-8).toFixed(1)}" y2="${y.toFixed(1)}" stroke="#c7cbd1" stroke-width="1" opacity="0.8"/>`;
+      g+=`<polygon points="${(L+34).toFixed(1)},${(y-3).toFixed(1)} ${(L+26).toFixed(1)},${y.toFixed(1)} ${(L+34).toFixed(1)},${(y+3).toFixed(1)}" fill="#c7cbd1"/>`;
+      g+=`<line x1="${(tubeR-8).toFixed(1)}" y1="${y.toFixed(1)}" x2="${dx.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="#9aa0a8" stroke-width="0.9" opacity="0.75"/>`;
+    });
+    g+=`<path d="M${tubeR.toFixed(1)} ${(tubeT+4).toFixed(1)} Q ${(tubeR-9).toFixed(1)} ${cy.toFixed(1)} ${tubeR.toFixed(1)} ${(tubeB-4).toFixed(1)}" fill="none" stroke="#ff5c1a" stroke-width="1.6"/>`;
+    g+=`<line x1="${(dx-9).toFixed(1)}" y1="${(cy-9).toFixed(1)}" x2="${(dx+9).toFixed(1)}" y2="${(cy+9).toFixed(1)}" stroke="#c7cbd1" stroke-width="2"/>`;
+    g+=`<line x1="${dx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${dx.toFixed(1)}" y2="${(tubeT-6).toFixed(1)}" stroke="#9aa0a8" stroke-width="0.9"/>`;
+    g+=`<rect x="${(dx-6).toFixed(1)}" y="${(tubeT-18).toFixed(1)}" width="12" height="12" fill="none" stroke="#c7cbd1" stroke-width="1.2"/>`;
+    g+=`<circle cx="${dx.toFixed(1)}" cy="${(tubeT-6).toFixed(1)}" r="1.8" fill="#ff5c1a"/>`;
+    g+=`<text x="${(L+4).toFixed(1)}" y="${(cy-24).toFixed(1)}" fill="#8f949d" font-size="7.5" font-family="Space Mono" letter-spacing="1">PARALLEL STARLIGHT</text>`;
+    g+=`<text x="${dx.toFixed(1)}" y="${(tubeT-24).toFixed(1)}" fill="#c7cbd1" font-size="7.5" font-family="Space Mono" text-anchor="middle">EYEPIECE · FOCUS</text>`;
+    g+=`<text x="${tubeL.toFixed(1)}" y="${(tubeB+14).toFixed(1)}" fill="#8f949d" font-size="7.5" font-family="Space Mono">DIAGONAL FLAT</text>`;
+    g+=`<text x="${(tubeR+6).toFixed(1)}" y="${(tubeB+14).toFixed(1)}" fill="#ff5c1a" font-size="7.5" font-family="Space Mono" text-anchor="end">PRIMARY — PARABOLOID</text>`;
+    g+=`<text x="${(L+pw/2).toFixed(1)}" y="${(T+ph+2).toFixed(1)}" fill="#5b606a" font-size="8" font-family="Space Mono" text-anchor="middle" letter-spacing="1.5">NEWTONIAN REFLECTOR — LIGHT PATH</text>`;
+    return g;
+  }),
+  /* H-R diagram: main sequence + turnoff + giant branch */
+  clusters:()=>plot((L,T,pw,ph)=>{
+    const r=RNG(63);let g='';
+    const ms=[[0.10,0.92],[0.16,0.85],[0.22,0.78],[0.29,0.70],[0.36,0.62],[0.44,0.54],[0.52,0.46],[0.60,0.39],[0.68,0.32],[0.76,0.26],[0.84,0.20],[0.92,0.15]];
+    ms.forEach(p=>{g+=`<circle cx="${(L+pw*p[0]).toFixed(1)}" cy="${(T+ph*(1-p[1])).toFixed(1)}" r="1.7" fill="#c7cbd1" opacity="0.9"/>`;});
+    for(let i=0;i<16;i++){const p=ms[Math.floor(r()*ms.length)];
+      const u=clamp(p[0]+(r()-0.5)*0.07,0.05,0.95),v=clamp(p[1]+(r()-0.5)*0.09,0.05,0.95);
+      g+=`<circle cx="${(L+pw*u).toFixed(1)}" cy="${(T+ph*(1-v)).toFixed(1)}" r="1.4" fill="#c7cbd1" opacity="0.6"/>`;}
+    const gb=[[0.24,0.80],[0.32,0.84],[0.42,0.87],[0.52,0.89],[0.62,0.90],[0.72,0.90]];
+    gb.forEach(p=>{g+=`<circle cx="${(L+pw*p[0]).toFixed(1)}" cy="${(T+ph*(1-p[1])).toFixed(1)}" r="1.9" fill="#ffb089" opacity="0.9"/>`;});
+    g+=`<circle cx="${(L+pw*0.22).toFixed(1)}" cy="${(T+ph*0.20).toFixed(1)}" r="3.6" fill="none" stroke="#ff5c1a" stroke-width="1.4"/>`;
+    g+=`<text x="${(L+pw*0.22+8).toFixed(1)}" y="${(T+ph*0.20+3).toFixed(1)}" fill="#ff5c1a" font-size="7.5" font-family="Space Mono">TURNOFF</text>`;
+    g+=`<text transform="translate(${(L+pw*0.33).toFixed(1)},${(T+ph*0.26).toFixed(1)}) rotate(22)" fill="#8f949d" font-size="7.5" font-family="Space Mono">MAIN SEQUENCE</text>`;
+    g+=`<text x="${(L+pw*0.50).toFixed(1)}" y="${(T+6).toFixed(1)}" fill="#8f949d" font-size="7.5" font-family="Space Mono" text-anchor="middle">GIANT BRANCH</text>`;
+    return g;
+  },'SURFACE TEMP — HOT → COOL','LUMINOSITY'),
+  /* 6 MV photon PDD curve — medical physics */
+  pdd:()=>plot((L,T,pw,ph)=>{
+    const f=u=>{const dep=u*22;const dose=(1-Math.exp(-dep*3.2))*Math.exp(-dep*0.14);
+      const pk=(1-Math.exp(-1.4*3.2))*Math.exp(-1.4*0.14);return clamp(dose/pk*0.92+0.03,0,0.97);};
+    let d='';for(let i=0;i<=150;i++){const u=i/150;d+=`${i?'L':'M'}${(L+pw*u).toFixed(1)} ${(T+ph*(1-f(u))).toFixed(1)}`;}
+    const dx=L+pw*(1.4/22);
+    return `<path d="${d}" fill="none" stroke="#ff5c1a" stroke-width="1.5"/>`+
+      `<line x1="${dx.toFixed(1)}" y1="${(T+ph*0.10).toFixed(1)}" x2="${dx.toFixed(1)}" y2="${T+ph}" stroke="#6d727c" stroke-dasharray="2 3" stroke-width="0.8"/>`+
+      `<text x="${(dx+5).toFixed(1)}" y="${(T+ph*0.10+8).toFixed(1)}" fill="#8f949d" font-size="8" font-family="Space Mono">dmax</text>`+
+      `<text x="${(L+pw-4).toFixed(1)}" y="${(T+ph*0.92).toFixed(1)}" fill="#5b606a" font-size="8" font-family="Space Mono" text-anchor="end">6 MV X-RAY</text>`;
+  },'DEPTH [CM]','REL. DOSE')
+};
+
+/* ================= archive data ================= */
+const DECKS=[
+  {id:'p-hubble',code:'UG-P-01',span:'span7',fig:'hubble',href:LINKS.hubble,
+   title:"HUBBLE'S LAW",tag:'PRESENTATION · PPTX',
+   meta:'GENERAL ASTRONOMY · COSMIC EXPANSION',
+   desc:"The relation that revealed the expanding universe — recession velocity against distance, how the constant behind the slope is measured, and why every galaxy's spectrum carries the fingerprint of cosmic expansion."},
+  {id:'p-asteroids',code:'UG-P-02',span:'span5',fig:'asteroids',href:LINKS.asteroids,
+   title:'ASTEROIDS',tag:'PRESENTATION · PPTX',
+   meta:'GENERAL ASTRONOMY · SMALL SOLAR SYSTEM BODIES',
+   desc:"The leftover building blocks of the solar system — the main belt, Kirkwood gaps carved by Jupiter, near-Earth objects, and what primitive bodies tell us about planet formation."},
+  {id:'p-instruments',code:'UG-P-03',span:'span5',fig:'instruments',href:LINKS.instruments,
+   title:'ASTRONOMICAL INSTRUMENTS',tag:'PRESENTATION · PPTX',
+   meta:'OBSERVATIONAL ASTRONOMY · TOOLS OF THE TRADE',
+   desc:"The machinery of observation — from Galileo's refractor to modern reflectors and spectrographs: optics, mounts and detectors, and how instruments turn incoming photons into measurable data."},
+  {id:'p-clusters',code:'UG-P-04',span:'span7',fig:'clusters',href:LINKS.clusters,
+   title:'CLUSTERS OF STARS',tag:'PRESENTATION · PPTX',
+   meta:'STELLAR ASTRONOMY · STELLAR POPULATIONS',
+   desc:"Stars in company — open and globular clusters, colour-magnitude diagrams, main-sequence turnoff ages, and how stellar populations trace the history of the Galaxy."}
+];
+const ENTRIES=[
+  {code:'UG-P-01',ttl:"Hubble's Law",typ:'PRESENTATION · PPTX',href:LINKS.hubble},
+  {code:'UG-P-02',ttl:'Asteroids',typ:'PRESENTATION · PPTX',href:LINKS.asteroids},
+  {code:'UG-P-03',ttl:'Astronomical Instruments',typ:'PRESENTATION · PPTX',href:LINKS.instruments},
+  {code:'UG-P-04',ttl:'Clusters of Stars',typ:'PRESENTATION · PPTX',href:LINKS.clusters},
+  {code:'UG-FYP-01',ttl:'Applications of Linear Accelerators in the Medical Field',typ:'PROJECT · PDF',href:LINKS.fyp}
+];
+
+/* ================= render ================= */
+ $('#idxwrap').innerHTML=ENTRIES.map((e,i)=>`
+  <a class="irow mono" href="${e.href}" target="_blank" rel="noopener" data-reveal style="--d:${i*70}ms">
+    <span class="code">${e.code}</span><span class="ttl">${e.ttl}</span><span class="typ">${e.typ}</span><span class="go">OPEN ${ico('ax')}</span>
+  </a>`).join('');
+
+ $('#deckgrid').innerHTML=DECKS.map((p,i)=>`
+  <article class="utile ${p.span}" id="${p.id}" data-reveal style="--d:${i*90}ms">
+    <header class="pc-h mono"><span class="pid">${p.code}</span><span class="tag">${p.tag}</span></header>
+    <h3>${p.title}</h3>
+    <div class="fig">${FIGS[p.fig]()}</div>
+    <p class="desc">${p.desc}</p>
+    <footer class="pc-f mono"><span>${p.meta}</span></footer>
+    <a class="pbtn primary block" href="${p.href}" target="_blank" rel="noopener">${ico('screen')}VIEW PRESENTATION</a>
+  </article>`).join('');
+
+ $('#fypgrid').innerHTML=`
+  <article class="utile fyp span12" id="p-fyp" data-reveal>
+    <div class="fypin">
+      <div class="fypfig">
+        <div class="fig">${FIGS.pdd()}</div>
+        <span class="figcap mono">FIG — TYPICAL 6 MV X-RAY PDD CURVE: BUILD-UP REGION, dmax, THEN ATTENUATION</span>
+      </div>
+      <div class="fypbody">
+        <header class="pc-h mono"><span class="pid">UG-FYP-01</span><span class="tag">PROJECT · PDF REPORT</span></header>
+        <h3>APPLICATIONS OF LINEAR ACCELERATORS IN THE MEDICAL FIELD</h3>
+        <p class="fypmeta mono">BSC FINAL YEAR PROJECT · DEPARTMENT OF PHYSICS · UNIVERSITY OF LUCKNOW · 2024 – 2025</p>
+        <p class="desc">Medical physics — radiotherapy fundamentals and medical imaging with X-ray and MRI. The study explored the basics of linear accelerators and their clinical applications, supported by field visits to a hospital and medical facilities to observe X-ray and MRI operations first-hand.</p>
+        <div class="fspecs mono">
+          <div class="fspec"><span class="k">SCOPE</span><span class="v">Radiotherapy fundamentals · medical imaging</span></div>
+          <div class="fspec"><span class="k">IMAGING</span><span class="v">X-ray &amp; MRI — observed first-hand</span></div>
+          <div class="fspec"><span class="k">METHOD</span><span class="v">Literature study + hospital field visits</span></div>
+          <div class="fspec"><span class="k">OUTPUT</span><span class="v">Full report — submitted to the Dept. of Physics</span></div>
+        </div>
+        <a class="pbtn primary block" href="${LINKS.fyp}" target="_blank" rel="noopener">${ico('doc')}VIEW PROJECT — PDF</a>
+      </div>
+    </div>
+  </article>`;
+injectIcons();
+
+/* ---------- starfield texture tiles (same generator as portfolio) ---------- */
+function starTile(n,size,rmax){
+  let x=n*13+size;
+  const R=()=>((x=(x*48271)%2147483647)/2147483647);
+  let s='';
+  for(let i=0;i<n;i++)s+=`<circle cx="${(R()*size).toFixed(1)}" cy="${(R()*size).toFixed(1)}" r="${(0.3+R()*rmax).toFixed(2)}" fill="#cfd4db" opacity="${(0.12+R()*0.5).toFixed(2)}"/>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">${s}</svg>`)}")`;
+}
+ $('#sf1').style.backgroundImage=starTile(46,520,1.0);
+ $('#sf2').style.backgroundImage=starTile(16,900,1.6);
+
+/* ---------- reading progress bar ---------- */
+const prog=$('#prog');
+addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.transform=`scaleX(${Math.min(1,scrollY/Math.max(1,h))})`;
+},{passive:true});
+
+/* ---------- scroll reveals ---------- */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}
+}),{threshold:0.12,rootMargin:'0px 0px -5% 0px'});
+ $$('[data-reveal]').forEach(el=>ro.observe(el));
+
+/* ---------- animated key numbers ---------- */
+function countUp(el){
+  if(el._c)return;el._c=1;
+  const t=parseFloat(el.dataset.count);
+  const t0=performance.now(),D=1200;
+  (function f(n){
+    const p=Math.min(1,(n-t0)/D),e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(t*e);
+    if(p<1)requestAnimationFrame(f);
+  })(t0);
+}
+const so=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.querySelectorAll('[data-count]').forEach(countUp);so.unobserve(e.target);}
+}),{threshold:0.3});
+ $$('.stats').forEach(el=>so.observe(el));
+
+/* ---------- toast + copy link ---------- */
+function toast(msg){
+  const t=$('#toast');t.textContent=msg;t.classList.add('on');
+  clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2400);
+}
+ $('#copyLink').addEventListener('click',()=>{
+  const url=location.href;
+  const done=()=>toast('ARCHIVE LINK COPIED — '+url);
+  const legacy=()=>{const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(_){toast('COPY FAILED — '+url);}ta.remove();};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(legacy);}
+  else legacy();
+});
+})();
+</script>
+</body>
+</html>

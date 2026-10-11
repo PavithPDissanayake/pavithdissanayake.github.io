@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Page</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Google Font (Inconsolata) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom styles */
+        :root {
+            --neon-green: #39FF14;
+            --font-mono: 'Inconsolata', monospace;
+        }
+
+        body {
+            background-color: #000;
+            color: #FFF;
+            font-family: var(--font-mono);
+        }
+
+        .text-neon {
+            color: var(--neon-green);
+        }
+    </style>
+</head>
+<body class="bg-black text-white p-8 md:p-16">
+
+    <div class="max-w-4xl mx-auto">
+        
+        <!-- Header with Back Link -->
+        <header class="flex justify-end items-center mb-12">
+            <a href="index.html" class="px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-neon font-bold transition-all duration-300 hover:bg-neon hover:text-black text-center">
+                &larr; Back to Portfolio
+            </a>
+        </header>
+
+        <!-- Main Content -->
+        <main class="space-y-10 text-center">
+
+            <h1 class="text-4xl md:text-6xl font-bold text-neon">New Page</h1>
+            <p class="text-xl md:text-2xl">
+                You can add new content here.
+            </p>
+            
+        </main>
+    </div>
+
+</body>
+</html>

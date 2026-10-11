@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pavith පවිත් දිසානායක- Curriculum Vitae</title>
+
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Load Google Font (Inconsolata) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom styles */
+        :root {
+            --neon-green: #39FF14;
+            --font-mono: 'Inconsolata', monospace;
+        }
+
+        body {
+            background-color: #000;
+            color: #FFF;
+            font-family: var(--font-mono);
+        }
+
+        .text-neon {
+            color: var(--neon-green);
+        }
+
+        /* Style for sub-headings */
+        .cv-sub-heading {
+            font-weight: 700;
+            font-size: 1.125rem;
+            /* text-lg */
+            margin-top: 0.5rem;
+        }
+
+        /* Animated Border Button */
+        .btn-animated-border {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            color: var(--neon-green);
+            background-color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-animated-border::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            height: 300%;
+            background: conic-gradient(transparent, transparent, transparent, var(--neon-green));
+            animation: rotate 4s linear infinite;
+            transform: translate(-50%, -50%);
+            z-index: -2;
+        }
+
+        .btn-animated-border::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            /* Border thickness */
+            background: black;
+            border-radius: 0.35rem;
+            /* Slightly less than rounded-lg (0.5rem) to fit inside */
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        .btn-animated-border:hover {
+            color: black;
+            background-color: white;
+            box-shadow: 0 0 15px var(--neon-green), 0 0 35px var(--neon-green);
+        }
+
+        .btn-animated-border:hover::before,
+        .btn-animated-border:hover::after {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="bg-black text-white p-8 md:p-16">
+
+    <div class="max-w-4xl mx-auto">
+
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between md:items-center mb-12 gap-4">
+            <!-- Title -->
+            <div>
+                <h1 class="text-4xl md:text-6xl font-bold text-neon">PAVITH DISSANAYAKE</h1>
+                <p class="text-2xl md:text-3xl">Curriculum Vitae</p>
+            </div>
+            <!-- Button Group -->
+            <div class="flex items-center flex-shrink-0 gap-4">
+                <a href="index.html"
+                    class="px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-neon font-bold transition-all duration-300 hover:bg-neon hover:text-black text-center">
+                    &larr; Back
+                </a>
+                <!-- NEW DOWNLOAD BUTTON -->
+                <a href="pavith_cv.pdf" download="Pavith_CV.pdf"
+                    class="px-4 py-2 font-bold rounded-lg transition-all duration-300 text-center btn-animated-border">
+                    Download CV
+                </a>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="space-y-10">
+
+            <!-- About Me -->
+            <section>
+                <h2 class="text-2xl md:text-3xl font-bold text-neon mb-4 border-b border-neon/30 pb-2">About Me</h2>
+                <p class="text-lg leading-relaxed">
+                    [Your objective here. e.g., A highly motivated and detail-oriented web developer seeking a
+                    challenging role to leverage my skills in front-end technologies, UI animation, and creating
+                    exceptional user experiences.]
+                </p>
+            </section>
+
+            <!-- Objective -->
+            <section>
+                <h2 class="text-2xl md:text-3xl font-bold text-neon mb-4 border-b border-neon/30 pb-2">Objective</h2>
+                <p class="text-lg leading-relaxed">
+                    [Your objective here. e.g., A highly motivated and detail-oriented web developer seeking a
+                    challenging role to leverage my skills in front-end technologies, UI animation, and creating
+                    exceptional user experiences.]
+                </p>
+            </section>
+
+            <!-- Education -->
+            <section>
+                <h2 class="text-2xl md:text-3xl font-bold text-neon mb-4 border-b border-neon/30 pb-2">Education</h2>
+                <div class="space-y-4">
+                    <div>
+                        <h3 class="text-xl font-bold">BSc (Hons) in Software Engineering</h3>
+                        <p class="text-lg text-neon">University of [Your University] | [City] | [Year] - [Year]</p>
+                        <ul class="list-disc list-inside mt-2 text-lg">
+                            <li>Relevant Modules: [e.g., Data Structures, Web Development, UI/UX Design]</li>
+                            <li>GPA: [Your GPA]</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Final Year Project of BSc -->
+            <section>
+                <h2 class="text-2xl md:text-3xl font-bold text-neon mb-4 border-b border-neon/30 pb-2">Final Year
+                    Project of BSc</h2>
+                <div>
+                    <h3 class="text-xl font-bold">[Your Project Title]</h3>
+                    <p class="text-lg mt-2 leading-relaxed">
+                        [Brief description of your project. What problem did it solve? What was your role? What
+                        technologies were used?]
+                    </p>
+                    <p class="text-lg mt-2"><span class="font-bold text-neon">Technologies:</span> [e.g., React,
+                        Node.js, Firebase, D3.js]</p>
+                </div>
+            </section>
+
+            <!-- Professional Certifications -->
+            <section>
+                <h2 class="text-2xl md:text-3xl font-bold text-neon mb-4 border-b border-neon/30 pb-2">Professional
+                    Certifications</h2>
+                <ul class="list-disc list-inside text-lg space-y-2">
+                    <li>[Certification Name] - [Issuing Body] | [Year]</li>
+                    <li>[Certification Name] - [Issing Body] | [Year]</li>
+                </ul>
+            </section>
+
+            <!-- Work Experience -->
+            <section>
+                <h2 class="text-2xl md:text-3xl font-bold text-neon mb-4 border-b border-neon/30 pb-2">Work Experience
+                </h2>
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-bold">[Job Title]</h3>
+                        <p class="text-lg text-neon">[Company Name] | [City] | [Year] - [Present/Year]</p>
+                        <ul class="list-disc list-inside mt-2 text-lg space-y-1">
+                            <li>[Responsibility or achievement 1]</li>
+                            <li>[Responsibility or achievement 2]</li>
+                            <li>[Responsibility or achievement 3]</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold">[Previous Job Title]</h3>
+                        <p class="text-lg text-neon">[Previous Company Name] | [City] | [Year] - [Year]</p>
+                        <ul class="list-disc list-inside mt-2 text-lg space-y-1">
+                            <li>[Responsibility or achievement 1]</li>
+                            <li>[Responsibility or achievement 2]</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Volunteer Experience -->
+            <section>
+                <h2 class="text-2xl md:text-3xl font-bold text-neon mb-4 border-b border-neon/30 pb-2">Volunteer
+                    Experience</h2>
+                <div class="space-y-4">
+                    <div>
+                        <h3 class="text-xl font-bold">[Volunteer Role]</h3>
+                        <p class="text-lg text-neon">[Organization Name] | [City] | [Year] - [Year]</p>
+                        <ul class="list-disc list-inside mt-2 text-lg">
+                            <li>[Description of your volunteer work and impact.]</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Workshops and Conferences -->
+            <section>
+                <h2 class="text-2xl md:text-3xl font-bold text-neon mb-4 border-b border-neon/30 pb-2">Workshops and
+                    Conferences</h2>
+                <div class="space-y-4">
+                    <div>
+                        <h3 class="text-xl font-bold">[Volunteer Role]</h3>
+                        <p class="text-lg text-neon">[Organization Name] | [City] | [Year] - [Year]</p>
+                        <ul class="list-disc list-inside mt-2 text-lg">
+                            <li>[Description of your volunteer work and impact.]</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Achievements and Honors -->
+            <section>
+                <h2 class="text-2xl md:text-3xl font-bold text-neon mb-4 border-b border-neon/30 pb-2">Achievements and
+                    Honors</h2>
+                <ul class="list-disc list-inside text-lg space-y-2">
+                    <li>[e.g., Dean's List - [University] | [Year]]</li>
+                    <li>[e.g., Winner, [Hackathon Name] | [Year]]</li>
+                    <li>[e.g., Employee of the Month - [Company Name] | [Month, Year]]</li>
+                </ul>
+            </section>
+
+            <!-- Professional Skills -->
+            <section>
+                <h2 class="text-2xl md:text-3xl font-bold text-neon mb-4 border-b border-neon/30 pb-2">Professional
+                    Skills</h2>
+                <div class="space-y-3">
+                    <p class="text-lg"><span class="font-bold text-neon">Front-End:</span> [e.g., HTML5, CSS3,
+                        JavaScript (ES6+), React, Tailwind CSS, GSAP]</p>
+                    <p class="text-lg"><span class="font-bold text-neon">Back-End:</span> [e.g., Node.js, Express,
+                        Firebase]</p>
+                    <p class="text-lg"><span class="font-bold text-neon">Databases:</span> [e.g., Firestore, MongoDB,
+                        SQL]</p>
+                    <p class="text-lg"><span class="font-bold text-neon">Tools:</span> [e.g., Git, GitHub, VS Code,
+                        Figma, Docker]</p>
+                    <p class="text-lg"><span class="font-bold text-neon">Other:</span> [e.g., Agile/Scrum, Responsive
+                        Design, API Integration]</p>
+                </div>
+            </section>
+
+            <!-- Languages -->
+            <section>
+                <h2 class="text-2xl md:text-3xl font-bold text-neon mb-4 border-b border-neon/30 pb-2">Languages</h2>
+                <ul class="list-disc list-inside text-lg space-y-1">
+                    <li>[Language 1] (Native)</li>
+                    <li>[Language 2] (Professional Working Proficiency)</li>
+                    <li>[Language 3] (Limited Working Proficiency)</li>
+                </ul>
+            </section>
+
+            <!-- References -->
+            <section>
+                <h2 class="text-2xl md:text-3xl font-bold text-neon mb-4 border-b border-neon/30 pb-2">References</h2>
+                <p class="text-lg">
+                    Available upon request.
+                </p>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+
+</html>

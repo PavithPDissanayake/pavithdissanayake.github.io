@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geothermal Energy Use Cases in Sri Lanka — Pavith P. Dissanayake</title>
+<meta name="description" content="A study of the potential use cases of geothermal energy for societal progress and industrial advancement in Sri Lanka — a research article by Pavith P. Dissanayake.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23060608'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23ff5c1a' stroke-width='3'/%3E%3Ctext x='16' y='21.5' font-family='monospace' font-size='12' font-weight='bold' fill='%23ff5c1a' text-anchor='middle'%3EPD%3C/text%3E%3C/svg%3E">
+<!--
+  ============================================================
+  geothermal.html — Research article page (RA-02)
+  NOTES:
+  1. Back-links point to "index.html" — change if your
+     portfolio file is named differently.
+  2. The YouTube video ID is set once below in the JS
+     (VIDEO_ID) and in the thumbnail URL.
+  3. <img> tags use picsum placeholders — swap src for your
+     real photographs. Captions are pre-written.
+  4. "Next" card points to undergraduate.html — update if
+     your archive page gets a different filename.
+  ============================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060608; --bg2:#08080b; --panel:#0e0e12; --panel2:#101017;
+    --line:#1c1c22; --line2:#2a2a32;
+    --txt:#d6d9de; --sub:#8f949d; --silver:#c7cbd1;
+    --orange:#ff5c1a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:'Archivo',sans-serif;font-size:15px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--orange);color:#000}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:#0a0a0e}
+  ::-webkit-scrollbar-thumb{background:#26262e;border:2px solid #0a0a0e}
+  ::-webkit-scrollbar-thumb:hover{background:var(--orange)}
+  :focus-visible{outline:1px solid var(--orange);outline-offset:3px}
+  a{color:inherit}
+  .mono{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+
+  /* ---------- fixed texture layers ---------- */
+  .sf{position:fixed;inset:0;pointer-events:none;z-index:0;background-repeat:repeat}
+  #sf1{opacity:.45;animation:driftA 300s linear infinite}
+  #sf2{opacity:.3;animation:driftB 480s linear infinite}
+  @keyframes driftA{to{background-position:0 520px}}
+  @keyframes driftB{to{background-position:0 900px}}
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:95;opacity:.07;background-repeat:repeat;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    animation:driftG 140s linear infinite}
+  @keyframes driftG{to{background-position:0 260px}}
+  main,footer{position:relative;z-index:1}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:fixed;top:0;left:0;right:0;height:58px;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 20px;background:rgba(6,6,8,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--orange);transform:scaleX(0);transform-origin:left;z-index:2}
+  .tb-back{display:inline-flex;align-items:center;gap:10px;background:none;border:1px solid var(--line2);color:var(--silver);height:38px;padding:0 14px;cursor:pointer;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.14em;transition:all .25s;text-transform:uppercase;text-decoration:none}
+  .tb-back:hover{border-color:var(--orange);color:var(--orange)}
+  .tb-back svg,.icobtn svg{width:14px;height:14px}
+  .tb-mid{color:var(--sub)}
+  .tb-mid b{color:var(--orange);font-weight:400}
+  .tb-act{display:flex;gap:8px}
+  .icobtn{width:38px;height:38px;border:1px solid var(--line2);background:none;color:var(--silver);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s}
+  .icobtn:hover{border-color:var(--orange);color:var(--orange)}
+
+  /* ---------- page frame ---------- */
+  .apage{max-width:1080px;margin:0 auto;padding:58px 24px 0}
+  .ahead{border-top:2px solid var(--orange);margin-top:38px;padding-top:28px}
+  .kicker{color:var(--orange);display:flex;align-items:center;gap:10px}
+  .kicker .sq{width:8px;height:8px;background:var(--orange);display:inline-block;flex:none}
+  h1.title{font-weight:800;font-variation-settings:'wdth' 112;line-height:1.1;letter-spacing:-.01em;font-size:clamp(1.65rem,4.1vw,2.75rem);margin-top:20px;max-width:26ch}
+  .byline{color:var(--sub);margin-top:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chip{border:1px solid var(--line2);padding:7px 12px;color:var(--sub)}
+  .chip b{color:var(--txt);font-weight:400}
+  a.chip{color:var(--silver);text-decoration:none;transition:all .25s}
+  a.chip:hover{border-color:var(--orange);color:var(--orange)}
+  .chip svg{width:11px;height:11px;vertical-align:-1px;margin-left:6px}
+
+  /* ---------- figure frames (About-section effect) ---------- */
+  figure.pframe{position:relative;border:1px solid var(--line2);padding:12px;background:var(--panel)}
+  .pframe img{display:block;width:100%;filter:grayscale(1) contrast(1.08) brightness(.85);transition:filter .5s}
+  .pframe:hover img{filter:grayscale(.25) contrast(1.05) brightness(.95)}
+  .pcorner{position:absolute;width:14px;height:14px;border:2px solid var(--orange);transition:all .3s}
+  .c1{top:-2px;left:-2px;border-right:0;border-bottom:0}.c2{top:-2px;right:-2px;border-left:0;border-bottom:0}
+  .c3{bottom:-2px;left:-2px;border-right:0;border-top:0}.c4{bottom:-2px;right:-2px;border-left:0;border-top:0}
+  .pframe:hover .c1{top:-7px;left:-7px}.pframe:hover .c2{top:-7px;right:-7px}
+  .pframe:hover .c3{bottom:-7px;left:-7px}.pframe:hover .c4{bottom:-7px;right:-7px}
+  .pcap{display:block;margin-top:10px;color:var(--sub)}
+  .figrow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+  svg .figsvg-inline{display:block;width:100%;height:auto}
+
+  /* ---------- video facade ---------- */
+  .vholder{position:relative}
+  .vfacade{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;cursor:pointer;background:#0a0a0f;overflow:hidden}
+  .vfacade img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(.75);transition:filter .5s}
+  .vfacade:hover img{filter:grayscale(.15) contrast(1.02) brightness(.9)}
+  .vplay{position:absolute;inset:0;display:grid;place-items:center}
+  .vring{width:80px;height:80px;border:1px solid var(--orange);border-radius:50%;display:grid;place-items:center;background:rgba(6,6,8,.55);backdrop-filter:blur(4px);transition:all .3s;position:relative}
+  .vring svg{width:28px;height:28px;color:var(--orange);margin-left:4px;transition:color .3s}
+  .vring::after{content:'';position:absolute;inset:-1px;border:1px solid var(--orange);border-radius:50%;animation:vping 2.6s cubic-bezier(.2,.6,.35,1) infinite;pointer-events:none}
+  @keyframes vping{0%{transform:scale(1);opacity:.8}75%,100%{transform:scale(1.35);opacity:0}}
+  .vfacade:hover .vring{background:var(--orange)}
+  .vfacade:hover .vring svg{color:#0b0604}
+  .vtag{position:absolute;left:14px;bottom:12px;display:flex;align-items:center;gap:9px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--silver);background:rgba(6,6,8,.7);padding:7px 11px}
+  .rec{width:7px;height:7px;background:var(--orange);border-radius:50%;display:inline-block;animation:blink 1.6s steps(2) infinite;flex:none}
+  @keyframes blink{50%{opacity:.15}}
+  .vdur{position:absolute;right:14px;bottom:12px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--silver);background:rgba(6,6,8,.7);padding:7px 11px}
+  .vembed{display:block;width:100%;aspect-ratio:16/9;border:0}
+
+  /* ---------- stats strip ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line2);margin-top:56px;background:rgba(10,10,14,.4)}
+  .stat{padding:22px 20px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0}
+  .stat .num{display:block;font-weight:800;font-variation-settings:'wdth' 118;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1;color:var(--silver)}
+  .stat:first-child .num{color:var(--orange)}
+  .stat .lbl{display:block;margin-top:9px;color:var(--sub)}
+
+  /* ---------- article grid: rail + body ---------- */
+  .agrid{display:grid;grid-template-columns:200px 1fr;gap:48px;margin-top:64px;align-items:start}
+  .arail{position:sticky;top:86px}
+  .railbox{border:1px solid var(--line2);background:rgba(10,10,14,.4);padding:14px 16px;margin-bottom:14px}
+  .railhead{color:var(--sub);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .railhead::before{content:'';width:6px;height:6px;background:var(--orange);display:inline-block}
+  .toc a{display:block;padding:8px 0;border-bottom:1px dashed var(--line);color:var(--sub);text-decoration:none;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;transition:color .2s}
+  .toc a:last-child{border-bottom:0}
+  .toc a:hover{color:var(--txt)}
+  .toc a.on{color:var(--orange)}
+  .toc a .tn{opacity:.55;margin-right:7px}
+  .railbtns{display:flex;flex-direction:column;gap:8px}
+  .rbtn{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line2);background:none;color:var(--silver);height:38px;padding:0 13px;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.13em;cursor:pointer;transition:all .25s;text-transform:uppercase;text-decoration:none}
+  .rbtn:hover{border-color:var(--orange);color:var(--orange)}
+  .rbtn svg{width:13px;height:13px;flex:none}
+
+  /* ---------- article body ---------- */
+  .abody{min-width:0}
+  h2.sech{display:flex;align-items:baseline;gap:14px;font-weight:800;font-variation-settings:'wdth' 116;text-transform:uppercase;font-size:21px;letter-spacing:.005em;padding-bottom:12px;border-bottom:1px solid var(--line);margin-top:58px}
+  h2.sech:first-child{margin-top:0}
+  h2.sech .n{color:var(--orange);font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em}
+  h3.sub{color:var(--orange);margin-top:38px;display:flex;gap:10px;align-items:baseline}
+  h3.sub::before{content:'—';color:var(--orange)}
+  .prose p{margin-top:18px;color:#b4b9c1;font-size:16px;line-height:1.78;max-width:68ch}
+  .prose p b{color:var(--txt);font-weight:600}
+  .pull{margin:36px 0;padding:6px 0 6px 22px;border-left:2px solid var(--orange);font-size:19px;line-height:1.55;color:var(--silver);font-weight:600;font-variation-settings:'wdth' 108;max-width:54ch}
+
+  /* ---------- applications grid ---------- */
+  .apps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+  @media(min-width:900px){.apps{grid-template-columns:repeat(4,1fr)}}
+  .app{border:1px solid var(--line2);background:var(--panel);padding:16px 18px}
+  .app .ah{color:var(--orange);font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+  .app .ad{margin-top:7px;font-size:13px;color:#a9aeb5;line-height:1.55}
+
+  /* ---------- dash lists (countries / findings / geology) ---------- */
+  .klist{list-style:none;margin-top:22px}
+  .klist li{padding:11px 0;border-bottom:1px dashed var(--line);font-size:14.5px;color:#b4b9c1;line-height:1.65;max-width:70ch}
+  .klist li:last-child{border-bottom:0}
+  .klist li::before{content:'— ';color:var(--orange)}
+  .klist b{color:var(--txt);font-weight:600}
+
+  /* ---------- data table ---------- */
+  .tblcap{display:block;margin-top:34px;color:var(--sub);margin-bottom:10px}
+  .tblwrap{overflow-x:auto;border:1px solid var(--line2);background:var(--panel)}
+  table.tbl{width:100%;min-width:760px;border-collapse:collapse}
+  .tbl th{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);text-align:left;padding:13px 16px;background:var(--panel2);border-bottom:1px solid var(--line2);white-space:nowrap}
+  .tbl td{padding:13px 16px;border-bottom:1px solid var(--line);font-size:13.5px;color:#b4b9c1;vertical-align:top;line-height:1.6}
+  .tbl tbody tr:last-child td{border-bottom:0}
+  .tbl tbody tr{transition:background .2s}
+  .tbl tbody tr:hover{background:#101017;box-shadow:inset 3px 0 0 var(--orange)}
+  .tbl .loc{color:var(--txt);font-weight:600;white-space:nowrap}
+  .tbl .tmp{color:var(--orange);font-family:'Space Mono',monospace;font-size:12px;white-space:nowrap}
+  .tbl .terr{color:var(--sub);font-size:12.5px}
+
+  /* ---------- pipeline diagram ---------- */
+  .pipe{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr;gap:4px;margin-top:34px;align-items:stretch}
+  .pstep{border:1px solid var(--line2);background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:8px}
+  .pstep .pn{color:var(--sub)}
+  .pstep h4{font-weight:800;font-variation-settings:'wdth' 114;text-transform:uppercase;font-size:14px;line-height:1.25}
+  .pstep p{font-size:12.5px;color:#a9aeb5;line-height:1.6}
+  .pstep.hot{border-top:2px solid var(--orange)}
+  .pstep.hot .pn{color:var(--orange)}
+  .parrow{display:flex;align-items:center;justify-content:center;color:#5b606a}
+  .parrow svg{width:20px;height:20px}
+  .pipecap{display:block;margin-top:12px;color:var(--sub)}
+
+  /* ---------- notes ---------- */
+  .contnote{display:flex;align-items:center;gap:12px;border:1px dashed var(--line2);padding:16px 18px;margin-top:44px;color:var(--sub)}
+  .contnote .sq{width:8px;height:8px;background:var(--orange);display:inline-block;flex:none}
+  .endmark{display:flex;align-items:center;gap:12px;margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--sub)}
+  .endmark .sq{width:9px;height:9px;background:var(--orange);display:inline-block;flex:none}
+
+  /* ---------- author + prev/next ---------- */
+  .author{margin-top:20px;border:1px solid var(--line2);background:var(--panel);padding:22px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .author img{width:72px;height:72px;border:1px solid var(--line2);padding:4px;background:var(--panel2);filter:grayscale(1) contrast(1.08) brightness(.85);transition:filter .5s;flex:none}
+  .author:hover img{filter:grayscale(.25) contrast(1.05) brightness(.95)}
+  .author h4{font-weight:800;font-variation-settings:'wdth' 116;text-transform:uppercase;font-size:17px}
+  .author .ar{color:var(--sub);margin-top:4px}
+  .author .achips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .navrow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .navcard{display:flex;align-items:center;gap:18px;border:1px solid var(--line2);background:rgba(10,10,14,.35);padding:22px 24px;text-decoration:none;transition:all .25s}
+  .navcard:hover{border-color:var(--orange);transform:translateY(-2px)}
+  .navcard .ntxt{flex:1;min-width:0}
+  .navcard .nk{color:var(--orange)}
+  .navcard h4{font-weight:700;font-size:15.5px;line-height:1.35;margin-top:8px;font-variation-settings:'wdth' 106}
+  .navcard .na{color:var(--sub);transition:all .25s;flex:none}
+  .navcard:hover .na{color:var(--orange)}
+  .navcard .na svg{width:22px;height:22px}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);margin-top:80px;background:var(--bg)}
+  .frow{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:22px 24px;max-width:1080px;margin:0 auto;color:var(--sub)}
+  .frow a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:color .2s}
+  .frow a:hover{color:var(--orange)}
+  .frow svg{width:13px;height:13px}
+
+  #toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,16px);opacity:0;transition:.35s;z-index:150;background:#0d0d12;border:1px solid var(--line2);border-left:2px solid var(--orange);padding:13px 18px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;pointer-events:none;color:var(--txt);max-width:calc(100vw - 40px);text-align:center}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- reveals ---------- */
+  [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.16,.68,.3,1) var(--d,0ms)}
+  [data-reveal].in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:900px){
+    .agrid{grid-template-columns:1fr;gap:0}
+    .arail{position:static;display:none}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){border-left:0}
+    .stat{border-top:1px solid var(--line)}
+    .stat:nth-child(-n+2){border-top:0}
+    .tb-mid{display:none}
+  }
+  @media(max-width:700px){
+    .figrow{grid-template-columns:1fr}
+    .pipe{grid-template-columns:1fr}
+    .parrow svg{transform:rotate(90deg)}
+    .apage{padding:58px 16px 0}
+    .prose p{font-size:15.5px}
+    .navrow{grid-template-columns:1fr}
+    .apps{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #sf1,#sf2,.grain,.rec,.vring::after{animation:none!important}
+    [data-reveal]{transition:none;opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+  @media print{
+    .sf,.grain,.topbar,.arail,#toast,.navrow,.progress,.videoframe{display:none!important}
+    body{background:#fff!important;color:#111}
+    .apage{padding-top:0}
+    .prose p,.pull,.pstep p,.app .ad,.klist li,.tbl td{color:#222!important}
+    h1.title,h2.sech,.author h4{color:#000!important}
+    .pframe,.pstep,.stats,.author,.tblwrap,.app{border-color:#bbb!important;background:#fff!important}
+    .pframe img{filter:none!important}
+    .tbl th{background:#eee!important;color:#333!important}
+    .tbl .tmp{color:#c2410c!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="sf" id="sf1"></div>
+<div class="sf" id="sf2"></div>
+<div class="grain"></div>
+
+<header class="topbar" id="top">
+  <a class="tb-back" href="index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><polyline points="15 18 9 12 15 6"/></svg>
+    PORTFOLIO
+  </a>
+  <span class="tb-mid mono"><b>RA-02</b> — RESEARCH ARTICLE · ENERGY × EARTH SCIENCE</span>
+  <div class="tb-act">
+    <a class="icobtn" href="https://github.com/PavithPDissanayake" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3C5.4.3 0 5.7 0 12.3c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.8-1.6 8.2-6.1 8.2-11.4C24 5.7 18.6.3 12 .3z"/></svg>
+    </a>
+    <button class="icobtn" id="copyLink" aria-label="Copy page link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    </button>
+  </div>
+  <span class="progress" id="prog"></span>
+</header>
+
+<main>
+  <div class="apage">
+
+    <!-- ================= ARTICLE HEADER ================= -->
+    <header class="ahead" data-reveal>
+      <p class="mono kicker"><span class="sq"></span>RESEARCH ARTICLE — RA-02 / GEOTHERMAL ENERGY × SUSTAINABLE DEVELOPMENT</p>
+      <h1 class="title">A Study of the Potential Use Cases of Geothermal Energy for Societal Progress and Industrial Advancement in Sri Lanka</h1>
+      <p class="byline mono">PAVITH P. DISSANAYAKE · INDEPENDENT RESEARCH · SRI LANKA</p>
+      <div class="chips mono">
+        <span class="chip">PUBLISHED <b>2025/11/07</b></span>
+        <span class="chip"><b>~10 MIN</b> READ</span>
+        <span class="chip">RESEARCH · <b>ENERGY × EARTH SCIENCE</b></span>
+        <a class="chip" href="index.html#about">GET TO KNOW ABOUT THE AUTHOR<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+      </div>
+    </header>
+
+    <!-- FIG.01 — cover image (swap src with your real photograph) -->
+    <figure class="pframe" data-reveal style="--d:80ms;margin-top:40px">
+      <img src="https://picsum.photos/seed/geothermal-cover/1400/640.jpg" alt="Steam rising from a geothermal spring at dawn">
+      <span class="pcorner c1"></span><span class="pcorner c2"></span>
+      <span class="pcorner c3"></span><span class="pcorner c4"></span>
+      <figcaption class="pcap mono">FIG.01 — THE EARTH'S INTERIOR AS A RESOURCE: HEAT, FROM PLANETARY FORMATION AND RADIOACTIVE DECAY</figcaption>
+    </figure>
+
+    <!-- ================= KEY NUMBERS ================= -->
+    <div class="stats" data-reveal style="--d:120ms">
+      <div class="stat"><span class="num" data-count="9">0</span><span class="lbl mono">MAIN GEOTHERMAL SPRING CLUSTERS</span></div>
+      <div class="stat"><span class="num" data-count="73.5" data-dec="1" data-suf="°C">0°C</span><span class="lbl mono">MAXIMUM DISCHARGE TEMPERATURE</span></div>
+      <div class="stat"><span class="num" data-count="1335" data-fmt="1">0</span><span class="lbl mono">MWe UPPER PROJECTION — MONTE CARLO</span></div>
+      <div class="stat"><span class="num" data-count="100" data-suf="%">0%</span><span class="lbl mono">LOW-ENTHALPY SYSTEMS — ALL CLUSTERS</span></div>
+    </div>
+
+    <!-- ================= BODY GRID ================= -->
+    <div class="agrid">
+      <!-- ---------- sticky rail ---------- -->
+      <aside class="arail">
+        <div class="railbox">
+          <p class="railhead mono">ON THIS PAGE</p>
+          <nav class="toc">
+            <a href="#s-project" data-toc="s-project"><span class="tn">01</span>THE PROJECT</a>
+            <a href="#s-sl" data-toc="s-sl"><span class="tn">02</span>SRI LANKA'S POTENTIAL</a>
+            <a href="#s-science" data-toc="s-science"><span class="tn">03</span>SCIENTIFIC OVERVIEW</a>
+            <a href="#s-locations" data-toc="s-locations"><span class="tn">04</span>LOCATIONS &amp; DATA</a>
+            <a href="#s-objective" data-toc="s-objective"><span class="tn">05</span>OBJECTIVE</a>
+            <a href="#s-area" data-toc="s-area"><span class="tn">06</span>STUDY AREA</a>
+            <a href="#s-method" data-toc="s-method"><span class="tn">07</span>METHODOLOGY</a>
+          </nav>
+        </div>
+        <div class="railbox railbtns">
+          <a class="rbtn" href="https://github.com/PavithPDissanayake" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3C5.4.3 0 5.7 0 12.3c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.8-1.6 8.2-6.1 8.2-11.4C24 5.7 18.6.3 12 .3z"/></svg>
+            GITHUB REPOSITORY
+          </a>
+          <button class="rbtn" id="copyLink2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            COPY ARTICLE LINK
+          </button>
+          <a class="rbtn" href="index.html#projects">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><polyline points="15 18 9 12 15 6"/></svg>
+            ALL PROJECTS
+          </a>
+        </div>
+      </aside>
+
+      <!-- ---------- article ---------- -->
+      <article class="abody prose">
+
+        <h2 class="sech" id="s-project" data-reveal><span class="n">01</span>ABOUT THE PROJECT</h2>
+
+        <p data-reveal>Geothermal energy is the heat derived from the Earth&rsquo;s interior, a resource that originates from both the planet&rsquo;s primordial formation and the continuous radioactive decay of elements within its crust and mantle. This energy manifests at the surface in forms such as volcanoes, hot springs, geysers, and steam vents. The temperature beneath Earth&rsquo;s surface typically increases with depth, providing a vast, largely untapped store of renewable energy.</p>
+
+        <p data-reveal>The importance of geothermal energy lies in its capacity to provide continuous, stable, and renewable energy with minimal environmental impact. Unlike solar or wind energy, which are intermittent, geothermal energy offers reliable baseload power and heating solutions, producing less greenhouse gas emissions than traditional fossil fuels. Its deployment supports global efforts to limit air pollution and combat climate change, aligning with green and clean energy transitions.</p>
+
+        <!-- VIDEO.01 — project overview video (click-to-load facade) -->
+        <figure class="pframe videoframe" data-reveal style="margin-top:32px">
+          <div class="vholder" id="vholder">
+            <button class="vfacade" id="vfacade" aria-label="Play project overview video">
+              <img src="https://i.ytimg.com/vi/gCILZy4DlTc/hqdefault.jpg" alt="Project overview video — geothermal energy in Sri Lanka" loading="lazy">
+              <span class="vplay"><span class="vring"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg></span></span>
+              <span class="vtag"><span class="rec"></span>PROJECT VIDEO — OVERVIEW</span>
+              <span class="vdur">YOUTUBE</span>
+            </button>
+          </div>
+          <span class="pcorner c1"></span><span class="pcorner c2"></span>
+          <span class="pcorner c3"></span><span class="pcorner c4"></span>
+          <figcaption class="pcap mono">VIDEO.01 — PROJECT OVERVIEW · PREPARED &amp; PRESENTED BY THE AUTHOR</figcaption>
+        </figure>
+
+        <p data-reveal>Around the world, geothermal energy supports a variety of applications including:</p>
+
+        <div class="apps" data-reveal>
+          <div class="app"><p class="ah">ELECTRICITY GENERATION</p><p class="ad">Geothermal power plants</p></div>
+          <div class="app"><p class="ah">DIRECT HEATING</p><p class="ad">Homes, greenhouses, fisheries, district heating</p></div>
+          <div class="app"><p class="ah">INDUSTRIAL PROCESSES</p><p class="ad">Drying crops, milk pasteurization, industrial heat</p></div>
+          <div class="app"><p class="ah">SPA &amp; RECREATIONAL</p><p class="ad">Bathing, wellness and tourism</p></div>
+        </div>
+
+        <p data-reveal>Several countries utilize geothermal energy extensively:</p>
+
+        <ul class="klist" data-reveal>
+          <li><b>United States:</b> World&rsquo;s leading installed geothermal capacity; electricity and direct use.</li>
+          <li><b>Iceland:</b> Nearly all space heating comes from geothermal; significant for electricity.</li>
+          <li><b>Indonesia and Philippines:</b> Major electricity generation.</li>
+          <li><b>New Zealand, Kenya, Italy, Mexico, Turkey, and Japan</b> also have notable geothermal infrastructures, leveraging their tectonic locations for diverse energy uses.</li>
+        </ul>
+
+        <p data-reveal>Geothermal energy&rsquo;s importance in green energy portfolios is heightened by its low carbon footprint, reliable availability, and minimal land use compared to other renewables. As nations intensify their clean energy transitions, geothermal is being increasingly recognized as pivotal for both electricity generation and direct heat applications.</p>
+
+        <!-- ================= 02 SRI LANKA ================= -->
+        <h2 class="sech" id="s-sl" data-reveal><span class="n">02</span>SRI LANKA'S UNTAPPED POTENTIAL</h2>
+
+        <p data-reveal>Despite global advances, Sri Lanka&rsquo;s geothermal potential remains largely unexplored. Some preliminary surveys have identified promising sites, including thermal springs and geological formations along specific belts (such as Trincomalee-Ussangoda, Polonnaruwa, Udawalawe, Galwewa, Mahalenessa, and Monaragala), where ground heat sources may be suitable for power generation or industrial use. Given Sri Lanka&rsquo;s increasing energy demand and the need to diversify its energy mix away from fossil fuels, investigating the potential use cases of geothermal energy is both timely and highly relevant.</p>
+
+        <blockquote class="pull" data-reveal>Given Sri Lanka&rsquo;s increasing energy demand and the need to diversify its energy mix away from fossil fuels, investigating the potential use cases of geothermal energy — especially for societal progress and industrial advancement — is both timely and highly relevant.</blockquote>
+
+        <p data-reveal>This study aims to systematically evaluate geothermal resources, assess viable applications, and chart pathways for Sri Lanka to harness geothermal energy to benefit society and drive industrial growth.</p>
+
+        <!-- ================= 03 SCIENTIFIC OVERVIEW ================= -->
+        <h2 class="sech" id="s-science" data-reveal><span class="n">03</span>SCIENTIFIC OVERVIEW — GEOTHERMAL ENERGY IN SRI LANKA</h2>
+
+        <p data-reveal>Geothermal energy is the thermal energy generated and stored within the Earth. This energy results from primordial heat from planetary formation as well as ongoing radioactive decay in the Earth&rsquo;s mantle and crust. While traditional geothermal exploration targets volcanic regions where hot springs and steam vents mark obvious thermal activity, recent years have witnessed significant advances in non-volcanic (metamorphic) terrains — including Sri Lanka.</p>
+
+        <p data-reveal>Metamorphic terrains, like those covering Sri Lanka, present unique geothermal opportunities. These terrains are distinguished by faults, folds, shear zones, and igneous intrusions (such as dolerite dykes), which create complex fluid pathways. These subsurface structures enable meteoric waters to circulate deep underground, become heated, and return to the surface as thermal springs. The natural fractures and mineralized zones (enriched in magnetite, ilmenite, hematite, and other ferromagnetic minerals) provide distinctive geophysical signatures for detection and resource assessment.</p>
+
+        <!-- FIG.02 — geothermal circulation cross-section (generated) -->
+        <figure class="pframe" data-reveal style="margin-top:32px">
+          <svg viewBox="0 0 900 420" style="width:100%;height:auto;display:block" role="img" aria-label="Schematic cross-section of a metamorphic-terrain geothermal system">
+            <defs>
+              <radialGradient id="heatgrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(255,92,26,0.22)"/>
+                <stop offset="100%" stop-color="rgba(255,92,26,0)"/>
+              </radialGradient>
+            </defs>
+            <!-- strata -->
+            <rect x="40" y="80" width="830" height="100" fill="#0d0d12"/>
+            <rect x="40" y="180" width="830" height="100" fill="#101017"/>
+            <rect x="40" y="280" width="830" height="100" fill="#0d0d12"/>
+            <line x1="40" y1="180" x2="870" y2="180" stroke="#1c1c22" stroke-dasharray="2 6"/>
+            <line x1="40" y1="280" x2="870" y2="280" stroke="#1c1c22" stroke-dasharray="2 6"/>
+            <!-- deep heat glow -->
+            <ellipse cx="450" cy="415" rx="390" ry="95" fill="url(#heatgrad)"/>
+            <!-- surface + depth axis -->
+            <line x1="40" y1="80" x2="870" y2="80" stroke="#2a2a32" stroke-width="1.5"/>
+            <text x="46" y="72" fill="#5b606a" font-size="8" font-family="Space Mono,monospace" letter-spacing="1">GROUND SURFACE</text>
+            <line x1="40" y1="80" x2="52" y2="80" stroke="#6d727c"/><text x="56" y="83" fill="#6d727c" font-size="8.5" font-family="Space Mono,monospace">0 KM</text>
+            <line x1="40" y1="180" x2="52" y2="180" stroke="#6d727c"/><text x="56" y="183" fill="#6d727c" font-size="8.5" font-family="Space Mono,monospace">1 KM</text>
+            <line x1="40" y1="280" x2="52" y2="280" stroke="#6d727c"/><text x="56" y="283" fill="#6d727c" font-size="8.5" font-family="Space Mono,monospace">2 KM</text>
+            <line x1="40" y1="380" x2="52" y2="380" stroke="#6d727c"/><text x="56" y="383" fill="#6d727c" font-size="8.5" font-family="Space Mono,monospace">3 KM</text>
+            <!-- rain -->
+            <g stroke="#5b606a" stroke-width="1">
+              <line x1="62" y1="22" x2="54" y2="38"/><line x1="86" y1="30" x2="78" y2="46"/>
+              <line x1="110" y1="20" x2="102" y2="36"/><line x1="134" y1="34" x2="126" y2="50"/>
+              <line x1="158" y1="24" x2="150" y2="40"/><line x1="182" y1="32" x2="174" y2="48"/>
+            </g>
+            <text x="122" y="66" fill="#6d727c" font-size="8.5" font-family="Space Mono,monospace" text-anchor="middle" letter-spacing="1">METEORIC RECHARGE</text>
+            <!-- surface runoff arrows toward fault -->
+            <line x1="192" y1="74" x2="236" y2="74" stroke="#9aa0a8" stroke-width="1.4"/>
+            <polygon points="236,70 244,74 236,78" fill="#9aa0a8"/>
+            <!-- recharge fracture -->
+            <line x1="250" y1="80" x2="400" y2="340" stroke="#5b606a" stroke-width="1.2"/>
+            <line x1="285" y1="80" x2="435" y2="340" stroke="#5b606a" stroke-width="1.2"/>
+            <text transform="translate(258,118) rotate(60)" fill="#8f949d" font-size="8.5" font-family="Space Mono,monospace" letter-spacing="1">FRACTURE ZONE — RECHARGE</text>
+            <!-- down arrows -->
+            <g stroke="#9aa0a8" stroke-width="2" fill="#9aa0a8">
+              <line x1="312" y1="150" x2="324" y2="162"/><polygon points="318,169 330,172 327,160"/>
+              <line x1="345" y1="204" x2="357" y2="216"/><polygon points="351,223 363,226 360,214"/>
+              <line x1="378" y1="256" x2="390" y2="268"/><polygon points="384,275 396,278 393,266"/>
+            </g>
+            <!-- dolerite dyke -->
+            <ellipse cx="490" cy="342" rx="70" ry="26" fill="rgba(255,92,26,0.14)"/>
+            <g>
+              <rect x="470" y="150" width="40" height="200" fill="#14141a" stroke="#3a3f47"/>
+              <g stroke="#2a2a32" stroke-width="1" clip-path="url(#dykeclip)"></g>
+              <line x1="470" y1="170" x2="510" y2="156" stroke="#2a2a32"/>
+              <line x1="470" y1="192" x2="510" y2="178" stroke="#2a2a32"/>
+              <line x1="470" y1="214" x2="510" y2="200" stroke="#2a2a32"/>
+              <line x1="470" y1="236" x2="510" y2="222" stroke="#2a2a32"/>
+              <line x1="470" y1="258" x2="510" y2="244" stroke="#2a2a32"/>
+              <line x1="470" y1="280" x2="510" y2="266" stroke="#2a2a32"/>
+              <line x1="470" y1="302" x2="510" y2="288" stroke="#2a2a32"/>
+              <line x1="470" y1="324" x2="510" y2="310" stroke="#2a2a32"/>
+            </g>
+            <text x="490" y="126" fill="#c7cbd1" font-size="8.5" font-family="Space Mono,monospace" text-anchor="middle" letter-spacing="1">DOLERITE DYKE</text>
+            <text x="490" y="138" fill="#6d727c" font-size="7.5" font-family="Space Mono,monospace" text-anchor="middle">RESIDUAL HEAT / BARRIER</text>
+            <!-- rising fracture -->
+            <line x1="600" y1="340" x2="520" y2="80" stroke="#5b606a" stroke-width="1.2"/>
+            <line x1="635" y1="340" x2="555" y2="80" stroke="#5b606a" stroke-width="1.2"/>
+            <!-- up arrows (orange) -->
+            <g stroke="#ff5c1a" stroke-width="2" fill="#ff5c1a">
+              <line x1="585" y1="300" x2="573" y2="288"/><polygon points="568,294 566,282 578,285"/>
+              <line x1="561" y1="252" x2="549" y2="240"/><polygon points="544,246 542,234 554,237"/>
+              <line x1="539" y1="206" x2="527" y2="194"/><polygon points="522,200 520,188 532,191"/>
+            </g>
+            <text x="648" y="244" fill="#ff5c1a" font-size="8.5" font-family="Space Mono,monospace" letter-spacing="1">HEATED FLUID RISES</text>
+            <!-- spring pool + steam -->
+            <ellipse cx="545" cy="80" rx="26" ry="7" fill="#14141a" stroke="#5b606a"/>
+            <path d="M535 62 C538 52 548 52 545 44" stroke="#5b606a" stroke-width="1" fill="none" opacity=".8"/>
+            <path d="M556 66 C559 56 567 54 564 46" stroke="#5b606a" stroke-width="1" fill="none" opacity=".8"/>
+            <text x="582" y="58" fill="#ff5c1a" font-size="8.5" font-family="Space Mono,monospace" letter-spacing="1">THERMAL SPRING 34–74°C</text>
+            <!-- bottom heat label -->
+            <text x="450" y="408" fill="#ff5c1a" font-size="8.5" font-family="Space Mono,monospace" text-anchor="middle" letter-spacing="1.5">RADIOGENIC + PRIMORDIAL HEAT</text>
+          </svg>
+          <span class="pcorner c1"></span><span class="pcorner c2"></span>
+          <span class="pcorner c3"></span><span class="pcorner c4"></span>
+          <figcaption class="pcap mono">FIG.02 — CIRCULATION IN A METAMORPHIC-TERRAIN SYSTEM: METEORIC WATER DESCENDS ALONG FRACTURES, HEATS AT DEPTH, AND RETURNS AS THERMAL SPRINGS — SCHEMATIC</figcaption>
+        </figure>
+
+        <p data-reveal>Ground magnetic surveys, as demonstrated in the recent Wahawa&ndash;Padiyathalawa study, have become increasingly important for mapping structural features, identifying fluid conduits, and delineating underlying heat sources in such settings. Advanced magnetic data processing — using filters like Reduction to Equator (RTE), Tilt Horizontal Derivative (THDR), and pseudo-gravity transformations — reveal subsurface lineaments and the relationships between geological structures and thermal discharges.</p>
+
+        <p data-reveal>Globally, geothermal energy is essential for clean, stable base-load electricity generation and direct heating. Countries such as Iceland, the USA, Kenya, the Philippines, and Indonesia have developed vast geothermal infrastructure for power, heat, agriculture, and industry, often situated in tectonic or volcanic zones.</p>
+
+        <h3 class="sub mono" data-reveal>KEY SCIENTIFIC FINDINGS — SRI LANKA'S CONTEXT</h3>
+        <ul class="klist" data-reveal>
+          <li>Sri Lanka&rsquo;s geothermal systems are <b>&ldquo;low enthalpy&rdquo;</b> (source temperatures &lt;150&deg;C) and primarily distributed in high-grade metamorphic terrains, not volcanic regions.</li>
+          <li>The <b>geothermal gradient</b> (rate of temperature increase with depth) along ancient thrust zones is steeper than in average continental crust.</li>
+          <li>Numerous studies propose different <b>formation mechanisms</b>: heat-producing granites, magmatic fluid upwelling, serpentinization, uranium decay, dolerite dyke residual heat, and the role of intersecting faults.</li>
+          <li>The most promising use cases locally focus on <b>direct-use</b> (agriculture, bathing, spas, industrial heat) and, with further development, electricity generation.</li>
+        </ul>
+
+        <!-- ================= 04 LOCATIONS & CHARACTERISTICS ================= -->
+        <h2 class="sech" id="s-locations" data-reveal><span class="n">04</span>LOCATIONS &amp; CHARACTERISTICS OF SRI LANKAN GEOTHERMAL RESOURCES</h2>
+
+        <p data-reveal>There are nine main geothermal spring clusters in Sri Lanka, almost all situated in the eastern and southeastern high-grade metamorphic belt.</p>
+
+        <h3 class="sub mono" data-reveal>MAJOR HOT SPRING SITES</h3>
+
+        <span class="tblcap mono" data-reveal>TABLE.01 — MAJOR HOT SPRING SITES · TEMPERATURE, TERRAIN &amp; KEY FEATURES</span>
+        <div class="tblwrap" data-reveal>
+          <table class="tbl">
+            <thead>
+              <tr><th>SPRING LOCATION</th><th>TEMP (&deg;C)</th><th>TERRAIN / FORMATION</th><th>KEY FEATURES</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="loc">Kanniyai (Trincomalee)</td><td class="tmp">UP TO 42</td><td class="terr">Fault boundary</td><td>Tourist site, shallow fractures, ancient thrust contact</td></tr>
+              <tr><td class="loc">Nelumwewa (Dimbulagala)</td><td class="tmp">45–55</td><td class="terr">Dolerite dyke zone</td><td>Associated with &ldquo;Hot Dry Rock&rdquo; under Dimbulagala, deep NE-SW faults</td></tr>
+              <tr><td class="loc">Kapurella (Mahiyangana)</td><td class="tmp">40–60</td><td class="terr">Dolerite dyke zone</td><td>Deep fracture connection, remnant dyke heat, fault intersection</td></tr>
+              <tr><td class="loc">Wahawa–Padiyathalawa</td><td class="tmp">40–60</td><td class="terr">Dolerite dyke / fault</td><td>Prominent fracture network, high pseudo-gravity anomaly</td></tr>
+              <tr><td class="loc">Maha Oya (Mahiyangana)</td><td class="tmp">34–55</td><td class="terr">Antiform / synform</td><td>Deep structural features, steep geothermal gradient</td></tr>
+              <tr><td class="loc">Maduru Oya</td><td class="tmp">35–48</td><td class="terr">Faulted belt</td><td>Eastern belt, complex fractures</td></tr>
+              <tr><td class="loc">Mahapelessa (Hambantota)</td><td class="tmp">42–47</td><td class="terr">Fault intersection</td><td>Near coast, tourist site, fracture / fault-controlled</td></tr>
+              <tr><td class="loc">Rankihiriya (Eastern zone)</td><td class="tmp">35–42</td><td class="terr">Highland Complex</td><td>Less studied, fracture-controlled</td></tr>
+              <tr><td class="loc">Jayanthiwewa</td><td class="tmp">35–40</td><td class="terr">Highland Complex</td><td>North-east, low enthalpy, fracture-controlled</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- FIG.03 — schematic map of spring locations (generated) -->
+        <figure class="pframe" data-reveal style="margin-top:32px">
+          <svg viewBox="0 0 760 720" style="width:100%;height:auto;display:block" role="img" aria-label="Schematic map of Sri Lanka's nine geothermal spring clusters">
+            <!-- island outline -->
+            <path d="M300 34 C355 40 395 85 420 140 C448 205 460 260 452 320 C448 380 430 440 400 490 C370 545 340 600 300 648 C262 640 230 600 208 552 C182 500 168 445 162 390 C152 330 148 265 160 210 C175 150 230 60 300 34 Z"
+              fill="#0d0d12" stroke="#3a3f47" stroke-width="1.5"/>
+            <!-- Highland–Vijayan boundary -->
+            <path d="M322 110 C342 230 332 330 308 418 C292 486 284 540 282 584" fill="none" stroke="#8f949d" stroke-width="1.2" stroke-dasharray="5 5" opacity=".75"/>
+            <text transform="translate(338,300) rotate(-84)" fill="#8f949d" font-size="8.5" font-family="Space Mono,monospace" letter-spacing="1.5">HIGHLAND–VIJAYAN BOUNDARY</text>
+            <!-- compass -->
+            <line x1="700" y1="112" x2="700" y2="74" stroke="#6d727c" stroke-width="1.2"/>
+            <polygon points="694,80 700,66 706,80" fill="#6d727c"/>
+            <text x="700" y="58" fill="#8f949d" font-size="10" font-family="Space Mono,monospace" text-anchor="middle">N</text>
+            <!-- springs: leaders + labels -->
+            <g stroke="#3a3f47" stroke-width="1" stroke-dasharray="2 3">
+              <line x1="409" y1="168" x2="462" y2="168"/>
+              <line x1="382" y1="205" x2="462" y2="205"/>
+              <line x1="399" y1="242" x2="462" y2="242"/>
+              <line x1="359" y1="268" x2="462" y2="268"/>
+              <line x1="369" y1="306" x2="462" y2="306"/>
+              <line x1="359" y1="330" x2="462" y2="330"/>
+              <line x1="353" y1="356" x2="462" y2="356"/>
+              <line x1="345" y1="384" x2="462" y2="384"/>
+              <line x1="367" y1="505" x2="462" y2="505"/>
+            </g>
+            <g font-family="Space Mono,monospace" font-size="9" fill="#c7cbd1">
+              <text x="468" y="171">KANNIYAI — 42°C</text>
+              <text x="468" y="208">JAYANTHIWEWA — 35–40°C</text>
+              <text x="468" y="245">NELUMWEWA — 45–55°C</text>
+              <text x="468" y="271">MADURU OYA — 35–48°C</text>
+              <text x="468" y="309">WAHAWA–PADIYATHALAWA — 40–60°C</text>
+              <text x="468" y="333">MAHA OYA — 34–55°C</text>
+              <text x="468" y="359">KAPURELLA — 40–60°C</text>
+              <text x="468" y="387">RANKIHIRIYA — 35–42°C</text>
+              <text x="468" y="508">MAHAPELESSA — 42–47°C</text>
+            </g>
+            <!-- markers -->
+            <g>
+              <circle cx="402" cy="168" r="5" fill="#c7cbd1"/>
+              <circle cx="375" cy="205" r="5" fill="#c7cbd1"/>
+              <circle cx="392" cy="242" r="9" fill="none" stroke="#ff5c1a" stroke-width="1" opacity=".4"/><circle cx="392" cy="242" r="5" fill="#ff5c1a"/>
+              <circle cx="352" cy="268" r="5" fill="#c7cbd1"/>
+              <circle cx="362" cy="306" r="9" fill="none" stroke="#ff5c1a" stroke-width="1" opacity=".4"/><circle cx="362" cy="306" r="5" fill="#ff5c1a"/>
+              <circle cx="352" cy="330" r="9" fill="none" stroke="#ff5c1a" stroke-width="1" opacity=".4"/><circle cx="352" cy="330" r="5" fill="#ff5c1a"/>
+              <circle cx="346" cy="356" r="9" fill="none" stroke="#ff5c1a" stroke-width="1" opacity=".4"/><circle cx="346" cy="356" r="5" fill="#ff5c1a"/>
+              <circle cx="338" cy="384" r="5" fill="#c7cbd1"/>
+              <circle cx="360" cy="505" r="5" fill="#c7cbd1"/>
+            </g>
+            <!-- legend -->
+            <g font-family="Space Mono,monospace" font-size="9" fill="#8f949d">
+              <circle cx="64" cy="688" r="4.5" fill="#ff5c1a"/><text x="76" y="692">PEAK ≥ 55°C</text>
+              <circle cx="196" cy="688" r="4.5" fill="#c7cbd1"/><text x="208" y="692">PEAK &lt; 55°C</text>
+              <line x1="330" y1="688" x2="362" y2="688" stroke="#8f949d" stroke-width="1.2" stroke-dasharray="5 5"/><text x="370" y="692">COMPLEX BOUNDARY</text>
+              <text x="744" y="692" text-anchor="end" fill="#5b606a">SCHEMATIC — NOT TO SCALE</text>
+            </g>
+          </svg>
+          <span class="pcorner c1"></span><span class="pcorner c2"></span>
+          <span class="pcorner c3"></span><span class="pcorner c4"></span>
+          <figcaption class="pcap mono">FIG.03 — NINE SPRING CLUSTERS ALONG THE EASTERN &amp; SOUTHEASTERN METAMORPHIC BELT — SCHEMATIC</figcaption>
+        </figure>
+
+        <h3 class="sub mono" data-reveal>ENTHALPY CLASSIFICATION</h3>
+        <p data-reveal>All springs are classified as <b>low enthalpy systems</b>, with discharge temperatures typically ranging between 34&deg;C and 73.5&deg;C. None have yet proven steam-generation temperatures for large-scale electricity, but several are suitable for direct-use energy and small-scale generation with enhanced methods.</p>
+
+        <!-- FIG.04 — spring photo placeholder (swap src with your real photograph) -->
+        <figure class="pframe" data-reveal style="margin-top:32px">
+          <img src="https://picsum.photos/seed/kapurella-spring/1400/520.jpg" alt="Thermal spring discharge in Sri Lanka's eastern belt" loading="lazy">
+          <span class="pcorner c1"></span><span class="pcorner c2"></span>
+          <span class="pcorner c3"></span><span class="pcorner c4"></span>
+          <figcaption class="pcap mono">FIG.04 — LOW-ENTHALPY MANIFESTATION: THERMAL SPRING DISCHARGE, EASTERN BELT</figcaption>
+        </figure>
+
+        <h3 class="sub mono" data-reveal>GEOLOGICAL SETTING</h3>
+        <ul class="klist" data-reveal>
+          <li>Springs are aligned predominantly along <b>lithological boundaries</b> — especially the Highland&ndash;Vijayan Complex boundary and deep fracture zones.</li>
+          <li><b>Dolerite dykes</b> act as either residual heat sources or impermeable barriers, depending on local geology.</li>
+          <li>Several formations may also overlap with <b>heat-producing granites</b> and serpentinization zones.</li>
+        </ul>
+
+        <h3 class="sub mono" data-reveal>RESOURCE ESTIMATE</h3>
+        <p data-reveal>Recent literature projections (Monte Carlo method, Chandrajith et al., 2013) suggest Sri Lanka&rsquo;s geothermal reservoir could theoretically yield between <b>715&ndash;1335 MWe</b> over a 50&ndash;100-year span, subject to drilling technology and economic feasibility.</p>
+
+        <!-- FIG.05 — Monte Carlo resource projection (generated) -->
+        <figure class="pframe" data-reveal style="margin-top:32px">
+          <svg viewBox="0 0 900 300" style="width:100%;height:auto;display:block" role="img" aria-label="Monte Carlo projection of theoretical geothermal capacity between 715 and 1335 megawatts electrical">
+            <defs>
+              <clipPath id="mcclip"><rect x="133.4" y="0" width="604.5" height="300"/></clipPath>
+            </defs>
+            <!-- grid -->
+            <g stroke="#1b1b21">
+              <line x1="70" y1="30" x2="70" y2="250"/><line x1="265.6" y1="30" x2="265.6" y2="250"/>
+              <line x1="460" y1="30" x2="460" y2="250"/><line x1="655" y1="30" x2="655" y2="250"/>
+              <line x1="850" y1="30" x2="850" y2="250"/>
+            </g>
+            <!-- baseline -->
+            <line x1="70" y1="250" x2="850" y2="250" stroke="#2a2a32" stroke-width="1.5"/>
+            <!-- distribution -->
+            <path d="M70 250 C170 246 260 185 411 74 C480 145 570 228 850 250 Z" fill="rgba(255,92,26,0.16)" clip-path="url(#mcclip)"/>
+            <path d="M70 250 C170 246 260 185 411 74 C480 145 570 228 850 250" fill="none" stroke="#ff5c1a" stroke-width="1.8"/>
+            <!-- range segment on baseline -->
+            <line x1="133.4" y1="250" x2="737.9" y2="250" stroke="#ff5c1a" stroke-width="3"/>
+            <!-- bound lines + labels -->
+            <line x1="133.4" y1="44" x2="133.4" y2="250" stroke="#9aa0a8" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="737.9" y1="44" x2="737.9" y2="250" stroke="#9aa0a8" stroke-width="1" stroke-dasharray="3 4"/>
+            <text x="133.4" y="36" fill="#ff5c1a" font-size="10" font-family="Space Mono,monospace" text-anchor="middle" letter-spacing="1">715 MWe</text>
+            <text x="737.9" y="36" fill="#ff5c1a" font-size="10" font-family="Space Mono,monospace" text-anchor="middle" letter-spacing="1">1335 MWe</text>
+            <!-- axes labels -->
+            <g font-family="Space Mono,monospace" font-size="8.5" fill="#6d727c" text-anchor="middle">
+              <text x="70" y="272">650</text><text x="265.6" y="272">850</text><text x="460" y="272">1050</text>
+              <text x="655" y="272">1250</text><text x="850" y="272">1450</text>
+            </g>
+            <text x="460" y="294" fill="#6d727c" font-size="9" font-family="Space Mono,monospace" text-anchor="middle" letter-spacing="1.5">THEORETICAL CAPACITY [MWe]</text>
+            <text transform="translate(24,140) rotate(-90)" fill="#6d727c" font-size="8.5" font-family="Space Mono,monospace" text-anchor="middle" letter-spacing="1.5">RELATIVE PROBABILITY</text>
+            <text x="846" y="58" fill="#5b606a" font-size="8" font-family="Space Mono,monospace" text-anchor="end">MONTE CARLO — SCHEMATIC</text>
+          </svg>
+          <span class="pcorner c1"></span><span class="pcorner c2"></span>
+          <span class="pcorner c3"></span><span class="pcorner c4"></span>
+          <figcaption class="pcap mono">FIG.05 — THEORETICAL RESERVOIR PROJECTION, 715–1335 MWe OVER A 50–100-YEAR SPAN (AFTER CHANDRAJITH ET AL., 2013 — SCHEMATIC)</figcaption>
+        </figure>
+
+        <!-- ================= 05 OBJECTIVE ================= -->
+        <h2 class="sech" id="s-objective" data-reveal><span class="n">05</span>PROJECT OBJECTIVE</h2>
+
+        <p data-reveal>The primary objective of this study is to <b>compare the enthalpy values</b> of geothermal resources in Sri Lanka with those of internationally recognized geothermal systems that are already being utilized for industrial and communal purposes. This research seeks to establish how the thermal characteristics (enthalpy/temperature profiles) of Sri Lankan geothermal springs — predominantly low-enthalpy systems — align with or differ from global benchmarks such as those in Iceland, the United States, Indonesia, and Kenya, where medium- to high-enthalpy resources are harnessed for power generation, district heating, and direct-use industrial processes.</p>
+
+        <p data-reveal>Based on this comparative analysis, the study will scientifically determine the potential uses of selected Sri Lankan geothermal resources, focusing on their viability for local industrial applications (e.g. food processing, drying, aquaculture), community services (e.g. bathing, spas, heating), and future prospects for scalable energy generation within Sri Lanka&rsquo;s broader energy mix.</p>
+
+        <!-- FIG.06 — enthalpy benchmark comparison (generated) -->
+        <figure class="pframe" data-reveal style="margin-top:32px">
+          <svg viewBox="0 0 900 380" style="width:100%;height:auto;display:block" role="img" aria-label="Temperature range comparison of Sri Lankan springs against international geothermal fields">
+            <!-- class bands -->
+            <rect x="190" y="56" width="287.1" height="274" fill="rgba(255,255,255,0.02)"/>
+            <rect x="477.1" y="56" width="133.9" height="274" fill="rgba(130,140,160,0.05)"/>
+            <rect x="611" y="56" width="249" height="274" fill="rgba(255,92,26,0.06)"/>
+            <g font-family="Space Mono,monospace" font-size="8.5" fill="#6d727c" text-anchor="middle" letter-spacing="1">
+              <text x="333.5" y="48">LOW &lt;150°C — DIRECT USE</text>
+              <text x="544" y="48">MEDIUM — BINARY/ORC</text>
+              <text x="735.5" y="48">HIGH — FLASH / DRY STEAM</text>
+            </g>
+            <!-- grid -->
+            <g stroke="#1b1b21">
+              <line x1="190" y1="56" x2="190" y2="330"/><line x1="285.7" y1="56" x2="285.7" y2="330"/>
+              <line x1="381.4" y1="56" x2="381.4" y2="330"/><line x1="477.1" y1="56" x2="477.1" y2="330"/>
+              <line x1="572.9" y1="56" x2="572.9" y2="330"/><line x1="668.6" y1="56" x2="668.6" y2="330"/>
+              <line x1="764.3" y1="56" x2="764.3" y2="330"/><line x1="860" y1="56" x2="860" y2="330"/>
+            </g>
+            <!-- 150C limit -->
+            <line x1="477.1" y1="56" x2="477.1" y2="330" stroke="#5b606a" stroke-width="1" stroke-dasharray="3 4"/>
+            <text x="481" y="66" fill="#8f949d" font-size="8.5" font-family="Space Mono,monospace">150°C LIMIT</text>
+            <!-- rows -->
+            <g font-family="Space Mono,monospace" font-size="10" text-anchor="end">
+              <text x="182" y="92" fill="#ff5c1a">SRI LANKA — SPRINGS</text>
+              <text x="182" y="132" fill="#c7cbd1">ICELAND — NESJAVELLIR</text>
+              <text x="182" y="172" fill="#c7cbd1">USA — THE GEYSERS</text>
+              <text x="182" y="212" fill="#c7cbd1">KENYA — OLKARIA</text>
+              <text x="182" y="252" fill="#c7cbd1">INDONESIA — KAMOJANG</text>
+              <text x="182" y="292" fill="#c7cbd1">PHILIPPINES — TONGONAN</text>
+            </g>
+            <g stroke="#9aa0a8" stroke-width="7" stroke-linecap="round">
+              <line x1="572.9" y1="128" x2="764.3" y2="128"/>
+              <line x1="630.3" y1="168" x2="668.6" y2="168"/>
+              <line x1="611.1" y1="208" x2="764.3" y2="208"/>
+              <line x1="639.9" y1="248" x2="687.7" y2="248"/>
+              <line x1="572.9" y1="288" x2="687.7" y2="288"/>
+            </g>
+            <line x1="255.1" y1="88" x2="330.7" y2="88" stroke="#ff5c1a" stroke-width="10" stroke-linecap="round"/>
+            <text x="249" y="91" fill="#ff5c1a" font-size="9" font-family="Space Mono,monospace" text-anchor="end">34°C</text>
+            <text x="337" y="91" fill="#ff5c1a" font-size="9" font-family="Space Mono,monospace">73.5°C</text>
+            <!-- axis -->
+            <line x1="190" y1="330" x2="860" y2="330" stroke="#2a2a32" stroke-width="1.5"/>
+            <g font-family="Space Mono,monospace" font-size="8.5" fill="#6d727c" text-anchor="middle">
+              <text x="190" y="350">0</text><text x="285.7" y="350">50</text><text x="381.4" y="350">100</text>
+              <text x="477.1" y="350">150</text><text x="572.9" y="350">200</text><text x="668.6" y="350">250</text>
+              <text x="764.3" y="350">300</text><text x="860" y="350">350</text>
+            </g>
+            <text x="525" y="372" fill="#6d727c" font-size="9" font-family="Space Mono,monospace" text-anchor="middle" letter-spacing="1.5">TEMPERATURE [°C]</text>
+            <text x="856" y="344" fill="#5b606a" font-size="8" font-family="Space Mono,monospace" text-anchor="end">INDICATIVE RANGES</text>
+          </svg>
+          <span class="pcorner c1"></span><span class="pcorner c2"></span>
+          <span class="pcorner c3"></span><span class="pcorner c4"></span>
+          <figcaption class="pcap mono">FIG.06 — THE COMPARISON AT THE HEART OF THIS STUDY: SRI LANKA'S SPRINGS VS INTERNATIONAL BENCHMARKS — INDICATIVE RANGES</figcaption>
+        </figure>
+
+        <blockquote class="pull" data-reveal>The ultimate goal is to provide evidence-based recommendations for the optimal utilization of Sri Lanka&rsquo;s geothermal energy — in alignment with global best practices, technological feasibility, and sustainable development objectives.</blockquote>
+
+        <!-- ================= 06 STUDY AREA ================= -->
+        <h2 class="sech" id="s-area" data-reveal><span class="n">06</span>STUDY AREA</h2>
+
+        <p data-reveal>The study area encompasses the principal geothermal spring zones within Sri Lanka's eastern and southeastern metamorphic terrains, specifically focusing on regions such as Kanniyai (Trincomalee), Nelumwewa (Dimbulagala), Kapurella (Mahiyangana), Wahawa&ndash;Padiyathalawa, Maha Oya, Mahapelessa (Hambantota), Maduru Oya, Rankihiriya, and Jayanthiwewa. These geothermal sites are collectively aligned along the boundary between the <b>Highland and Vijayan Complexes</b>, where ancient thrusts, faults, and dolerite dyke intrusions create favorable geology for subsurface heat flow and hydrothermal activity.</p>
+
+        <p data-reveal>The selected locations represent the full spectrum of Sri Lanka&rsquo;s low-enthalpy geothermal resources, exhibiting discharge temperatures typically ranging from 34&deg;C to 73&deg;C. Structurally, the area is defined by complex folding, chaining of anticlines and synclines, major NE-SW trending faults, and a network of surface fractures. These features both localize and control geothermal manifestations, making the region ideal for comparative analysis against globally recognized geothermal systems. The study integrates geophysical magnetic survey data, hydrogeological field records, and previously published chemical and isotopic analyses to evaluate potential industrial and communal uses, as well as the prospects for future resource development.</p>
+
+        <!-- ================= 07 METHODOLOGY ================= -->
+        <h2 class="sech" id="s-method" data-reveal><span class="n">07</span>METHODOLOGY</h2>
+
+        <p data-reveal>A preliminary desk study was carried out using <b>data analytics tools</b> in combination with geological maps, satellite imagery, and Google Earth datasets to evaluate the surface geology of Sri Lanka's principal geothermal spring regions. This initial phase focused on identifying lithological boundaries, intrusive dolerite dykes, and key structural features — including faults, fractures, shear zones, and ancient thrust boundaries — which are recognized as critical controls on geothermal fluid circulation in the country&rsquo;s high-grade metamorphic terrains. Localized geological mapping was conducted to verify and refine interpretations of surface features.</p>
+
+        <p data-reveal>All geological and geophysical data were integrated with published <b>hydrochemical and isotopic analyses</b> of spring waters, enabling a multidisciplinary assessment of heat sources, fluid pathways, and enthalpy values. Comparative analysis was then performed against internationally benchmarked geothermal resources, focusing on temperature profiles, structural context, and technological feasibility for direct and industrial uses. The methodology ensures a robust, evidence-driven evaluation of the geothermal potential of Sri Lanka's principal thermal spring regions.</p>
+
+        <div class="pipe" data-reveal>
+          <div class="pstep">
+            <span class="pn mono">STEP 01</span>
+            <h4>Desk Study &amp; Data Analytics</h4>
+            <p>Geological maps, satellite imagery and Google Earth datasets — lithological boundaries, dolerite dykes, faults, fractures, shear zones and ancient thrust boundaries.</p>
+          </div>
+          <span class="parrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="3" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
+          <div class="pstep">
+            <span class="pn mono">STEP 02</span>
+            <h4>Localized Mapping</h4>
+            <p>Field verification and refinement of surface-feature interpretations across the principal spring regions.</p>
+          </div>
+          <span class="parrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="3" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
+          <div class="pstep">
+            <span class="pn mono">STEP 03</span>
+            <h4>Multidisciplinary Integration</h4>
+            <p>Magnetic survey data fused with published hydrochemical and isotopic analyses — heat sources, fluid pathways, enthalpy values.</p>
+          </div>
+          <span class="parrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="3" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
+          <div class="pstep hot">
+            <span class="pn mono">OUTPUT</span>
+            <h4>Comparative Analysis</h4>
+            <p>Benchmarking against international systems — temperature profiles, structural context, technological feasibility. An evidence-driven evaluation.</p>
+          </div>
+        </div>
+        <span class="pipecap mono" data-reveal>METHODOLOGY PIPELINE — DESK STUDY &rarr; MAPPING &rarr; INTEGRATION &rarr; COMPARATIVE ANALYSIS</span>
+
+        <div class="contnote mono" data-reveal><span class="sq"></span>TO BE CONTINUED — PART 02: COMPARATIVE RESULTS, USE-CASE ASSESSMENT &amp; RECOMMENDATIONS — IN PREPARATION</div>
+
+        <div class="endmark mono" data-reveal><span class="sq"></span>END OF PART 01 — THE STUDY CONTINUES</div>
+      </article>
+    </div>
+
+    <!-- ================= AUTHOR + PREV/NEXT ================= -->
+    <div class="author" data-reveal style="margin-top:64px">
+      <img src="./assets/potraitforportfolio.jpg" alt="Pavith P. Dissanayake">
+      <div>
+        <h4>PAVITH P. DISSANAYAKE</h4>
+        <p class="ar mono">BSC PHYSICS &amp; ASTRONOMY · DATA ANALYST · ASPIRING ASTROPHYSICIST</p>
+        <div class="achips">
+          <a class="chip" href="index.html#about">GET TO KNOW ABOUT THE AUTHOR<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+          <a class="chip" href="index.html#contact">CONTACT<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="navrow">
+      <!-- update href if your landslide article file is named differently -->
+      <a class="navcard" href="landslide.html" data-reveal>
+        <span class="na"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><polyline points="15 18 9 12 15 6"/></svg></span>
+        <span class="ntxt">
+          <span class="nk mono">PREVIOUS RESEARCH ARTICLE — RA-01</span>
+          <h4>AI-Based Landslide Detection and Hazard Recognition in Sri Lanka&rsquo;s Central Highlands</h4>
+        </span>
+      </a>
+      <!-- update href when your archive page exists (undergraduate.html) -->
+      <a class="navcard" href="undergraduate.html" data-reveal style="--d:80ms">
+        <span class="ntxt" style="text-align:right">
+          <span class="nk mono">NEXT STOP — PRESENTATIONS &amp; PROJECTS</span>
+          <h4>Undergraduate Presentations &amp; Projects Archive</h4>
+        </span>
+        <span class="na"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+      </a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="frow mono">
+    <span>© 2025 PAVITH P. DISSANAYAKE — RESEARCH ARTICLE RA-02</span>
+    <span style="display:flex;gap:22px">
+      <a href="index.html">BACK TO PORTFOLIO<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><polyline points="15 18 9 12 15 6"/></svg></a>
+      <a href="#top">BACK TO TOP<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></a>
+    </span>
+  </div>
+</footer>
+
+<div id="toast" role="status"></div>
+
+<script>
+(()=>{ 'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ==================================================================
+   EDIT: your YouTube video ID — change here if you re-upload.
+   Thumbnail above also contains the ID (i.ytimg.com/vi/<ID>/...).
+   ================================================================== */
+const VIDEO_ID='gCILZy4DlTc';
+
+/* ---------- starfield texture tiles (same generator as portfolio) ---------- */
+function starTile(n,size,rmax){
+  let x=n*13+size;
+  const R=()=>((x=(x*48271)%2147483647)/2147483647);
+  let s='';
+  for(let i=0;i<n;i++)s+=`<circle cx="${(R()*size).toFixed(1)}" cy="${(R()*size).toFixed(1)}" r="${(0.3+R()*rmax).toFixed(2)}" fill="#cfd4db" opacity="${(0.12+R()*0.5).toFixed(2)}"/>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">${s}</svg>`)}")`;
+}
+ $('#sf1').style.backgroundImage=starTile(46,520,1.0);
+ $('#sf2').style.backgroundImage=starTile(16,900,1.6);
+
+/* ---------- reading progress bar ---------- */
+const prog=$('#prog');
+addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.transform=`scaleX(${Math.min(1,scrollY/Math.max(1,h))})`;
+},{passive:true});
+
+/* ---------- scroll reveals ---------- */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}
+}),{threshold:0.12,rootMargin:'0px 0px -5% 0px'});
+ $$('[data-reveal]').forEach(el=>ro.observe(el));
+
+/* ---------- animated key numbers ---------- */
+function countUp(el){
+  if(el._c)return;el._c=1;
+  const t=parseFloat(el.dataset.count),suf=el.dataset.suf||'',dec=+(el.dataset.dec||0),comma=el.dataset.fmt==='1';
+  const t0=performance.now(),D=1500;
+  (function f(n){
+    const p=Math.min(1,(n-t0)/D),e=1-Math.pow(1-p,3),v=t*e;
+    el.textContent=(comma?Math.round(v).toLocaleString('en-US'):v.toFixed(dec))+suf;
+    if(p<1)requestAnimationFrame(f);
+  })(t0);
+}
+const so=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.querySelectorAll('[data-count]').forEach(countUp);so.unobserve(e.target);}
+}),{threshold:0.3});
+ $$('.stats').forEach(el=>so.observe(el));
+
+/* ---------- sidebar TOC active state ---------- */
+const tocLinks={};$$('.toc a').forEach(a=>tocLinks[a.dataset.toc]=a);
+const to=new IntersectionObserver(es=>es.forEach(e=>{
+  const a=tocLinks[e.target.id];
+  if(a&&e.isIntersecting){$$('.toc a').forEach(x=>x.classList.remove('on'));a.classList.add('on');}
+}),{rootMargin:'-25% 0px -65% 0px'});
+ $$('h2.sech[id]').forEach(h=>to.observe(h));
+
+/* ---------- toast + copy link ---------- */
+function toast(msg){
+  const t=$('#toast');t.textContent=msg;t.classList.add('on');
+  clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2400);
+}
+function copyLink(){
+  const url=location.href;
+  const done=()=>toast('ARTICLE LINK COPIED — '+url);
+  const legacy=()=>{const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(_){toast('COPY FAILED — '+url);}ta.remove();};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(legacy);}
+  else legacy();
+}
+ $('#copyLink').addEventListener('click',copyLink);
+ $('#copyLink2').addEventListener('click',copyLink);
+
+/* ---------- YouTube facade: load player only on click ---------- */
+ $('#vfacade').addEventListener('click',()=>{
+  $('#vholder').innerHTML=
+    '<iframe class="vembed" title="Geothermal energy in Sri Lanka — project overview" '+
+    'src="https://www.youtube-nocookie.com/embed/'+VIDEO_ID+'?autoplay=1&amp;rel=0" '+
+    'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '+
+    'allowfullscreen></iframe>';
+});
+})();
+</script>
+</body>
+</html>

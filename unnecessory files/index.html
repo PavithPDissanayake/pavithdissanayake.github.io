@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pavith - Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Load Google Font (Inconsolata) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom styles */
+        :root {
+            --neon-green: #39FF14;
+            --font-mono: 'Inconsolata', monospace;
+        }
+
+        body {
+            background-color: #000;
+            color: #FFF;
+            font-family: var(--font-mono);
+            overflow: hidden;
+            /* Prevent default scrolling, we handle it manually */
+        }
+
+        /* --- Background Animation Styles --- */
+        .animation-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .space-object {
+            position: absolute;
+            bottom: -200px;
+            /* Start off-screen */
+            animation: float-up linear infinite;
+            will-change: transform;
+        }
+
+        /* Planets (Neon) */
+        .space-object.planet {
+            width: 15px;
+            height: 15px;
+            background: var(--neon-green);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-green), 0 0 15px var(--neon-green);
+        }
+
+        /* Asteroids (White) */
+        .space-object.asteroid {
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        /* Large Asteroid (White) */
+        .space-object.asteroid-lg {
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 2px;
+            transform: rotate(45deg);
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+
+            100% {
+                /* Move up and slightly to the side */
+                transform: translateY(-120vh) translateX(50px);
+                opacity: 0.8;
+            }
+        }
+
+        /* Custom neon text class */
+        .text-neon {
+            color: var(--neon-green);
+            text-shadow: 0 0 5px var(--neon-green), 0 0 10px var(--neon-green);
+        }
+
+        .nav-link {
+            color: var(--neon-green);
+            font-weight: 700;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            opacity: 0.7;
+            text-shadow: 0 0 10px var(--neon-green), 0 0 15px var(--neon-green);
+        }
+
+        /* --- Page Transition Styles --- */
+
+        .page-section {
+            /* Positioned to cover the full screen */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+
+            /* Content alignment */
+            padding: 8rem 2rem 2rem;
+            /* Padding for header (7rem) + extra (1rem) */
+
+            /* Scrolling within the section */
+            overflow-y: auto;
+
+            /* Background and transition */
+            background-color: #000;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+
+            /* Default state: Off-screen to the right */
+            transform: translateX(100%);
+            z-index: 1;
+        }
+
+        /* The active section (the one we are sliding TO) */
+        .page-section.active {
+            transform: translateX(0);
+            z-index: 10;
+        }
+
+        /* The old section (the one we are sliding FROM) */
+        .page-section.previous {
+            transform: translateX(-100%);
+            /* Slides off-screen to the left */
+            z-index: 5;
+        }
+
+        .view-cv-btn {
+            transition: box-shadow 0.3s;
+        }
+
+        .view-cv-btn:hover {
+            box-shadow: 0 0 15px var(--neon-green), 0 0 35px var(--neon-green);
+        }
+
+        /* Responsive padding for sections */
+        @media (min-width: 768px) {
+            .page-section {
+                padding: 8rem 4rem 4rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-black text-white">
+
+    <!-- Mobile Menu (NEW) -->
+    <div id="mobile-menu" class="fixed top-0 left-0 w-full h-screen bg-black z-[100] flex flex-col items-center justify-center gap-y-8
+                transition-all duration-300 ease-in-out opacity-0 pointer-events-none transform -translate-y-4">
+
+        <!-- Home Button for mobile menu -->
+        <span class="nav-link mobile-nav-link text-3xl" data-target="home">Home</span>
+
+        <!-- Close Button (NEW) -->
+        <button id="close-btn" class="absolute top-6 right-6 p-2 md:top-8 md:right-8">
+            <svg class="w-10 h-10 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+
+        <!-- Mobile Nav Links (NEW) -->
+        <span class="nav-link mobile-nav-link text-3xl" data-target="about">About</span>
+        <span class="nav-link mobile-nav-link text-3xl" data-target="experience">Experience</span>
+        <span class="nav-link mobile-nav-link text-3xl" data-target="projects">Projects</span>
+        <span class="nav-link mobile-nav-link text-3xl" data-target="contact">Contact</span>
+    </div>
+
+    <!-- Background Animation Wrapper -->
+    <div class="animation-wrapper">
+        <!-- This is a bit manual, but effective for a demo -->
+        <div class="space-object planet" style="left: 10%; animation-duration: 20s; animation-delay: 0s;"></div>
+        <div class="space-object asteroid" style="left: 20%; animation-duration: 15s; animation-delay: 2s;"></div>
+        <div class="space-object asteroid-lg" style="left: 25%; animation-duration: 18s; animation-delay: 5s;"></div>
+        <div class="space-object asteroid" style="left: 40%; animation-duration: 12s; animation-delay: 1s;"></div>
+        <div class="space-object planet" style="left: 50%; animation-duration: 25s; animation-delay: 5s;"></div>
+        <div class="space-object asteroid" style="left: 60%; animation-duration: 10s; animation-delay: 3s;"></div>
+        <div class="space-object asteroid-lg" style="left: 70%; animation-duration: 22s; animation-delay: 8s;"></div>
+        <div class="space-object asteroid" style="left: 80%; animation-duration: 17s; animation-delay: 4s;"></div>
+        <div class="space-object planet" style="left: 90%; animation-duration: 19s; animation-delay: 6s;"></div>
+        <div class="space-object asteroid" style="left: 5%; animation-duration: 14s; animation-delay: 7s;"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full p-6 md:p-8 z-50 bg-black bg-opacity-70 backdrop-blur-md">
+        <div class="container mx-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+            <!-- CHANGED: justify-start to justify-between -->
+            <!-- Logo -->
+            <a href="#" class="text-2xl md:text-3xl font-bold text-[--neon-green]" id="logo">
+                Pavithfolio
+            </a>
+
+            <!-- Navigation -->
+            <nav class="hidden md:flex flex-wrap items-center gap-x-6 gap-y-2">
+                <!-- CHANGED: Added hidden md:flex, removed md:ml-8 -->
+                <span class="nav-link" data-target="about">About</span>
+                <span class="nav-link" data-target="experience">Experience</span>
+                <span class="nav-link" data-target="projects">Projects</span>
+                <span class="nav-link" data-target="contact">Contact</span>
+            </nav>
+
+            <!-- Hamburger Button (NEW) -->
+            <button id="hamburger-btn" class="md:hidden z-[101] p-1">
+                <svg class="w-8 h-8 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-8 6h8">
+                    </path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main>
+
+        <!-- Home Section (NEW) -->
+        <section class="page-section active" id="home">
+            <div class="max-w-4xl mx-auto text-center flex flex-col justify-center h-full -mt-16">
+                <h1 class="text-3xl md:text-5xl font-bold mb-4">
+                    Hi there,
+                </h1>
+                <p class="text-2xl md:text-4xl mb-8">
+                    my name is <span class="text-neon">Pavith</span>,
+                </p>
+                <p class="text-xl md:text-3xl">
+                    welcome to my portfolio.
+                </p>
+
+                <div class="flex justify-center items-center gap-6 mt-8">
+                    <a href="cv.html"
+                        class="px-8 py-3 font-bold rounded-lg text-base view-cv-btn flex items-center justify-center"
+                        style="background: var(--neon-green); color: #000;">
+                        View My CV
+                    </a>
+
+                    <!-- GitHub Icon -->
+                    <a href="https://github.com/pavithpdissanayake" target="_blank"
+                        class="transition-transform hover:scale-110">
+                        <img src="./assets/github-icon-v2.png" alt="GitHub" class="w-8 h-8">
+                    </a>
+
+                    <!-- LinkedIn Icon -->
+                    <a href="http://www.linkedin.com/in/pavith-dissanayake-354120203" target="_blank"
+                        class="text-white hover:text-[--neon-green] transition-all hover:scale-110">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 21.227.792 22 1.771 22h20.451C23.2 22 24 21.227 24 20.271V1.729C24 .774 23.2 0 22.225 0z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section (Active by default) -->
+        <section class="page-section" id="about">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-4xl md:text-6xl font-bold mb-8 text-neon">ABOUT ME</h1>
+
+                <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+
+                    <div class="flex-shrink-0">
+                        <img src="./assets/profile pic.png" alt="Profile Picture"
+                            class="rounded-full w-48 h-48 md:w-64 md:h-64 object-cover border-4 border-neon shadow-lg shadow-neon/20">
+                    </div>
+
+                    <div class="space-y-4 text-lg md:text-xl leading-relaxed text-center md:text-left">
+                        <p>
+                            Hello! I'm a passionate web developer with a keen eye for design and a love for creating
+                            seamless, interactive user experiences. My expertise lies in front-end technologies,
+                            but I'm always eager to learn and adapt.
+                        </p>
+                        <p>
+                            This portfolio is a showcase of my journey, my skills, and the projects I've poured my
+                            creativity into. When I'm not coding, you can find me exploring new frameworks,
+                            contributing to open-source projects, or brewing the perfect cup of coffee.
+                        </p>
+                        <p>
+                            I believe in clean code, responsive design, and the power of technology to
+                            solve real-world problems.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section class="page-section" id="experience">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 text-neon">EXPERIENCE</h1>
+                <div class="space-y-8">
+                    <!-- Job 1 -->
+                    <div class="group">
+                        <h2 class="text-2xl font-bold">Senior Front-End Developer</h2>
+                        <h3 class="text-xl text-neon">Tech Solutions Inc. | 2022 - Present</h3>
+                        <ul class="list-disc list-inside mt-2 text-lg space-y-1">
+                            <li>Led the development of a new component library in React, improving code
+                                reusability by 40%.</li>
+                            <li>Mentored junior developers and conducted code reviews to maintain high-quality
+                                standards.</li>
+                            <li>Optimized application performance, reducing initial load time by 25%.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Job 2 -->
+                    <div class="group">
+                        <h2 class="text-2xl font-bold">Web Developer</h2>
+                        <h3 class="text-xl text-neon">Digital Creators Co. | 2019 - 2022</h3>
+                        <ul class="list-disc list-inside mt-2 text-lg space-y-1">
+                            <li>Built and maintained responsive websites for various clients using HTML, CSS,
+                                and JavaScript.</li>
+                            <li>Collaborated with designers to implement pixel-perfect user interfaces.</li>
+                            <li>Integrated with various third-party APIs for e-commerce and content management.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="page-section" id="projects">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 text-neon">PROJECTS</h1>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Project 1 -->
+                    <div
+                        class="border border-neon p-4 rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-neon/20">
+                        <h2 class="text-2xl font-bold mb-2">Project Zenith</h2>
+                        <p class="mb-4">
+                            A real-time data visualization dashboard built with D3.js and WebSockets.
+                            It helps users monitor network traffic with a dynamic, interactive interface.
+                        </p>
+                        <span class="text-neon font-bold">Tech: D3.js, Node.js, WebSockets</span>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div
+                        class="border border-neon p-4 rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-neon/20">
+                        <h2 class="text-2xl font-bold mb-2">E-Commerce Platform</h2>
+                        <p class="mb-4">
+                            A full-stack e-commerce solution featuring a React front-end,
+                            Stripe integration for payments, and a Firebase backend for auth and database.
+                        </p>
+                        <span class="text-neon font-bold">Tech: React, Firebase, Stripe API</span>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div
+                        class="border border-neon p-4 rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-neon/20">
+                        <h2 class="text-2xl font-bold mb-2">Portfolio v1</h2>
+                        <p class="mb-4">
+                            My previous portfolio, built with vanilla HTML/CSS and a focus on
+                            complex CSS Grid layouts and animations.
+                        </p>
+                        <span class="text-neon font-bold">Tech: HTML5, CSS Grid, GSAP</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="page-section" id="contact">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 text-neon">CONTACT</h1>
+                <p class="text-xl md:text-2xl mb-8">
+                    I'm currently available for freelance opportunities or new challenges.
+                    Let's build something amazing together.
+                </p>
+
+                <form class="space-y-4">
+                    <div>
+                        <label for="name" class="block text-lg mb-1">Name</label>
+                        <input type="text" id="name"
+                            class="w-full p-3 bg-gray-900 border border-gray-700 rounded-lg focus:outline-none focus:border-neon"
+                            placeholder="Your Name">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-lg mb-1">Email</label>
+                        <input type="email" id="email"
+                            class="w-full p-3 bg-gray-900 border border-gray-700 rounded-lg focus:outline-none focus:border-neon"
+                            placeholder="your.email@example.com">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-lg mb-1">Message</label>
+                        <textarea id="message" rows="5"
+                            class="w-full p-3 bg-gray-900 border border-gray-700 rounded-lg focus:outline-none focus:border-neon"
+                            placeholder="Your message..."></textarea>
+                    </div>
+                    <button type="submit"
+                        class="px-6 py-3 bg-neon text-black font-bold rounded-lg transition-all duration-300 hover:bg-white hover:shadow-lg hover:shadow-neon/30">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link'); // Gets all links (desktop and mobile)
+            const sections = document.querySelectorAll('.page-section');
+            const logo = document.getElementById('logo');
+
+            // Mobile Menu Elements (NEW)
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const closeBtn = document.getElementById('close-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // Get the 'home' section by default
+            let currentActive = document.getElementById('home');
+
+            // Ensure the first section ('home') is active on load
+            if (currentActive) {
+                currentActive.classList.add('active');
+            }
+
+            // --- Mobile Menu Functions (NEW) ---
+            function showMobileMenu() {
+                mobileMenu.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-4');
+            }
+
+            function hideMobileMenu() {
+                mobileMenu.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none', '-translate-y-4');
+            }
+            // ------------------------------------
+
+            function navigateTo(targetId) {
+                const targetSection = document.getElementById(targetId);
+
+                // Only proceed if the target exists and is not the current active section
+                if (targetSection && targetSection !== currentActive) {
+
+                    // Remove 'active' and 'previous' from all sections to reset state
+                    sections.forEach(s => {
+                        s.classList.remove('active');
+                        s.classList.remove('previous');
+                    });
+
+                    // Add 'previous' class to the old section to slide it out to the left
+                    if (currentActive) {
+                        currentActive.classList.add('previous');
+                    }
+
+                    // Add 'active' class to the new section to slide it in from the right
+                    targetSection.classList.add('active');
+
+                    // Update the reference to the new active section
+                    currentActive = targetSection;
+                }
+            }
+
+            // Add click event to all nav links
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const targetId = link.getAttribute('data-target');
+                    navigateTo(targetId);
+
+                    // If it's a mobile link, close the menu
+                    if (link.classList.contains('mobile-nav-link')) {
+                        hideMobileMenu();
+                    }
+                });
+            });
+
+            // Logo click -> Home
+            logo.addEventListener('click', (e) => {
+                e.preventDefault();
+                navigateTo('home');
+            });
+
+            // Hamburger click -> Show menu
+            hamburgerBtn.addEventListener('click', showMobileMenu);
+
+            // Close button click -> Hide menu
+            closeBtn.addEventListener('click', hideMobileMenu);
+        });
+    </script>
+</body>
+
+</html>

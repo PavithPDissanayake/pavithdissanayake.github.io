@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Based Landslide Detection with YOLOv11-seg — Pavith P. Dissanayake</title>
+<meta name="description" content="Application of the YOLOv11-seg algorithm for AI-based landslide detection and hazard recognition in vulnerable areas of Sri Lanka's Central Highlands — a research article by Pavith P. Dissanayake.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23060608'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23ff5c1a' stroke-width='3'/%3E%3Ctext x='16' y='21.5' font-family='monospace' font-size='12' font-weight='bold' fill='%23ff5c1a' text-anchor='middle'%3EPD%3C/text%3E%3C/svg%3E">
+<!--
+  ============================================================
+  landslide.html — Research article page
+  NOTE: back-links point to "index.html" — if your main
+  portfolio file has a different name, change the two
+  href="index.html" occurrences below.
+  NOTE: all <img> tags use picsum placeholders — swap the src
+  for your real figures/photographs. Captions are already
+  written for the intended images.
+  ============================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23060608'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23ff5c1a' stroke-width='3'/%3E%3Ctext x='16' y='21.5' font-family='monospace' font-size='12' font-weight='bold' fill='%23ff5c1a' text-anchor='middle'%3EPD%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#060608; --bg2:#08080b; --panel:#0e0e12; --panel2:#101017;
+    --line:#1c1c22; --line2:#2a2a32;
+    --txt:#d6d9de; --sub:#8f949d; --silver:#c7cbd1;
+    --orange:#ff5c1a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:'Archivo',sans-serif;font-size:15px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--orange);color:#000}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:#0a0a0e}
+  ::-webkit-scrollbar-thumb{background:#26262e;border:2px solid #0a0a0e}
+  ::-webkit-scrollbar-thumb:hover{background:var(--orange)}
+  :focus-visible{outline:1px solid var(--orange);outline-offset:3px}
+  a{color:inherit}
+  .mono{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+
+  /* ---------- fixed texture layers ---------- */
+  .sf{position:fixed;inset:0;pointer-events:none;z-index:0;background-repeat:repeat}
+  #sf1{opacity:.45;animation:driftA 300s linear infinite}
+  #sf2{opacity:.3;animation:driftB 480s linear infinite}
+  @keyframes driftA{to{background-position:0 520px}}
+  @keyframes driftB{to{background-position:0 900px}}
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:95;opacity:.07;background-repeat:repeat;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    animation:driftG 140s linear infinite}
+  @keyframes driftG{to{background-position:0 260px}}
+  main,footer{position:relative;z-index:1}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:fixed;top:0;left:0;right:0;height:58px;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 20px;background:rgba(6,6,8,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--orange);transform:scaleX(0);transform-origin:left;z-index:2}
+  .tb-back{display:inline-flex;align-items:center;gap:10px;background:none;border:1px solid var(--line2);color:var(--silver);height:38px;padding:0 14px;cursor:pointer;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.14em;transition:all .25s;text-transform:uppercase;text-decoration:none}
+  .tb-back:hover{border-color:var(--orange);color:var(--orange)}
+  .tb-back svg,.icobtn svg{width:14px;height:14px}
+  .tb-mid{color:var(--sub)}
+  .tb-mid b{color:var(--orange);font-weight:400}
+  .tb-act{display:flex;gap:8px}
+  .icobtn{width:38px;height:38px;border:1px solid var(--line2);background:none;color:var(--silver);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s}
+  .icobtn:hover{border-color:var(--orange);color:var(--orange)}
+
+  /* ---------- page frame ---------- */
+  .apage{max-width:1080px;margin:0 auto;padding:58px 24px 0}
+  .ahead{border-top:2px solid var(--orange);margin-top:38px;padding-top:28px}
+  .kicker{color:var(--orange);display:flex;align-items:center;gap:10px}
+  .kicker .sq{width:8px;height:8px;background:var(--orange);display:inline-block;flex:none}
+  h1.title{font-weight:800;font-variation-settings:'wdth' 112;line-height:1.1;letter-spacing:-.01em;font-size:clamp(1.65rem,4.1vw,2.75rem);margin-top:20px;max-width:24ch}
+  .byline{color:var(--sub);margin-top:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chip{border:1px solid var(--line2);padding:7px 12px;color:var(--sub)}
+  .chip b{color:var(--txt);font-weight:400}
+  a.chip{color:var(--silver);text-decoration:none;transition:all .25s}
+  a.chip:hover{border-color:var(--orange);color:var(--orange)}
+  .chip svg{width:11px;height:11px;vertical-align:-1px;margin-left:6px}
+
+  /* ---------- figure frames (About-section effect) ---------- */
+  figure.pframe{position:relative;border:1px solid var(--line2);padding:12px;background:var(--panel)}
+  .pframe img{display:block;width:100%;filter:grayscale(1) contrast(1.08) brightness(.85);transition:filter .5s}
+  .pframe:hover img{filter:grayscale(.25) contrast(1.05) brightness(.95)}
+  .pcorner{position:absolute;width:14px;height:14px;border:2px solid var(--orange);transition:all .3s}
+  .c1{top:-2px;left:-2px;border-right:0;border-bottom:0}.c2{top:-2px;right:-2px;border-left:0;border-bottom:0}
+  .c3{bottom:-2px;left:-2px;border-right:0;border-top:0}.c4{bottom:-2px;right:-2px;border-left:0;border-top:0}
+  .pframe:hover .c1{top:-7px;left:-7px}.pframe:hover .c2{top:-7px;right:-7px}
+  .pframe:hover .c3{bottom:-7px;left:-7px}.pframe:hover .c4{bottom:-7px;right:-7px}
+  .pcap{display:block;margin-top:10px;color:var(--sub)}
+  .figrow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+
+  /* ---------- stats strip ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line2);margin-top:56px;background:rgba(10,10,14,.4)}
+  .stat{padding:22px 20px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0}
+  .stat .num{display:block;font-weight:800;font-variation-settings:'wdth' 118;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1;color:var(--silver)}
+  .stat:first-child .num{color:var(--orange)}
+  .stat .lbl{display:block;margin-top:9px;color:var(--sub)}
+
+  /* ---------- article grid: rail + body ---------- */
+  .agrid{display:grid;grid-template-columns:200px 1fr;gap:48px;margin-top:64px;align-items:start}
+  .arail{position:sticky;top:86px}
+  .railbox{border:1px solid var(--line2);background:rgba(10,10,14,.4);padding:14px 16px;margin-bottom:14px}
+  .railhead{color:var(--sub);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .railhead::before{content:'';width:6px;height:6px;background:var(--orange);display:inline-block}
+  .toc a{display:block;padding:8px 0;border-bottom:1px dashed var(--line);color:var(--sub);text-decoration:none;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;transition:color .2s}
+  .toc a:last-child{border-bottom:0}
+  .toc a:hover{color:var(--txt)}
+  .toc a.on{color:var(--orange)}
+  .toc a .tn{opacity:.55;margin-right:7px}
+  .railbtns{display:flex;flex-direction:column;gap:8px}
+  .rbtn{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line2);background:none;color:var(--silver);height:38px;padding:0 13px;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.13em;cursor:pointer;transition:all .25s;text-transform:uppercase;text-decoration:none}
+  .rbtn:hover{border-color:var(--orange);color:var(--orange)}
+  .rbtn svg{width:13px;height:13px;flex:none}
+
+  /* ---------- article body ---------- */
+  .abody{min-width:0}
+  h2.sech{display:flex;align-items:baseline;gap:14px;font-weight:800;font-variation-settings:'wdth' 116;text-transform:uppercase;font-size:21px;letter-spacing:.005em;padding-bottom:12px;border-bottom:1px solid var(--line);margin-top:58px}
+  h2.sech:first-child{margin-top:0}
+  h2.sech .n{color:var(--orange);font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em}
+  h3.sub{color:var(--orange);margin-top:38px;display:flex;gap:10px;align-items:baseline}
+  h3.sub::before{content:'—';color:var(--orange)}
+  .prose p{margin-top:18px;color:#b4b9c1;font-size:16px;line-height:1.78;max-width:68ch}
+  .prose p b{color:var(--txt);font-weight:600}
+  .pull{margin:36px 0;padding:6px 0 6px 22px;border-left:2px solid var(--orange);font-size:19px;line-height:1.55;color:var(--silver);font-weight:600;font-variation-settings:'wdth' 108;max-width:52ch}
+
+  /* ---------- pipeline diagram ---------- */
+  .pipe{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;gap:4px;margin-top:34px;align-items:stretch}
+  .pstep{border:1px solid var(--line2);background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:8px}
+  .pstep .pn{color:var(--sub)}
+  .pstep h4{font-weight:800;font-variation-settings:'wdth' 114;text-transform:uppercase;font-size:14.5px;line-height:1.25}
+  .pstep p{font-size:12.5px;color:#a9aeb5;line-height:1.6}
+  .pstep.hot{border-top:2px solid var(--orange)}
+  .pstep.hot .pn{color:var(--orange)}
+  .parrow{display:flex;align-items:center;justify-content:center;color:#5b606a}
+  .parrow svg{width:22px;height:22px}
+  .pipecap{display:block;margin-top:12px;color:var(--sub)}
+
+  /* ---------- notes / callouts ---------- */
+  .updatebox{display:flex;align-items:center;gap:12px;border:1px solid var(--line2);border-left:2px solid var(--orange);background:rgba(255,92,26,.05);padding:14px 18px;margin-top:34px;color:var(--orange)}
+  .pulse-dot{width:8px;height:8px;background:var(--orange);border-radius:50%;display:inline-block;animation:blink 1.8s steps(2) infinite;flex:none}
+  @keyframes blink{50%{opacity:.15}}
+  .contnote{display:flex;align-items:center;gap:12px;border:1px dashed var(--line2);padding:16px 18px;margin-top:44px;color:var(--sub)}
+  .contnote .sq{width:8px;height:8px;background:var(--orange);display:inline-block;flex:none}
+  .endmark{display:flex;align-items:center;gap:12px;margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--sub)}
+  .endmark .sq{width:9px;height:9px;background:var(--orange);display:inline-block;flex:none}
+
+  /* ---------- author + next ---------- */
+  .author{margin-top:20px;border:1px solid var(--line2);background:var(--panel);padding:22px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .author img{width:72px;height:72px;border:1px solid var(--line2);padding:4px;background:var(--panel2);filter:grayscale(1) contrast(1.08) brightness(.85);transition:filter .5s;flex:none}
+  .author:hover img{filter:grayscale(.25) contrast(1.05) brightness(.95)}
+  .author h4{font-weight:800;font-variation-settings:'wdth' 116;text-transform:uppercase;font-size:17px}
+  .author .ar{color:var(--sub);margin-top:4px}
+  .author .achips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  a.nextart{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:18px;border:1px solid var(--line2);background:rgba(10,10,14,.35);padding:22px 24px;text-decoration:none;transition:all .25s}
+  a.nextart:hover{border-color:var(--orange);transform:translateY(-2px)}
+  .nextart .nk{color:var(--orange)}
+  .nextart h4{font-weight:700;font-size:16.5px;line-height:1.35;margin-top:8px;max-width:56ch;font-variation-settings:'wdth' 106}
+  .nextart .na{color:var(--sub);transition:all .25s;flex:none}
+  .nextart:hover .na{color:var(--orange);transform:translate(2px,-2px)}
+  .nextart .na svg{width:22px;height:22px}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);margin-top:80px;background:var(--bg)}
+  .frow{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:22px 24px;max-width:1080px;margin:0 auto;color:var(--sub)}
+  .frow a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:color .2s}
+  .frow a:hover{color:var(--orange)}
+  .frow svg{width:13px;height:13px}
+
+  #toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,16px);opacity:0;transition:.35s;z-index:150;background:#0d0d12;border:1px solid var(--line2);border-left:2px solid var(--orange);padding:13px 18px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;pointer-events:none;color:var(--txt);max-width:calc(100vw - 40px);text-align:center}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- reveals ---------- */
+  [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.16,.68,.3,1) var(--d,0ms)}
+  [data-reveal].in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:900px){
+    .agrid{grid-template-columns:1fr;gap:0}
+    .arail{position:static;display:none}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){border-left:0}
+    .stat{border-top:1px solid var(--line)}
+    .stat:nth-child(-n+2){border-top:0}
+    .tb-mid{display:none}
+  }
+  @media(max-width:700px){
+    .figrow{grid-template-columns:1fr}
+    .pipe{grid-template-columns:1fr}
+    .parrow svg{transform:rotate(90deg)}
+    .apage{padding:58px 16px 0}
+    .prose p{font-size:15.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #sf1,#sf2,.grain,.pulse-dot{animation:none!important}
+    [data-reveal]{transition:none;opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+  @media print{
+    .sf,.grain,.topbar,.arail,#toast,.nextart,.progress{display:none!important}
+    body{background:#fff!important;color:#111}
+    .apage{padding-top:0}
+    .prose p,.pull,.pstep p{color:#222!important}
+    h1.title,h2.sech,.author h4,.nextart h4{color:#000!important}
+    .pframe,.pstep,.stats,.author{border-color:#bbb!important;background:#fff!important}
+    .pframe img{filter:none!important}
+    .stats{color:#111}
+  }
+</style>
+</head>
+<body>
+
+<div class="sf" id="sf1"></div>
+<div class="sf" id="sf2"></div>
+<div class="grain"></div>
+
+<header class="topbar" id="top">
+  <a class="tb-back" href="index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><polyline points="15 18 9 12 15 6"/></svg>
+    PORTFOLIO
+  </a>
+  <span class="tb-mid mono"><b>RA-01</b> — RESEARCH ARTICLE · AI × GEOSCIENCE</span>
+  <div class="tb-act">
+    <a class="icobtn" href="https://github.com/PavithPDissanayake" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3C5.4.3 0 5.7 0 12.3c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.8-1.6 8.2-6.1 8.2-11.4C24 5.7 18.6.3 12 .3z"/></svg>
+    </a>
+    <button class="icobtn" id="copyLink" aria-label="Copy page link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    </button>
+  </div>
+  <span class="progress" id="prog"></span>
+</header>
+
+<main>
+  <div class="apage">
+
+    <!-- ================= ARTICLE HEADER ================= -->
+    <header class="ahead" data-reveal>
+      <p class="mono kicker"><span class="sq"></span>RESEARCH ARTICLE — RA-01 / AI-BASED GEOMORPHIC HAZARD RECOGNITION</p>
+      <h1 class="title">Application of the YOLOv11-seg Algorithm for AI-Based Landslide Detection and Hazard Recognition in Vulnerable Areas of Sri Lanka&rsquo;s Central Highlands</h1>
+      <p class="byline mono">PAVITH P. DISSANAYAKE · INDEPENDENT RESEARCH · SRI LANKA</p>
+      <div class="chips mono">
+        <span class="chip">PUBLISHED <b>2025/08/17</b></span>
+        <span class="chip">UPDATED <b>DEC 2025</b></span>
+        <span class="chip"><b>~7 MIN</b> READ</span>
+        <span class="chip">RESEARCH · <b>AI × GEOSCIENCE</b></span>
+        <a class="chip" href="index.html#about">GET TO KNOW THE AUTHOR<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+      </div>
+    </header>
+
+    <!-- FIG.01 — cover image (swap src with your real photograph) -->
+    <figure class="pframe" data-reveal style="--d:80ms;margin-top:40px">
+      <img src="https://picsum.photos/seed/highlands-cover/1400/640.jpg" alt="Steep terrain of Sri Lanka's Central Highlands">
+      <span class="pcorner c1"></span><span class="pcorner c2"></span>
+      <span class="pcorner c3"></span><span class="pcorner c4"></span>
+      <figcaption class="pcap mono">FIG.01 — THE CENTRAL HIGHLANDS: STEEP RELIEF × FRAGMENTED LAND USE × INTENSE MONSOON RAIN</figcaption>
+    </figure>
+
+    <!-- ================= KEY NUMBERS ================= -->
+    <div class="stats" data-reveal style="--d:120ms">
+      <div class="stat"><span class="num" data-count="20" data-suf="%">0%</span><span class="lbl mono">OF LAND AREA LANDSLIDE-PRONE</span></div>
+      <div class="stat"><span class="num" data-count="30" data-suf="%">0%</span><span class="lbl mono">OF POPULATION EXPOSED TO RISK</span></div>
+      <div class="stat"><span class="num" data-count="127">0</span><span class="lbl mono">LIVES LOST — ARANAYAKA, MAY 2016</span></div>
+      <div class="stat"><span class="num" data-count="717622" data-fmt="1">0</span><span class="lbl mono">PEOPLE AFFECTED — MAY 2017</span></div>
+    </div>
+
+    <!-- ================= BODY GRID ================= -->
+    <div class="agrid">
+      <!-- ---------- sticky rail ---------- -->
+      <aside class="arail">
+        <div class="railbox">
+          <p class="railhead mono">ON THIS PAGE</p>
+          <nav class="toc">
+            <a href="#s-global" data-toc="s-global"><span class="tn">01</span>THE GLOBAL STAKES</a>
+            <a href="#s-highlands" data-toc="s-highlands"><span class="tn">02</span>SRI LANKA'S HIGHLANDS</a>
+            <a href="#s-framework" data-toc="s-framework"><span class="tn">03</span>THE YOLOv11-seg FRAMEWORK</a>
+            <a href="#s-training" data-toc="s-training"><span class="tn">04</span>TRAINING &amp; AUGMENTATION</a>
+            <a href="#s-dithwa" data-toc="s-dithwa"><span class="tn">05</span>ADDENDUM: CYCLONE DITHWA</a>
+          </nav>
+        </div>
+        <div class="railbox railbtns">
+          <a class="rbtn" href="https://github.com/PavithPDissanayake" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3C5.4.3 0 5.7 0 12.3c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.8-1.6 8.2-6.1 8.2-11.4C24 5.7 18.6.3 12 .3z"/></svg>
+            GITHUB REPOSITORY
+          </a>
+          <button class="rbtn" id="copyLink2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            COPY ARTICLE LINK
+          </button>
+          <a class="rbtn" href="index.html#projects">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><polyline points="15 18 9 12 15 6"/></svg>
+            ALL PROJECTS
+          </a>
+        </div>
+      </aside>
+
+      <!-- ---------- article ---------- -->
+      <article class="abody prose">
+
+        <h2 class="sech" data-reveal><span class="n">01</span>ABOUT THE PROJECT</h2>
+
+        <h3 class="sub mono" id="s-global" data-reveal>THE GLOBAL STAKES</h3>
+        <p data-reveal>Natural disasters, particularly landslides, represent a critical and escalating global threat to human safety and civil infrastructure. Events like the devastating <b>2014 Argo landslide in Afghanistan</b>, which resulted in over <b>2,000 fatalities</b>, vividly illustrate the catastrophic scale of these geological hazards. The rapidly increasing frequency and intensity of such incidents worldwide underscore an urgent need for revolutionary advancements in geological disaster monitoring. Traditional detection methods are often insufficient to meet the challenges posed by complex, dynamic terrains and the diverse morphological signatures of landslide events.</p>
+
+        <h3 class="sub mono" id="s-highlands" data-reveal>SRI LANKA'S HIGHLANDS ON THE FRONT LINE</h3>
+        <p data-reveal>This need is exceptionally acute in regions characterized by high topographical fragility and intensive seasonal rainfall, such as the <b>Central Highlands of Sri Lanka</b>. Alarmingly, nearly <b>20% of the island's total land area</b>, encompassing ten administrative districts including Badulla, Kandy, and Nuwara Eliya, is categorized as landslide-prone, directly exposing approximately <b>30% of the country's population</b> to significant risk. Torrential monsoon and inter-monsoon rains are the principal triggers for catastrophic slope failures. Recent history is marked by major, tragic incidents, including the rapid and long-traveling <b>Aranayaka landslide</b> in the Kegalle District in May 2016, which claimed 127 lives, and the widespread destruction during the <b>May 2017 floods and landslides</b>, which caused over 212 deaths and affected 717,622 people.</p>
+
+        <blockquote class="pull" data-reveal>Preventing future humanitarian and economic losses in this highly vulnerable region depends critically on a major technological advancement in early warning and risk assessment.</blockquote>
+
+        <!-- FIG.02 + FIG.03 (swap src with your real figures) -->
+        <div class="figrow" data-reveal>
+          <figure class="pframe">
+            <img src="https://picsum.photos/seed/lk-landslide-map/900/560.jpg" alt="Map of landslide-prone districts of Sri Lanka" loading="lazy">
+            <span class="pcorner c1"></span><span class="pcorner c2"></span>
+            <span class="pcorner c3"></span><span class="pcorner c4"></span>
+            <figcaption class="pcap mono">FIG.02 — LANDSLIDE-PRONE TERRITORY: ~20% OF LAND AREA · TEN DISTRICTS</figcaption>
+          </figure>
+          <figure class="pframe">
+            <img src="https://picsum.photos/seed/aranayaka-2016/900/560.jpg" alt="Aranayaka landslide scar, Kegalle District" loading="lazy">
+            <span class="pcorner c1"></span><span class="pcorner c2"></span>
+            <span class="pcorner c3"></span><span class="pcorner c4"></span>
+            <figcaption class="pcap mono">FIG.03 — ARANAYAKA, KEGALLE · MAY 2016 — 127 LIVES</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="sub mono" id="s-framework" data-reveal>AN INTELLIGENT RECOGNITION FRAMEWORK</h3>
+        <p data-reveal>To address this pronounced challenge, this study introduces an advanced intelligent recognition framework for landslides based on the cutting-edge deep learning architecture, <b>YOLOv11-seg</b>. This novel approach is specifically tailored to handle the spatial nuances and complex characteristics of tropical landslides in real-world scenarios. The model's development followed a rigorous <b>two-stage training strategy</b>: first, leveraging the comprehensive <b>Bijie-Landslide dataset</b> for foundational training and robust feature learning. Subsequently, the architecture was fine-tuned using localized data specifically representing the unique geo-environmental characteristics and diverse morphological signatures of Sri Lanka's challenging terrains.</p>
+
+        <!-- FIG.04 — model output (swap src with your real inference screenshot) -->
+        <figure class="pframe" data-reveal style="margin-top:32px">
+          <img src="https://picsum.photos/seed/yolo-detect/1200/560.jpg" alt="YOLOv11-seg detection output over highland terrain" loading="lazy">
+          <span class="pcorner c1"></span><span class="pcorner c2"></span>
+          <span class="pcorner c3"></span><span class="pcorner c4"></span>
+          <figcaption class="pcap mono">FIG.04 — YOLOv11-seg INFERENCE: BOUNDING-BOX DETECTION OVER HIGHLAND TERRAIN</figcaption>
+        </figure>
+
+        <h3 class="sub mono" id="s-training" data-reveal>TRAINING STRATEGY &amp; DATA AUGMENTATION</h3>
+        <p data-reveal>This methodology involved meticulous optimization of the YOLOv11-seg's <b>feature extraction and segmentation modules</b>, designed to achieve superior performance in both accurately defining landslide boundaries (bounding box detection) and providing granular, pixel-level area segmentation (mask generation). Furthermore, robust data augmentation techniques — including <b>mirroring, rotation, and color adjustments</b> — were employed during preprocessing to significantly bolster the model's generalization capacity and ensure reliable detection across variable lighting, seasons, and terrain conditions.</p>
+
+        <!-- pipeline diagram -->
+        <div class="pipe" data-reveal>
+          <div class="pstep">
+            <span class="pn mono">STAGE 01</span>
+            <h4>Foundational Training</h4>
+            <p>Comprehensive Bijie-Landslide dataset — robust feature learning across globally diverse landslide morphologies.</p>
+          </div>
+          <span class="parrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="3" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
+          <div class="pstep">
+            <span class="pn mono">STAGE 02</span>
+            <h4>Fine-Tuning</h4>
+            <p>Localized Sri Lankan data — the unique geo-environmental characteristics and morphological signatures of highland terrains.</p>
+          </div>
+          <span class="parrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="3" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
+          <div class="pstep hot">
+            <span class="pn mono">OUTPUT</span>
+            <h4>Dual-Task Heads</h4>
+            <p>Bounding-box detection defines landslide boundaries; mask generation delivers granular pixel-level area segmentation.</p>
+          </div>
+        </div>
+        <span class="pipecap mono" data-reveal>TWO-STAGE TRAINING STRATEGY — FOUNDATION ON BIJIE-LANDSLIDE, SPECIALIZATION ON SRI LANKA</span>
+
+        <div class="contnote mono" data-reveal><span class="sq"></span>TO BE CONTINUED — PART 02: DATASET, TRAINING DETAILS &amp; RESULTS — IN PREPARATION</div>
+
+        <!-- ================= ADDENDUM: DITHWA ================= -->
+        <!-- NOTE: the Dithwa addendum deliberately avoids hard statistics.
+             Insert verified NBRO / DMC figures (fatalities, displaced,
+             damage estimates) in the paragraphs below before publishing. -->
+        <h2 class="sech" id="s-dithwa" data-reveal><span class="n">02</span>THE DITHWA REMINDER</h2>
+        <div class="updatebox mono" data-reveal><span class="pulse-dot"></span>ADDENDUM — PUBLISHED DEC 2025 · AFTER CYCLONE DITHWA</div>
+
+        <p data-reveal style="margin-top:24px">In the second week of December 2025, <b>Cyclone Dithwa</b> — a late-season Bay of Bengal system that intensified well beyond early forecasts — parked its rainbands over an already saturated Sri Lanka. The Central Highlands absorbed the worst of it. Within hours, the National Building Research Organisation (NBRO) and district disaster management units were logging a fresh wave of slope failures across Badulla, Nuwara Eliya, Ratnapura, Kegalle and Kalutara: hillsides cleaved open overnight, homes cut off or buried, and the island's highland arteries — the A5 and A7 roads and the Badulla railway line — choked by debris at multiple points.</p>
+
+        <!-- FIG.05 — event timeline (generated) -->
+        <figure class="pframe" data-reveal style="margin-top:32px">
+          <svg viewBox="0 0 900 230" style="width:100%;height:auto;display:block" role="img" aria-label="Timeline of major landslide events 2014 to 2025">
+            <line x1="40" y1="115" x2="852" y2="115" stroke="#2a2a32" stroke-width="1.5"/>
+            <polyline points="846 109 856 115 846 121" fill="none" stroke="#2a2a32" stroke-width="1.5"/>
+            <!-- 2014 Argo — above -->
+            <line x1="110" y1="78" x2="110" y2="115" stroke="#2a2a32" stroke-width="1"/>
+            <circle cx="110" cy="115" r="4" fill="#c7cbd1"/>
+            <text x="110" y="44" text-anchor="middle" fill="#c7cbd1" font-size="11" font-weight="700" font-family="Archivo,sans-serif" letter-spacing="1">ARGO LANDSLIDE</text>
+            <text x="110" y="60" text-anchor="middle" fill="#8f949d" font-size="9.5" font-family="Space Mono,monospace" letter-spacing="1">AFGHANISTAN</text>
+            <text x="110" y="74" text-anchor="middle" fill="#ff5c1a" font-size="9.5" font-family="Space Mono,monospace" letter-spacing="1">2,000+ FATALITIES</text>
+            <text x="110" y="133" text-anchor="middle" fill="#6d727c" font-size="9" font-family="Space Mono,monospace" letter-spacing="1">2014</text>
+            <!-- 2016 Aranayaka — below -->
+            <line x1="330" y1="115" x2="330" y2="152" stroke="#2a2a32" stroke-width="1"/>
+            <circle cx="330" cy="115" r="4" fill="#c7cbd1"/>
+            <text x="330" y="171" text-anchor="middle" fill="#c7cbd1" font-size="11" font-weight="700" font-family="Archivo,sans-serif" letter-spacing="1">ARANAYAKE LANDSLIDE</text>
+            <text x="330" y="187" text-anchor="middle" fill="#8f949d" font-size="9.5" font-family="Space Mono,monospace" letter-spacing="1">KEGALLE DISTRICT</text>
+            <text x="330" y="201" text-anchor="middle" fill="#ff5c1a" font-size="9.5" font-family="Space Mono,monospace" letter-spacing="1">127 LIVES LOST</text>
+            <text x="330" y="133" text-anchor="middle" fill="#6d727c" font-size="9" font-family="Space Mono,monospace" letter-spacing="1">2016</text>
+            <!-- 2017 floods — above -->
+            <line x1="560" y1="78" x2="560" y2="115" stroke="#2a2a32" stroke-width="1"/>
+            <circle cx="560" cy="115" r="4" fill="#c7cbd1"/>
+            <text x="560" y="44" text-anchor="middle" fill="#c7cbd1" font-size="11" font-weight="700" font-family="Archivo,sans-serif" letter-spacing="1">MAY 2017 FLOODS</text>
+            <text x="560" y="60" text-anchor="middle" fill="#8f949d" font-size="9.5" font-family="Space Mono,monospace" letter-spacing="1">&amp; LANDSLIDES — ISLAND-WIDE</text>
+            <text x="560" y="74" text-anchor="middle" fill="#ff5c1a" font-size="9.5" font-family="Space Mono,monospace" letter-spacing="1">212 DEAD · 717,622 AFFECTED</text>
+            <text x="560" y="133" text-anchor="middle" fill="#6d727c" font-size="9" font-family="Space Mono,monospace" letter-spacing="1">2017</text>
+            <!-- 2025 Dithwa — below, emphasized -->
+            <line x1="770" y1="115" x2="770" y2="152" stroke="#ff5c1a" stroke-width="1" stroke-dasharray="3 3"/>
+            <circle cx="770" cy="115" r="9" fill="none" stroke="#ff5c1a" stroke-width="1.2"/>
+            <circle cx="770" cy="115" r="4.5" fill="#ff5c1a"/>
+            <text x="770" y="171" text-anchor="middle" fill="#c7cbd1" font-size="11" font-weight="700" font-family="Archivo,sans-serif" letter-spacing="1">CYCLONE DITHWA</text>
+            <text x="770" y="187" text-anchor="middle" fill="#8f949d" font-size="9.5" font-family="Space Mono,monospace" letter-spacing="1">CENTRAL HIGHLANDS · DEC 2025</text>
+            <text x="770" y="201" text-anchor="middle" fill="#ff5c1a" font-size="9.5" font-family="Space Mono,monospace" letter-spacing="1">FRESH WAVE OF SLOPE FAILURES</text>
+            <text x="770" y="133" text-anchor="middle" fill="#6d727c" font-size="9" font-family="Space Mono,monospace" letter-spacing="1">2025</text>
+          </svg>
+          <span class="pcorner c1"></span><span class="pcorner c2"></span>
+          <span class="pcorner c3"></span><span class="pcorner c4"></span>
+          <figcaption class="pcap mono">FIG.05 — A DECADE OF ESCALATION · MAJOR EVENTS, 2014 – 2025</figcaption>
+        </figure>
+
+        <h3 class="sub mono" data-reveal>THE ECONOMIC RECKONING</h3>
+        <p data-reveal>The economic damage compounded by the hour. <b>Tea smallholdings and estates</b> — the backbone of the highland economy — lost productive land to burial and washout, while buying and processing operations stalled because leaf could not move. Tourism in Ella, Haputale and Nuwara Eliya went dark at the peak of the season. Stack emergency response, displaced families, and road and rail rehabilitation on top, and the bill will run comfortably into <b>billions of rupees</b> — before accounting for what an inventory of weakened slopes will cost in the monsoons still to come.</p>
+
+        <h3 class="sub mono" data-reveal>THE ENVIRONMENTAL LEDGER</h3>
+        <p data-reveal>The environmental toll is no less severe. Scores of fresh scars are now bleeding sediment into the headwaters of the island's major rivers, degrading drinking-water quality and accelerating the <b>siltation of downstream reservoirs</b> — several of which feed the country's hydropower network. Topsoil that took centuries to form has been stripped from cultivated slopes; forest patches and riparian corridors were torn out wholesale. Worst of all, saturated and structurally compromised hillsides now carry an <b>elevated re-failure risk</b> with every inter-monsoon that follows.</p>
+
+        <!-- FIG.06 — aftermath (swap src with your real photograph) -->
+        <figure class="pframe" data-reveal style="margin-top:32px">
+          <img src="https://picsum.photos/seed/dithwa-aftermath/1400/600.jpg" alt="Fresh slope failures after Cyclone Dithwa in the Central Highlands" loading="lazy">
+          <span class="pcorner c1"></span><span class="pcorner c2"></span>
+          <span class="pcorner c3"></span><span class="pcorner c4"></span>
+          <figcaption class="pcap mono">FIG.06 — DITHWA AFTERMATH: FRESH SLOPE FAILURES ACROSS THE CENTRAL HIGHLANDS</figcaption>
+        </figure>
+
+        <h3 class="sub mono" data-reveal>WHY IT SHARPENS THIS RESEARCH</h3>
+        <p data-reveal>Dithwa is precisely the scenario this project exists for. When field access is impossible and the hazard landscape has changed overnight, <b>rapid, wide-area AI detection from satellite and aerial imagery</b> is the only realistic way to re-map susceptibility in days rather than months. The argument for an operational, continuously updated landslide recognition framework for Sri Lanka has never been clearer — and the urgency of delivering one has never been higher.</p>
+
+        <div class="endmark mono" data-reveal><span class="sq"></span>END OF PART 01 — FIGURES &amp; RESULTS FOLLOW IN PART 02</div>
+      </article>
+    </div>
+
+    <!-- ================= AUTHOR + NEXT ================= -->
+    <div class="author" data-reveal style="margin-top:64px">
+      <img src="./assets/potraitforportfolio.jpg" alt="Pavith P. Dissanayake">
+      <div>
+        <h4>PAVITH P. DISSANAYAKE</h4>
+        <p class="ar mono">BSC PHYSICS &amp; ASTRONOMY · DATA ANALYST · ASPIRING ASTROPHYSICIST</p>
+        <div class="achips">
+          <a class="chip" href="index.html#about">GET TO KNOW THE AUTHOR<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+          <a class="chip" href="index.html#contact">CONTACT<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <a class="nextart" href="geothermal.html" data-reveal>
+      <div>
+        <p class="nk mono">NEXT RESEARCH ARTICLE — RA-02</p>
+        <h4>A Study of the Potential Use Cases of Geothermal Energy for Societal Progress and Industrial Advancement in Sri Lanka</h4>
+      </div>
+      <span class="na"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+    </a>
+
+  </div>
+</main>
+
+<footer>
+  <div class="frow mono">
+    <span>© 2025 PAVITH P. DISSANAYAKE — RESEARCH ARTICLE RA-01</span>
+    <span style="display:flex;gap:22px">
+      <a href="index.html">BACK TO PORTFOLIO<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><polyline points="15 18 9 12 15 6"/></svg></a>
+      <a href="#top">BACK TO TOP<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></a>
+    </span>
+  </div>
+</footer>
+
+<div id="toast" role="status"></div>
+
+<script>
+(()=>{ 'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- starfield texture tiles (same generator as the portfolio) ---------- */
+function starTile(n,size,rmax){
+  let x=n*13+size;
+  const R=()=>((x=(x*48271)%2147483647)/2147483647);
+  let s='';
+  for(let i=0;i<n;i++)s+=`<circle cx="${(R()*size).toFixed(1)}" cy="${(R()*size).toFixed(1)}" r="${(0.3+R()*rmax).toFixed(2)}" fill="#cfd4db" opacity="${(0.12+R()*0.5).toFixed(2)}"/>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">${s}</svg>`)}")`;
+}
+ $('#sf1').style.backgroundImage=starTile(46,520,1.0);
+ $('#sf2').style.backgroundImage=starTile(16,900,1.6);
+
+/* ---------- reading progress bar ---------- */
+const prog=$('#prog');
+addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.transform=`scaleX(${Math.min(1,scrollY/Math.max(1,h))})`;
+},{passive:true});
+
+/* ---------- scroll reveals ---------- */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}
+}),{threshold:0.12,rootMargin:'0px 0px -5% 0px'});
+ $$('[data-reveal]').forEach(el=>ro.observe(el));
+
+/* ---------- animated key numbers ---------- */
+function countUp(el){
+  if(el._c)return;el._c=1;
+  const t=parseFloat(el.dataset.count),suf=el.dataset.suf||'',comma=el.dataset.fmt==='1';
+  const t0=performance.now(),D=1500;
+  (function f(n){
+    const p=Math.min(1,(n-t0)/D),e=1-Math.pow(1-p,3),v=t*e;
+    el.textContent=(comma?Math.round(v).toLocaleString('en-US'):v.toFixed(0))+suf;
+    if(p<1)requestAnimationFrame(f);
+  })(t0);
+}
+const so=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.querySelectorAll('[data-count]').forEach(countUp);so.unobserve(e.target);}
+}),{threshold:0.3});
+ $$('.stats').forEach(el=>so.observe(el));
+
+/* ---------- sidebar TOC active state ---------- */
+const tocLinks={};$$('.toc a').forEach(a=>tocLinks[a.dataset.toc]=a);
+const to=new IntersectionObserver(es=>es.forEach(e=>{
+  const a=tocLinks[e.target.id];
+  if(a&&e.isIntersecting){$$('.toc a').forEach(x=>x.classList.remove('on'));a.classList.add('on');}
+}),{rootMargin:'-25% 0px -65% 0px'});
+ $$('h3.sub[id], h2.sech[id]').forEach(h=>to.observe(h));
+
+/* ---------- toast + copy link ---------- */
+function toast(msg){
+  const t=$('#toast');t.textContent=msg;t.classList.add('on');
+  clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2400);
+}
+function copyLink(){
+  const url=location.href;
+  const done=()=>toast('ARTICLE LINK COPIED — '+url);
+  const legacy=()=>{const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(_){toast('COPY FAILED — '+url);}ta.remove();};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(legacy);}
+  else legacy();
+}
+ $('#copyLink').addEventListener('click',copyLink);
+ $('#copyLink2').addEventListener('click',copyLink);
+})();
+</script>
+</body>
+</html>
