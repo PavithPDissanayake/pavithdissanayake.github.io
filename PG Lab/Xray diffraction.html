@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>X-Ray Diffraction Lab Guide</title>
+<style>
+  @page { size: A4; margin: 1.8cm; }
+  body { font-family: Georgia, 'Times New Roman', serif; font-size: 11pt; line-height: 1.45; color: #111; max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 20pt; text-align: center; border-bottom: 3px solid #222; padding-bottom: 8px; }
+  h2 { font-size: 14pt; background: #222; color: #fff; padding: 5px 10px; margin-top: 28px; page-break-after: avoid; }
+  h3 { font-size: 12pt; margin-top: 18px; page-break-after: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; page-break-inside: avoid; font-size: 10pt; }
+  th, td { border: 1px solid #444; padding: 5px 8px; text-align: center; }
+  th { background: #e8e8e8; }
+  .formula { text-align: center; font-style: italic; background: #f4f4f4; border-left: 4px solid #555; padding: 8px; margin: 10px 0; font-size: 11.5pt; }
+  .check { background: #eef7ee; border: 1px solid #9c9; padding: 8px 12px; margin: 10px 0; }
+  .warn { background: #fdf3e7; border-left: 4px solid #d9534f; padding: 8px 12px; margin: 10px 0; }
+  ul, ol { margin: 6px 0; }
+  .small { font-size: 9.5pt; color: #444; }
+  @media print { body { max-width: none; } }
+</style>
+</head>
+<body>
+
+<h1>X-Ray Diffraction — Complete Lab Guide<br>
+<span style="font-size:12pt; font-weight:normal">Characteristic X-Rays of Copper &bull; Monochromatisation &bull; NaCl Structure Analysis<br>
+(Leybold XR 4.0 System)</span></h1>
+
+<h2>1. Running Order for the Day (~4.5–5 hours)</h2>
+<p><b>Note:</b> Experiment 5, Task 1 is the same measurement as Experiment 4, Task 1 — record the spectra once and use them for both reports.</p>
+<table>
+<tr><th>#</th><th>Measurement</th><th>Scan range</th><th>Time</th></tr>
+<tr><td>1</td><td style="text-align:left">Cu spectrum, <b>LiF</b> crystal</td><td>4°–55°</td><td>~20 min</td></tr>
+<tr><td>2</td><td style="text-align:left">Cu spectrum, <b>KBr</b> crystal</td><td>3°–75°</td><td>~27 min</td></tr>
+<tr><td>3</td><td style="text-align:left"><b>Fixed-crystal monochromatization</b></td><td>crystal 22.6°, det. 20°–70°</td><td>~18 min</td></tr>
+<tr><td>4</td><td style="text-align:left">Cu spectrum through <b>Ni filter</b></td><td>4°–55°</td><td>~20 min</td></tr>
+<tr><td>5</td><td style="text-align:left"><b>Anode current series</b> (10 scans)</td><td>19°–24° each</td><td>~25 min</td></tr>
+<tr><td>6</td><td style="text-align:left"><b>Anode voltage series</b> (9 scans)</td><td>19°–24° each</td><td>~25 min</td></tr>
+<tr><td>7–9</td><td style="text-align:left"><b>NaCl [100], [110], [111]</b></td><td>4°–55° each</td><td>3 × 20 min</td></tr>
+</table>
+<p><i>Analyze each spectrum on the computer while the next scan runs.</i></p>
+
+<h2>2. Theory in a Nutshell</h2>
+
+<h3>2.1 Bremsstrahlung (continuous spectrum)</h3>
+<p>Cathode electrons accelerated by U<sub>A</sub> strike the Cu anode; deceleration produces a <b>continuous spectrum</b> with a short-wavelength cutoff:</p>
+<div class="formula">λ<sub>min</sub> = hc/eU<sub>A</sub> = 1239.9 / U<sub>A</sub>(kV) pm</div>
+<p>At 35 kV, λ<sub>min</sub> ≈ 35.4 pm (appears near θ ≈ 5° with LiF). The cutoff <b>moves with U<sub>A</sub></b>.</p>
+
+<h3>2.2 Characteristic lines</h3>
+<p>If an electron knocks out a K-shell electron (binding energy of Cu: <b>U<sub>K</sub> = 8.979 keV</b>), the vacancy is filled from the L shell (<b>Kα</b>) or M shell (<b>Kβ</b>):</p>
+<ul>
+<li>E(Kα) = E<sub>K</sub> − E<sub>L</sub> ≈ <b>8.04 keV</b></li>
+<li>E(Kβ) = E<sub>K</sub> − E<sub>M</sub> ≈ <b>8.90 keV</b></li>
+</ul>
+<p>Selection rules (Δℓ = ±1) forbid L₁→K and M₁→K transitions. These line <b>positions do not change with U<sub>A</sub></b> — only their intensity does. That is the hallmark of a characteristic line.</p>
+
+<h3>2.3 Bragg's law</h3>
+<p>The monocrystal is your <i>spectrometer</i>. Constructive interference from planes of spacing d occurs when:</p>
+<div class="formula">2d·sinθ = nλ &nbsp;&nbsp;(n = 1, 2, 3…)</div>
+<p>LiF(200): d = <b>201.4 pm</b>; KBr(200): d = <b>329.0 pm</b>. Shorter λ (Kβ) diffracts at <b>smaller</b> θ than Kα; higher orders n appear at <b>larger</b> θ.</p>
+
+<h3>2.4 Energy from angle</h3>
+<div class="formula">E (keV) = 1239.9 · n / (2 · d(pm) · sinθ)</div>
+
+<h3>2.5 Line intensity law (empirical)</h3>
+<div class="formula">I<sub>K</sub> = B · I<sub>A</sub> · (U<sub>A</sub> − U<sub>K</sub>)<sup>1.5</sup></div>
+<p>→ intensity is <i>linear</i> in anode current, and proportional to (U<sub>A</sub> − U<sub>K</sub>)<sup>1.5</sup> in voltage.</p>
+
+<h3>2.6 Dead time of the GM tube (τ ≈ 90 µs)</h3>
+<p>The tube is "blind" briefly after each count, so the measured rate N₀ underestimates the true rate N:</p>
+<div class="formula">N = N₀ / (1 − N₀τ) &nbsp;&nbsp;(N₀ in counts per second)</div>
+<p>Without this correction your I-vs-I<sub>A</sub> curve bends over and looks non-linear.</p>
+
+<h3>2.7 Absorption filtering</h3>
+<div class="formula">I = I₀·e<sup>−µx</sup></div>
+<p>The absorption coefficient jumps at <b>absorption edges</b>. Ni's K edge = <b>8.33 keV</b> lies <i>between</i> Cu Kα (8.04) and Cu Kβ (8.90). A thin Ni foil therefore absorbs Kβ almost completely (it can ionize Ni's K shell) but only mildly attenuates Kα → quasi-monochromatic Kα beam.</p>
+
+<h3>2.8 NaCl structure</h3>
+<p>fcc lattice, basis Na⁺(0,0,0) and Cl⁻(½,½,½). Structure factor gives:</p>
+<ul>
+<li>h,k,l <b>all even</b> → F = 4(f<sub>Na</sub> + f<sub>Cl</sub>) → <b>strong</b></li>
+<li>h,k,l <b>all odd</b> → F = 4(f<sub>Na</sub> − f<sub>Cl</sub>) → <b>weak</b> (ions scatter out of phase)</li>
+<li>mixed even/odd → F = 0 → <b>extinct</b> (fcc systematic absence)</li>
+</ul>
+<div class="formula">d = a / √(h²+k²+l²) &nbsp;&nbsp;&nbsp; a = λ√(h²+k²+l²) / (2 sinθ)</div>
+<p>In θ–2θ geometry only planes <b>parallel to the crystal surface</b> diffract, so each orientation shows only its own family: [100]→(h00), [110]→(hh0), [111]→(hhh).</p>
+
+<h2>3. Setup (do once)</h2>
+<ol>
+<li>Confirm the <b>Cu tube</b> is inserted; the <b>2 mm diaphragm tube</b> is in the beam outlet of the tube plug-in.</li>
+<li>Goniometer block at the right-hand end position; <b>LiF crystal</b> mounted on the target stage.</li>
+<li>GM counter tube in its holder at the backstop of the guide rails, with its diaphragm installed.</li>
+<li>Connect goniometer and counter-tube cables to their sockets; close the chamber door (interlock — HV only runs when closed).</li>
+<li>Power on, connect USB, start <b>measure X-ray</b>. The virtual instrument appears; you set everything by clicking on it.</li>
+</ol>
+<div class="warn"><b>Safety:</b> Never expose the GM tube to the direct primary beam; don't touch the tube's beryllium window or the crystal faces (KBr is hygroscopic — handle by edges). Max 10 h/day operation; switch off when done.</div>
+
+<h2>4. Measurements 1 & 2 — Cu Spectra with LiF and KBr</h2>
+<p><i>(Exp 4 Tasks 1–2, Exp 5 Task 1)</i></p>
+<p><b>Settings (both scans):</b> coupling <b>1:2</b>, gate time <b>2 s</b>, step <b>0.1°</b>, U<sub>A</sub> = <b>35 kV</b>, I<sub>A</sub> = <b>1 mA</b>. LiF: 4°–55°. Then swap in the KBr crystal (door open → swap → close) and scan 3°–75°.</p>
+<p><b>Peak analysis:</b> "Mark" region → "Peak analysis" → "Calculate" → "Visualize results".</p>
+
+<h3>Data table to fill in</h3>
+<table>
+<tr><th>Crystal</th><th>Line</th><th>n</th><th>θ measured (°)</th><th>E_exp = 1239.9·n/(2d sinθ) (keV)</th></tr>
+<tr><td>LiF (d=201.4 pm)</td><td>Kβ</td><td>1</td><td></td><td></td></tr>
+<tr><td>LiF</td><td>Kα</td><td>1</td><td></td><td></td></tr>
+<tr><td>LiF</td><td>Kβ</td><td>2</td><td></td><td></td></tr>
+<tr><td>LiF</td><td>Kα</td><td>2</td><td></td><td></td></tr>
+<tr><td>KBr (d=329.0 pm)</td><td>Kβ, Kα</td><td>1–4</td><td></td><td></td></tr>
+</table>
+
+<div class="check"><b>✓ Check your spectrum against these expected angles:</b>
+<table>
+<tr><th>Line</th><th>n</th><th>LiF θ</th><th>KBr θ</th></tr>
+<tr><td>Kβ (139.2 pm)</td><td>1</td><td>20.2°</td><td>12.2°</td></tr>
+<tr><td>Kα (154.4 pm)</td><td>1</td><td>22.5°</td><td>13.6°</td></tr>
+<tr><td>Kβ</td><td>2</td><td>43.7°</td><td>25.0°</td></tr>
+<tr><td>Kα</td><td>2</td><td>50.0°</td><td>28.0°</td></tr>
+<tr><td>Kβ</td><td>3</td><td>—</td><td>39.4°</td></tr>
+<tr><td>Kα</td><td>3</td><td>—</td><td>44.7°</td></tr>
+<tr><td>Kβ</td><td>4</td><td>—</td><td>57.8°</td></tr>
+<tr><td>Kα</td><td>4</td><td>—</td><td>69.8°</td></tr>
+</table>
+<p class="small">Continuum edge should appear near 5° with LiF, ~3° with KBr.</p>
+</div>
+
+<p><b>Worked example:</b> LiF, Kα, θ = 22.5° → E = 1239.9/(2 × 201.4 × sin22.5°) = 1239.9/154.1 = <b>8.04 keV</b> ✓</p>
+
+<p><b>Compare with energy-level diagram values:</b></p>
+<ul>
+<li>E*<sub>Kα</sub>(Cu) = 8.979 − 0.932 → Kα₁ = 8.048 keV; 8.979 − 0.951 → Kα₂ = 8.028 keV; <b>mean = 8.038 keV</b></li>
+<li>E<sub>Kβ</sub>(Cu) = 8.979 − 0.075 ≈ <b>8.905 keV</b></li>
+</ul>
+
+<p><b>Optional cross-check:</b> use your LiF energies with the KBr angles to compute d(KBr) = nhc/(2E sinθ) → should give ~329 pm (and vice versa for LiF ~201.4 pm).</p>
+<div class="warn">⚠ Note: the manual writes "d = 204.1 pm" for LiF in the Task-3 theory section — that's a typo; the correct value is <b>201.4 pm (2.014 Å)</b>.</div>
+
+<h2>5. Measurement 3 — Crystal Monochromator (Exp 5, Task 2)</h2>
+<p><b>Purpose:</b> show that a crystal at a fixed angle reflects <b>only one wavelength</b> (Kα) out of the polychromatic beam.</p>
+<ol>
+<li>Re-mount the <b>LiF</b> crystal. Goniometer mode: <b>Fixed crystal angle</b>; crystal angle = <b>22.6°</b> (or exact centroid of your Kα peak, ~22.5°); <b>no absorber</b>; detector start <b>20°</b>, stop <b>70°</b>, increment <b>0.1°</b>, integration <b>2 s</b>.</li>
+<li>Run the scan.</li>
+</ol>
+<p><b>Record:</b> detector angle and height of the peak(s).</p>
+<div class="check"><b>✓ Expect:</b> a single sharp peak at detector angle 2θ ≈ <b>45.2°</b>. Its energy: E = 1239.9/(2 × 201.4 × sin22.6°) ≈ <b>8.01 keV ≈ Cu Kα</b> → the beam leaving the crystal is monochromatized Kα radiation.</div>
+
+<h2>6. Measurement 4 — Ni Filter (Exp 5, Task 3)</h2>
+<ol>
+<li><b>Physically replace the 2 mm diaphragm tube with the Ni-filter tube</b> at the beam outlet (X-ray off/door open; ask the instructor if unsure).</li>
+<li>Restore <b>coupling 1:2</b>, 4°–55°, 0.1°, 2 s, 35 kV, 1 mA. Scan.</li>
+</ol>
+<p><b>Record:</b> the filtered spectrum; peak heights of Kα and Kβ (n = 1 and n = 2).</p>
+<p><b>Analysis:</b> compute transmission T = I(with filter)/I(without filter) for Kα and Kβ using Measurement 1.</p>
+<div class="check"><b>✓ Expect:</b> Kβ peaks (20.2° and 43.7°) <b>nearly vanish</b>; Kα peaks (22.5° and 50.0°) remain, somewhat reduced; continuum above 8.33 keV is also attenuated. <b>Why:</b> Ni K edge (8.33 keV) lies between Cu Kα (8.04, only "normal" absorption) and Cu Kβ (8.90, strong K-edge absorption).</div>
+
+<h2>7. Measurements 5 & 6 — Intensity vs I<sub>A</sub> and U<sub>A</sub> (Exp 4, Task 3)</h2>
+<p>Put the LiF crystal and 2 mm diaphragm back. Both series scan only <b>19°–24°</b> (captures Kβ at ~20.2° and Kα at ~22.5°), 0.1° steps, 2 s gate.</p>
+<p><b>Series A — vary current:</b> U<sub>A</sub> = 35 kV fixed; I<sub>A</sub> = <b>1.0, 0.9, …, 0.1 mA</b> (10 scans). Save each run with a clear name.</p>
+<p><b>Series B — vary voltage:</b> I<sub>A</sub> = 1 mA fixed; U<sub>A</sub> = <b>35, 32, 29, 26, 23, 20, 17, 14, 11 kV</b> (9 scans).</p>
+<p><b>Record for every scan:</b> peak height (rate) of Kα and Kβ. <b>Convert to counts per second</b> (if y-axis is counts per 2 s, divide by 2), then apply the dead-time correction:</p>
+<div class="formula">N = N₀ / (1 − N₀ × 90×10⁻⁶)</div>
+<p><i>Example:</i> N₀ = 1200 s⁻¹ → N = 1200/(1−0.108) = 1345 s⁻¹ (~12% correction).</p>
+<p><b>(U<sub>A</sub> − U<sub>K</sub>)<sup>1.5</sup> values (U<sub>K</sub> = 8.979 keV):</b> 35 kV → 132.8; 32 → 110.4; 29 → 89.6; 26 → 70.2; 23 → 52.5; 20 → 36.6; 17 → 22.7; 14 → 11.3; 11 → 2.9.</p>
+<p><b>Graphs to make:</b></p>
+<ol>
+<li>N vs I<sub>A</sub> for Kα and Kβ (plot raw N₀ and corrected N — raw bends over, corrected is <b>linear through the origin</b>).</li>
+<li>N vs U<sub>A</sub> (curved) and <b>N vs (U<sub>A</sub>−U<sub>K</sub>)<sup>1.5</sup></b> → straight lines for both Kα and Kβ, confirming I<sub>K</sub> = B·I<sub>A</sub>·(U<sub>A</sub>−U<sub>K</sub>)<sup>1.5</sup>.</li>
+</ol>
+<div class="check"><b>✓ Expect:</b> at 11 kV (barely above U<sub>K</sub>) the K lines are extremely weak — that's correct and anchors the line near the origin.</div>
+
+<h2>8. Measurements 7–9 — NaCl Structure (Exp 5, Part B)</h2>
+<p>For each NaCl crystal ([100], [110], [111]): mount it on the universal crystal holder, settings as before (<b>coupling 1:2, 4°–55°, 0.1°, 2 s, 35 kV, 1 mA</b>) and scan. (For [100] you may extend to ~58° if allowed, to catch the (600) Kα peak at 55.2°.)</p>
+
+<div class="check"><b>✓ Expected peaks (λ<sub>Kα</sub> = 154.4 pm, λ<sub>Kβ</sub> = 139.2 pm, a = 564 pm):</b>
+<table>
+<tr><th>Crystal</th><th>(hkl)</th><th>θ(Kβ)</th><th>θ(Kα)</th><th>Intensity</th></tr>
+<tr><td>[100]</td><td>(200)</td><td>14.3°</td><td>15.9°</td><td>strong</td></tr>
+<tr><td></td><td>(400)</td><td>29.6°</td><td>33.2°</td><td>strong</td></tr>
+<tr><td></td><td>(600)</td><td>47.8°</td><td>55.2°</td><td>weaker</td></tr>
+<tr><td>[110]</td><td>(220)</td><td>20.4°</td><td>22.8°</td><td>strong</td></tr>
+<tr><td></td><td>(440)</td><td>44.3°</td><td>50.7°</td><td>strong</td></tr>
+<tr><td>[111]</td><td>(111)</td><td>12.3°</td><td>13.7°</td><td><b>weak</b></td></tr>
+<tr><td></td><td>(222)</td><td>25.3°</td><td>28.3°</td><td><b>strongest ← the peculiarity</b></td></tr>
+<tr><td></td><td>(333)</td><td>39.9°</td><td>45.4°</td><td><b>weak</b></td></tr>
+</table>
+</div>
+
+<p><b>How to identify peaks:</b> pairs of peaks per reflection — the <b>lower-angle, weaker</b> one is Kβ, the <b>higher-angle, stronger</b> one is Kα. Then assign (hkl) as in the table (allowed by the fcc rules: for [100] and [110] only <b>all-even</b> indices appear; for [111] odd orders are weak because F = 4(f<sub>Na</sub> − f<sub>Cl</sub>)).</p>
+
+<p><b>Task 3 — lattice constant:</b> for every peak compute</p>
+<div class="formula">a = λ√(h²+k²+l²) / (2 sinθ)</div>
+<p><i>Worked example:</i> (200), Kα, θ = 15.9° → a = 154.4 × 2/(2 × sin15.9°) ≈ <b>564 pm</b>. Average all values; compare with literature <b>a = 564 pm</b>.</p>
+<p>Then d(hkl) = a/√(h²+k²+l²): d(200) ≈ 282 pm, d(220) ≈ 199–202 pm, d(111) ≈ 326–330 pm (literature: 282.0, 199.4, 325.6 pm — small deviations for [110]/[111] come from slight misorientation of the cut).</p>
+
+<p><b>Task 4 — unit cell mass and atom count:</b></p>
+<ul>
+<li>Volume: V = a³ = (564 pm)³ = <b>1.795×10⁻²² cm³</b></li>
+<li>Mass: m = ρV = 2.163 g/cm³ × 1.795×10⁻²² cm³ = <b>3.88×10⁻²² g = 3.88×10⁻²⁵ kg ≈ 233.8 u</b></li>
+<li>233.8 u ÷ M(NaCl) = 233.8/58.44 ≈ <b>4.00 formula units</b> → <b>8 ions (4 Na⁺ + 4 Cl⁻) per cell</b> — exactly what an fcc NaCl cell contains.</li>
+</ul>
+
+<h2>9. Deliverables Checklist</h2>
+<div class="check">
+☐ 2 spectra (LiF, KBr) + Ni-filtered spectrum + fixed-crystal spectrum + 3 NaCl spectra (screenshots/saved files)<br>
+☐ Energy table with % deviation from 8.038 / 8.905 keV (should agree within &lt; 0.5%)<br>
+☐ Graphs: N vs I<sub>A</sub>; N vs U<sub>A</sub>; N vs (U<sub>A</sub>−U<sub>K</sub>)<sup>1.5</sup> (with and without dead-time correction)<br>
+☐ NaCl assignment table, lattice constants, mean a, d values, cell volume/mass, Z = 4
+</div>
+<p><b>Discussion points:</b> characteristic lines don't shift with U<sub>A</sub> while the bremsstrahlung cutoff does; dead-time explains the non-linearity in I<sub>A</sub>; Kβ/Kα intensity ratio; why the Ni edge removes only Kβ; fcc extinction rules confirmed by absent (100), (110) and weak (111), (333); sources of error (angle calibration ±0.1°, unresolved Kα doublet, peak-centroid fitting, crystal misorientation).</p>
+
+<h2>10. Practical Tips</h2>
+<ul>
+<li>The spectrum x-axis in coupling mode is the <b>Bragg angle θ</b> (detector physically at 2θ). In fixed-crystal mode it's the detector angle.</li>
+<li>Save every run immediately with a descriptive filename; write settings in your notebook.</li>
+<li>At low count rates the (111)/(333) NaCl peaks are noisy — that's physics (weak structure factor), not a fault.</li>
+<li>Switch off the unit when done (10 h/day max), and let the tube cool before anyone swaps it.</li>
+</ul>
+<div class="warn"><b>If the Mo version is required:</b> same procedures after the instructor swaps in the Mo tube. Expected: Mo Kα = 17.44 keV (λ = 71.1 pm) → θ ≈ 10.2° with LiF; Kβ = 19.61 keV → θ ≈ 9.0°; U<sub>K</sub>(Mo) = 20.0 keV; use the <b>Zr filter</b> (K edge 18.0 keV, between Mo Kα and Kβ) instead of Ni.</div>
+
+<p class="small" style="text-align:center; margin-top:30px"><b>Constants used:</b> h = 6.6256×10⁻³⁴ J·s &bull; c = 2.9979×10⁸ m/s &bull; 1 eV = 1.6021×10⁻¹⁹ J &bull; hc = 1239.9 keV·pm<br>
+d(LiF, 200) = 2.014×10⁻¹⁰ m &bull; d(KBr, 200) = 3.290×10⁻¹⁰ m</p>
+
+</body>
+</html>

@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Postgraduate Presentations &amp; Projects — Pavith P. Dissanayake</title>
+<meta name="description" content="Postgraduate archive of Pavith P. Dissanayake — MSc Physics lab experiment presentations and project work, IIT Hyderabad, from 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23060608'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23ff5c1a' stroke-width='3'/%3E%3Ctext x='16' y='21.5' font-family='monospace' font-size='12' font-weight='bold' fill='%23ff5c1a' text-anchor='middle'%3EPD%3C/text%3E%3C/svg%3E">
+<!--
+  ============================================================
+  postgraduate.html — Postgraduate archive page
+  NOTES:
+  1. All file links live in ONE place: the LINKS object at the
+     top of the <script> (EDIT ZONE). Change them there only.
+  2. Each "View Presentation" button currently points to a
+     SEPARATE local HTML file (e.g. solar-cell.html). Either
+     name your presentation pages exactly as below, next to
+     this page, or replace each value with an external URL.
+  3. The CT & Hounsfield tile also has a "View Project — PDF"
+     button pointing to:
+        assets/ct-hounsfield-project.pdf
+     -> name your PDF file exactly that, inside an "assets"
+        folder next to this page, or replace that value.
+  4. Back-links point to "index.html" — change if your
+     portfolio file is named differently.
+  5. "Previous" card points to undergraduate.html — already
+     built.
+  ============================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060608; --bg2:#08080b; --panel:#0e0e12; --panel2:#101017;
+    --line:#1c1c22; --line2:#2a2a32;
+    --txt:#d6d9de; --sub:#8f949d; --silver:#c7cbd1;
+    --orange:#ff5c1a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:'Archivo',sans-serif;font-size:15px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--orange);color:#000}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:#0a0a0e}
+  ::-webkit-scrollbar-thumb{background:#26262e;border:2px solid #0a0a0e}
+  ::-webkit-scrollbar-thumb:hover{background:var(--orange)}
+  :focus-visible{outline:1px solid var(--orange);outline-offset:3px}
+  a{color:inherit}
+  .mono{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+
+  /* ---------- fixed texture layers ---------- */
+  .sf{position:fixed;inset:0;pointer-events:none;z-index:0;background-repeat:repeat}
+  #sf1{opacity:.45;animation:driftA 300s linear infinite}
+  #sf2{opacity:.3;animation:driftB 480s linear infinite}
+  @keyframes driftA{to{background-position:0 520px}}
+  @keyframes driftB{to{background-position:0 900px}}
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:95;opacity:.07;background-repeat:repeat;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    animation:driftG 140s linear infinite}
+  @keyframes driftG{to{background-position:0 260px}}
+  main,footer{position:relative;z-index:1}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:fixed;top:0;left:0;right:0;height:58px;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 20px;background:rgba(6,6,8,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--orange);transform:scaleX(0);transform-origin:left;z-index:2}
+  .tb-back{display:inline-flex;align-items:center;gap:10px;background:none;border:1px solid var(--line2);color:var(--silver);height:38px;padding:0 14px;cursor:pointer;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.14em;transition:all .25s;text-transform:uppercase;text-decoration:none}
+  .tb-back:hover{border-color:var(--orange);color:var(--orange)}
+  .tb-back svg,.icobtn svg{width:14px;height:14px}
+  .tb-mid{color:var(--sub)}
+  .tb-mid b{color:var(--orange);font-weight:400}
+  .tb-act{display:flex;gap:8px}
+  .icobtn{width:38px;height:38px;border:1px solid var(--line2);background:none;color:var(--silver);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s}
+  .icobtn:hover{border-color:var(--orange);color:var(--orange)}
+
+  /* ---------- page frame ---------- */
+  .apage{max-width:1080px;margin:0 auto;padding:58px 24px 0}
+  .ahead{border-top:2px solid var(--orange);margin-top:38px;padding-top:28px}
+  .kicker{color:var(--orange);display:flex;align-items:center;gap:10px}
+  .kicker .sq{width:8px;height:8px;background:var(--orange);display:inline-block;flex:none}
+  h1.title{font-weight:800;font-variation-settings:'wdth' 112;line-height:1.1;letter-spacing:-.01em;font-size:clamp(1.75rem,4.4vw,2.9rem);margin-top:20px}
+  .byline{color:var(--sub);margin-top:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chip{border:1px solid var(--line2);padding:7px 12px;color:var(--sub)}
+  .chip b{color:var(--txt);font-weight:400}
+  a.chip{color:var(--silver);text-decoration:none;transition:all .25s}
+  a.chip:hover{border-color:var(--orange);color:var(--orange)}
+  .chip svg{width:11px;height:11px;vertical-align:-1px;margin-left:6px}
+
+  /* ---------- stats strip ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line2);margin-top:56px;background:rgba(10,10,14,.4)}
+  .stat{padding:22px 20px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0}
+  .stat .num{display:block;font-weight:800;font-variation-settings:'wdth' 118;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1;color:var(--silver)}
+  .stat:first-child .num{color:var(--orange)}
+  .stat .lbl{display:block;margin-top:9px;color:var(--sub)}
+
+  .lead{margin-top:34px;color:#b4b9c1;font-size:16px;line-height:1.75;max-width:68ch}
+
+  /* ---------- section heads ---------- */
+  h2.sech{display:flex;align-items:baseline;gap:14px;font-weight:800;font-variation-settings:'wdth' 116;text-transform:uppercase;font-size:21px;letter-spacing:.005em;padding-bottom:12px;border-bottom:1px solid var(--line);margin-top:64px}
+  h2.sech:first-of-type{margin-top:56px}
+  h2.sech .n{color:var(--orange);font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em}
+  .secnote{display:block;margin-top:10px;color:var(--sub)}
+
+  /* ---------- catalog index ---------- */
+  .man-title{border:1px solid var(--line2);border-bottom:0;background:var(--panel);padding:12px 18px;color:var(--sub);margin-top:34px;display:flex;justify-content:space-between}
+  .man-title b{color:var(--orange);font-weight:400}
+  .irow{display:grid;grid-template-columns:96px 1.6fr 1fr 86px;align-items:center;border:1px solid var(--line);border-top:0;background:rgba(10,10,14,.35);text-decoration:none;transition:all .2s}
+  .irow:hover{background:#101017;box-shadow:inset 3px 0 0 var(--orange)}
+  .irow>*{padding:12px 16px}
+  .irow .code{color:var(--orange)}
+  .irow .ttl{color:var(--txt);font-family:'Archivo',sans-serif;font-size:14px;letter-spacing:0;text-transform:none}
+  .irow .typ{color:var(--sub)}
+  .irow .go{color:var(--silver);display:flex;align-items:center;gap:7px}
+  .irow .go [data-icon]{width:11px;height:11px}
+  .irow:hover .go{color:var(--orange)}
+
+  /* ---------- tiles ---------- */
+  .uagrid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:34px}
+  .span7{grid-column:span 7}.span5{grid-column:span 5}.span12{grid-column:span 12}
+  .utile{border:1px solid var(--line2);background:var(--panel);padding:20px 22px 18px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,border-color .25s;scroll-margin-top:86px}
+  .utile:hover{transform:translateY(-3px);border-color:#3d3d48}
+  .pc-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .pid{color:var(--orange)}
+  .tag{color:var(--sub);border:1px solid var(--line2);padding:3px 8px;font-size:9px;white-space:nowrap}
+  .utile h3{font-weight:800;font-variation-settings:'wdth' 118;text-transform:uppercase;font-size:20px;letter-spacing:.01em;line-height:1.1}
+  .fig{border:1px solid var(--line);background:#0a0a0f;padding:10px;transition:border-color .25s}
+  .utile:hover .fig{border-color:#3d3d48}
+  .figsvg{width:100%;height:auto;display:block}
+  .utile .desc{font-size:13px;color:#a9aeb5;line-height:1.55;flex:1}
+  .pc-f{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--sub);border-top:1px solid var(--line);padding-top:13px}
+  .pbtn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:40px;padding:0 16px;border:1px solid var(--line2);background:none;color:var(--silver);font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.13em;cursor:pointer;transition:all .25s;text-decoration:none;text-transform:uppercase}
+  .pbtn:hover{border-color:var(--orange);color:var(--orange)}
+  .pbtn.primary{background:var(--orange);border-color:var(--orange);color:#0b0604;font-weight:700}
+  .pbtn.primary:hover{background:#ff7137;color:#0b0604}
+  .pbtn.block{width:100%}
+  .pbtn [data-icon]{width:14px;height:14px;flex:none}
+
+  /* ---------- dual-button footer for tiles with both PDF + Presentation ---------- */
+  .pbtnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+  /* ---------- author + prev/next ---------- */
+  .author{margin-top:64px;border:1px solid var(--line2);background:var(--panel);padding:22px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .author img{width:72px;height:72px;border:1px solid var(--line2);padding:4px;background:var(--panel2);filter:grayscale(1) contrast(1.08) brightness(.85);transition:filter .5s;flex:none}
+  .author:hover img{filter:grayscale(.25) contrast(1.05) brightness(.95)}
+  .author h4{font-weight:800;font-variation-settings:'wdth' 116;text-transform:uppercase;font-size:17px}
+  .author .ar{color:var(--sub);margin-top:4px}
+  .author .achips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .navrow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .navcard{display:flex;align-items:center;gap:18px;border:1px solid var(--line2);background:rgba(10,10,14,.35);padding:22px 24px;text-decoration:none;transition:all .25s}
+  .navcard:hover{border-color:var(--orange);transform:translateY(-2px)}
+  .navcard .ntxt{flex:1;min-width:0}
+  .navcard .nk{color:var(--orange)}
+  .navcard h4{font-weight:700;font-size:15.5px;line-height:1.35;margin-top:8px;font-variation-settings:'wdth' 106}
+  .navcard .na{color:var(--sub);transition:all .25s;flex:none}
+  .navcard:hover .na{color:var(--orange)}
+  .navcard .na svg{width:22px;height:22px}
+
+  .aempty{margin-top:36px;border:1px dashed var(--line2);padding:24px;text-align:center;color:#5b606a}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);margin-top:80px;background:var(--bg)}
+  .frow{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:22px 24px;max-width:1080px;margin:0 auto;color:var(--sub)}
+  .frow a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:color .2s}
+  .frow a:hover{color:var(--orange)}
+  .frow svg{width:13px;height:13px}
+
+  #toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,16px);opacity:0;transition:.35s;z-index:150;background:#0d0d12;border:1px solid var(--line2);border-left:2px solid var(--orange);padding:13px 18px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;pointer-events:none;color:var(--txt);max-width:calc(100vw - 40px);text-align:center}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- reveals ---------- */
+  [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.16,.68,.3,1) var(--d,0ms)}
+  [data-reveal].in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:900px){
+    .apage .uagrid .span7,.apage .uagrid .span5{grid-column:span 12}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){border-left:0}
+    .stat{border-top:1px solid var(--line)}
+    .stat:nth-child(-n+2){border-top:0}
+    .tb-mid{display:none}
+    .irow{grid-template-columns:88px 1fr 72px}
+    .irow .typ{display:none}
+  }
+  @media(max-width:700px){
+    .apage{padding:58px 16px 0}
+    .navrow{grid-template-columns:1fr}
+    .irow{grid-template-columns:70px 1fr 60px}
+    .irow>*{padding:11px 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #sf1,#sf2,.grain{animation:none!important}
+    [data-reveal]{transition:none;opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+  @media print{
+    .sf,.grain,.topbar,#toast,.navrow,.progress{display:none!important}
+    body{background:#fff!important;color:#111}
+    .apage{padding-top:0}
+    .utile,.stats,.author,.irow{border-color:#bbb!important;background:#fff!important}
+    .utile .desc,.lead{color:#222!important}
+    .utile h3,h2.sech,.author h4,.irow .ttl{color:#000!important}
+    .pbtn.primary{background:#c2410c!important;border-color:#c2410c!important;color:#fff!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="sf" id="sf1"></div>
+<div class="sf" id="sf2"></div>
+<div class="grain"></div>
+
+<header class="topbar" id="top">
+  <a class="tb-back" href="index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><polyline points="15 18 9 12 15 6"/></svg>
+    PORTFOLIO
+  </a>
+  <span class="tb-mid mono"><b>PG-ARCHIVE</b> — PRESENTATIONS &amp; PROJECTS</span>
+  <div class="tb-act">
+    <a class="icobtn" href="https://github.com/PavithPDissanayake" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3C5.4.3 0 5.7 0 12.3c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.8-1.6 8.2-6.1 8.2-11.4C24 5.7 18.6.3 12 .3z"/></svg>
+    </a>
+    <button class="icobtn" id="copyLink" aria-label="Copy page link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    </button>
+  </div>
+  <span class="progress" id="prog"></span>
+</header>
+
+<main>
+  <div class="apage">
+
+    <!-- ================= ARCHIVE HEADER ================= -->
+    <header class="ahead" data-reveal>
+      <p class="mono kicker"><span class="sq"></span>ARCHIVE — POSTGRADUATE / MSC PHYSICS · IIT HYDERABAD</p>
+      <h1 class="title">Postgraduate Presentations &amp; Projects</h1>
+      <p class="byline mono">INDIAN INSTITUTE OF TECHNOLOGY HYDERABAD · INDIA · 2026 – PRESENT</p>
+      <div class="chips mono">
+        <span class="chip">MSC · <b>2026 – PRESENT</b></span>
+        <span class="chip"><b>04</b> LAB EXPERIMENTS · <b>01</b> PROJECT REPORT</span>
+        <span class="chip">FIRST SEMESTER · <b>2026</b></span>
+        <a class="chip" href="index.html#about">GET TO KNOW ABOUT THE AUTHOR<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+      </div>
+    </header>
+
+    <!-- ================= KEY NUMBERS ================= -->
+    <div class="stats" data-reveal style="--d:120ms">
+      <div class="stat"><span class="num" data-count="5">0</span><span class="lbl mono">ENTRIES IN THIS ARCHIVE</span></div>
+      <div class="stat"><span class="num" data-count="4">0</span><span class="lbl mono">LAB EXPERIMENT PRESENTATIONS</span></div>
+      <div class="stat"><span class="num" data-count="1">0</span><span class="lbl mono">PROJECT REPORT — PDF</span></div>
+      <div class="stat"><span class="num" data-count="1">0</span><span class="lbl mono">SEMESTER AT IIT-H</span></div>
+    </div>
+
+    <p class="lead" data-reveal>The opening chapter of the postgraduate run at IIT Hyderabad — four lab experiment decks prepared during the first semester of the MSc programme, plus one project report. Each presentation opens as its own dedicated page; the project report is served as a PDF from the assets folder.</p>
+
+    <!-- ================= CATALOG INDEX ================= -->
+    <div class="man-title mono" data-reveal><span>CATALOG INDEX</span><b>05 ENTRIES</b></div>
+    <div id="idxwrap"></div>
+
+    <!-- ================= 01 LAB EXPERIMENT PRESENTATIONS ================= -->
+    <h2 class="sech" data-reveal><span class="n">01</span>LAB EXPERIMENTS — COURSEWORK PRESENTATIONS</h2>
+    <span class="secnote mono" data-reveal>FOUR DECKS · EACH OPENS A DEDICATED PRESENTATION PAGE</span>
+    <div class="uagrid" id="deckgrid"></div>
+
+    <!-- ================= 02 PROJECT REPORT ================= -->
+    <h2 class="sech" data-reveal><span class="n">02</span>PROJECT REPORT — CT &amp; HOUNSFIELD NUMBERS</h2>
+    <span class="secnote mono" data-reveal>THE PROJECT TILE CARRIES BOTH A PRESENTATION PAGE AND A FULL PDF REPORT</span>
+    <div class="uagrid" id="projgrid"></div>
+
+    <div class="aempty mono" data-reveal>MORE ENTRIES ARE BEING CATALOGED — FUTURE SEMESTER LABS &amp; COURSEWORK TALKS WILL BE ADDED AS THEY ARE PRODUCED</div>
+
+    <!-- ================= AUTHOR + PREV/NEXT ================= -->
+    <div class="author" data-reveal>
+      <img src="./assets/potraitforportfolio.jpg" alt="Pavith P. Dissanayake">
+      <div>
+        <h4>PAVITH P. DISSANAYAKE</h4>
+        <p class="ar mono">MSC PHYSICS · IIT HYDERABAD · DATA ANALYST · ASPIRING ASTROPHYSICIST</p>
+        <div class="achips">
+          <a class="chip" href="index.html#about">GET TO KNOW ABOUT THE AUTHOR<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+          <a class="chip" href="index.html#contact">CONTACT<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="navrow">
+      <a class="navcard" href="undergraduate.html" data-reveal>
+        <span class="na"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><polyline points="15 18 9 12 15 6"/></svg></span>
+        <span class="ntxt">
+          <span class="nk mono">PREVIOUS — UNDERGRADUATE ARCHIVE</span>
+          <h4>BSc Presentations &amp; Final-Year Project — University of Lucknow, 2022 – 2025</h4>
+        </span>
+      </a>
+      <a class="navcard" href="index.html" data-reveal style="--d:80ms">
+        <span class="ntxt" style="text-align:right">
+          <span class="nk mono">BACK — PORTFOLIO</span>
+          <h4>Return to the main portfolio index</h4>
+        </span>
+        <span class="na"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+      </a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="frow mono">
+    <span>© 2026 PAVITH P. DISSANAYAKE — POSTGRADUATE ARCHIVE</span>
+    <span style="display:flex;gap:22px">
+      <a href="index.html">BACK TO PORTFOLIO<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><polyline points="15 18 9 12 15 6"/></svg></a>
+      <a href="#top">BACK TO TOP<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></a>
+    </span>
+  </div>
+</footer>
+
+<div id="toast" role="status"></div>
+
+<script>
+(()=>{ 'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ==================================================================
+   =====  EDIT ZONE — ALL FILE LINKS LIVE HERE  =====================
+   ==================================================================
+   Each "View Presentation" button below opens a SEPARATE local HTML
+   page. Either name your presentation pages EXACTLY as below (next
+   to this postgraduate.html file), or replace each value with an
+   external URL of your choice.
+   The CT & Hounsfield tile additionally has a "View Project — PDF"
+   button pointing to:
+        assets/ct-hounsfield-project.pdf
+   Either name your PDF exactly that, inside an "assets" folder
+   next to this page, or replace the value below.
+   ================================================================== */
+const LINKS={
+  solarCell:'solar-cell.html',
+  xrd:'xray-diffraction.html',
+  dielectric:'dielectric-microwave.html',
+  ctHounsfield:'ct-hounsfield.html',
+  ctProjectPdf:'assets/ct-hounsfield-project.pdf'
+};
+
+/* ================= icons ================= */
+const S=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">${d}</svg>`;
+const F=(d)=>`<svg viewBox="0 0 24 24" fill="currentColor">${d}</svg>`;
+const ICONS={
+  gh:F('<path d="M12 .3C5.4.3 0 5.7 0 12.3c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.8-1.6 8.2-6.1 8.2-11.4C24 5.7 18.6.3 12 .3z"/>'),
+  ax:S('<line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>'),
+  copy:S('<rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
+  screen:S('<rect x="2" y="3" width="20" height="14" rx="1"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>'),
+  doc:S('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>')
+};
+const ico=n=>`<i data-icon="${n}"></i>`;
+function injectIcons(root=document){root.querySelectorAll('[data-icon]').forEach(el=>{if(!el.innerHTML)el.innerHTML=ICONS[el.dataset.icon]||'';});}
+
+/* ================= figure generators (same system as the portfolio) ================= */
+const RNG=s=>{let x=s;return()=>((x=(x*48271)%2147483647)/2147483647);};
+function plot(fn,xl,yl){
+  const W=320,H=156,L=38,R=10,T=12,B=26,pw=W-L-R,ph=H-T-B;
+  let g='';
+  for(let i=0;i<=3;i++){const y=(T+ph*i/3).toFixed(1);g+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#1b1b21"/>`;}
+  for(let i=0;i<=4;i++){const x=(L+pw*i/4).toFixed(1);g+=`<line x1="${x}" y1="${T+ph}" x2="${x}" y2="${T+ph+4}" stroke="#2a2a32"/><line x1="${x}" y1="${T}" x2="${x}" y2="${T+ph}" stroke="#15151a"/>`;}
+  g+=`<line x1="${L}" y1="${T}" x2="${L}" y2="${T+ph}" stroke="#2a2a32"/><line x1="${L}" y1="${T+ph}" x2="${W-R}" y2="${T+ph}" stroke="#2a2a32"/>`;
+  g+=`<text x="${L+pw/2}" y="${H-6}" fill="#6d727c" font-size="8" font-family="Space Mono,monospace" text-anchor="middle" letter-spacing="1">${xl}</text>`;
+  g+=`<text x="${L-6}" y="${T-3}" fill="#6d727c" font-size="8" font-family="Space Mono,monospace" text-anchor="end" letter-spacing="1">${yl}</text>`;
+  return `<svg class="figsvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${g+fn(L,T,pw,ph)}</svg>`;
+}
+function bareplot(fn){
+  const W=320,H=156;
+  return `<svg class="figsvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${fn(10,10,W-20,H-20)}</svg>`;
+}
+const FIGS={
+  /* Solar cell I-V characteristic curve with Isc, Voc and MPP */
+  solarCell:()=>plot((L,T,pw,ph)=>{
+    const r=RNG(11);let g='';
+    // Photovoltaic I-V curve: I = Isc * (1 - exp((V-Voc)/Vt)) approx
+    const pts=[];
+    for(let i=0;i<=80;i++){
+      const u=i/80;
+      const V=u;                              // 0 -> 1 of Voc
+      const I=1-Math.exp(-4.5*(1-u));         // current drops as V rises
+      pts.push([L+pw*u, T+ph*(1-I*0.92-0.04)]);
+    }
+    let d='';pts.forEach((p,i)=>{d+=`${i?'L':'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`;});
+    g+=`<path d="${d}" fill="none" stroke="#ff5c1a" stroke-width="1.6"/>`;
+    // Power curve (parabola-like), dashed
+    let dp='';for(let i=0;i<=80;i++){const u=i/80;const V=u;const I=1-Math.exp(-4.5*(1-u));
+      const P=V*I*4;const y=T+ph*(1-P/4*0.95-0.05);
+      dp+=`${i?'L':'M'}${(L+pw*u).toFixed(1)} ${y.toFixed(1)}`;}
+    g+=`<path d="${dp}" fill="none" stroke="#c7cbd1" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>`;
+    // Markers: Isc, Voc, MPP
+    const iscX=L,iscY=T+ph*0.04;
+    const vocX=L+pw,vocY=T+ph*0.96;
+    const mppU=0.78,mppI=1-Math.exp(-4.5*(1-mppU));
+    const mppX=L+pw*mppU,mppY=T+ph*(1-mppI*0.92-0.04);
+    g+=`<circle cx="${iscX.toFixed(1)}" cy="${iscY.toFixed(1)}" r="2.5" fill="#ff5c1a"/>`;
+    g+=`<circle cx="${vocX.toFixed(1)}" cy="${vocY.toFixed(1)}" r="2.5" fill="#ff5c1a"/>`;
+    g+=`<circle cx="${mppX.toFixed(1)}" cy="${mppY.toFixed(1)}" r="3.4" fill="none" stroke="#c7cbd1" stroke-width="1.4"/>`;
+    g+=`<text x="${(iscX+5).toFixed(1)}" y="${(iscY+10).toFixed(1)}" fill="#c7cbd1" font-size="7.5" font-family="Space Mono">Isc</text>`;
+    g+=`<text x="${(vocX-8).toFixed(1)}" y="${(vocY-6).toFixed(1)}" fill="#c7cbd1" font-size="7.5" font-family="Space Mono" text-anchor="end">Voc</text>`;
+    g+=`<text x="${(mppX+6).toFixed(1)}" y="${(mppY-6).toFixed(1)}" fill="#c7cbd1" font-size="7.5" font-family="Space Mono">MPP</text>`;
+    g+=`<text x="${(L+pw*0.98).toFixed(1)}" y="${(T+ph*0.10).toFixed(1)}" fill="#6d727c" font-size="7.5" font-family="Space Mono" text-anchor="end">P = V·I</text>`;
+    return g;
+  },'VOLTAGE [V]','CURRENT [A]'),
+
+  /* X-ray diffraction pattern: Bragg peaks at multiple 2θ angles */
+  xrd:()=>plot((L,T,pw,ph)=>{
+    const r=RNG(23);let g='';
+    // baseline + 5 Bragg peaks of varying intensity
+    const peaks=[
+      {x:0.12,s:0.55,h:0.55},
+      {x:0.24,s:0.045,h:0.95},
+      {x:0.38,s:0.05,h:0.78},
+      {x:0.55,s:0.04,h:1.00},
+      {x:0.72,s:0.05,h:0.62},
+      {x:0.88,s:0.04,h:0.42}
+    ];
+    // baseline noise
+    let base='';
+    for(let i=0;i<=200;i++){const u=i/200;
+      const n=(r()-0.5)*0.025;
+      const y=T+ph*(1-0.05-n);
+      base+=`${i?'L':'M'}${(L+pw*u).toFixed(1)} ${y.toFixed(1)}`;}
+    g+=`<path d="${base}" fill="none" stroke="#2a2a32" stroke-width="0.9"/>`;
+    // peaks (Gaussian)
+    let curve='';
+    for(let i=0;i<=400;i++){
+      const u=i/400;
+      let y=0.05;
+      peaks.forEach(p=>{y+=p.h*Math.exp(-Math.pow((u-p.x)/p.s,2));});
+      y+= (r()-0.5)*0.012;
+      const yp=T+ph*(1-y*0.92);
+      curve+=`${i?'L':'M'}${(L+pw*u).toFixed(1)} ${yp.toFixed(1)}`;
+    }
+    g+=`<path d="${curve}" fill="none" stroke="#ff5c1a" stroke-width="1.4"/>`;
+    // annotate tallest peak
+    g+=`<line x1="${(L+pw*0.55).toFixed(1)}" y1="${(T+ph*0.05).toFixed(1)}" x2="${(L+pw*0.55).toFixed(1)}" y2="${T+ph}" stroke="#6d727c" stroke-dasharray="2 3" stroke-width="0.7"/>`;
+    g+=`<text x="${(L+pw*0.55+4).toFixed(1)}" y="${(T+ph*0.12).toFixed(1)}" fill="#c7cbd1" font-size="7.5" font-family="Space Mono">2θ — max peak</text>`;
+    g+=`<text x="${(L+pw*0.98).toFixed(1)}" y="${(T+ph*0.96).toFixed(1)}" fill="#5b606a" font-size="7.5" font-family="Space Mono" text-anchor="end">Cu Kα</text>`;
+    return g;
+  },'2θ [DEGREES]','INTENSITY'),
+
+  /* Microwaves through a dielectric slab — wavelength compresses in medium */
+  dielectric:()=>bareplot((L,T,pw,ph)=>{
+    let g='';
+    const cy=T+ph*0.5;
+    const slabX=L+pw*0.42,slabW=pw*0.28;
+    // dielectric slab rectangle
+    g+=`<rect x="${slabX.toFixed(1)}" y="${(T+ph*0.12).toFixed(1)}" width="${slabW.toFixed(1)}" height="${(ph*0.76).toFixed(1)}" fill="rgba(255,92,26,0.06)" stroke="#3a3f47" stroke-width="1.1"/>`;
+    // Incident wave (longer wavelength) — left of slab
+    const wavelen1=pw*0.16,amp=ph*0.22;
+    let w1='';
+    for(let i=0;i<=120;i++){
+      const u=i/120;const x=L+u*(slabX-L);
+      const y=cy+Math.sin(u*(slabX-L)/wavelen1*Math.PI*4)*amp;
+      w1+=`${i?'L':'M'}${x.toFixed(1)} ${y.toFixed(1)}`;}
+    g+=`<path d="${w1}" fill="none" stroke="#c7cbd1" stroke-width="1.4"/>`;
+    // Inside slab — wavelength compresses by factor sqrt(εr) ~ 1.7
+    const wavelen2=wavelen1/1.7;
+    let w2='';
+    for(let i=0;i<=60;i++){
+      const u=i/60;const x=slabX+u*slabW;
+      const y=cy+Math.sin(u*slabW/wavelen2*Math.PI*4)*amp*0.9;
+      w2+=`${i?'L':'M'}${x.toFixed(1)} ${y.toFixed(1)}`;}
+    g+=`<path d="${w2}" fill="none" stroke="#ff5c1a" stroke-width="1.5"/>`;
+    // Transmitted wave — back to original wavelength, slightly attenuated
+    const startX=slabX+slabW;
+    let w3='';
+    for(let i=0;i<=120;i++){
+      const u=i/120;const x=startX+u*(L+pw-startX);
+      const y=cy+Math.sin(u*(L+pw-startX)/wavelen1*Math.PI*4)*amp*0.85;
+      w3+=`${i?'L':'M'}${x.toFixed(1)} ${y.toFixed(1)}`;}
+    g+=`<path d="${w3}" fill="none" stroke="#c7cbd1" stroke-width="1.3" opacity="0.85"/>`;
+    // labels
+    g+=`<text x="${(L+pw*0.21).toFixed(1)}" y="${(cy-amp-8).toFixed(1)}" fill="#8f949d" font-size="7.5" font-family="Space Mono" text-anchor="middle" letter-spacing="1">INCIDENT — λ₀</text>`;
+    g+=`<text x="${(slabX+slabW/2).toFixed(1)}" y="${(T+ph*0.08).toFixed(1)}" fill="#ff5c1a" font-size="7.5" font-family="Space Mono" text-anchor="middle">DIELECTRIC — λ = λ₀/√εr</text>`;
+    g+=`<text x="${(startX+(L+pw-startX)/2).toFixed(1)}" y="${(cy-amp-8).toFixed(1)}" fill="#8f949d" font-size="7.5" font-family="Space Mono" text-anchor="middle">TRANSMITTED</text>`;
+    g+=`<text x="${(L+pw/2).toFixed(1)}" y="${(T+ph+2).toFixed(1)}" fill="#5b606a" font-size="8" font-family="Space Mono" text-anchor="middle" letter-spacing="1.5">MICROWAVE THROUGH DIELECTRIC — WAVELENGTH SHIFT</text>`;
+    return g;
+  }),
+
+  /* Hounsfield scale — gradient bar with material markers */
+  ctHounsfield:()=>bareplot((L,T,pw,ph)=>{
+    let g='';
+    const barH=ph*0.5,barY=T+ph*0.18;
+    // gradient definition
+    g+=`<defs><linearGradient id="hu" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0a0a0f"/>
+      <stop offset="0.25" stop-color="#1a1a22"/>
+      <stop offset="0.45" stop-color="#3a3f47"/>
+      <stop offset="0.55" stop-color="#c7cbd1"/>
+      <stop offset="0.78" stop-color="#ffb089"/>
+      <stop offset="1" stop-color="#ff5c1a"/>
+    </linearGradient></defs>`;
+    g+=`<rect x="${L.toFixed(1)}" y="${barY.toFixed(1)}" width="${pw.toFixed(1)}" height="${barH.toFixed(1)}" fill="url(#hu)" stroke="#3a3f47" stroke-width="1"/>`;
+    // tick marks + labels
+    const ticks=[
+      {u:0.0,v:-1000,l:'AIR'},
+      {u:0.25,v:-700,l:'LUNG'},
+      {u:0.42,v:-30,l:'FAT'},
+      {u:0.5,v:0,l:'WATER'},
+      {u:0.58,v:40,l:'CSF'},
+      {u:0.7,v:60,l:'SOFT TISSUE'},
+      {u:0.85,v:400,l:'BONE (TRABECULAR)'},
+      {u:1.0,v:3000,l:'DENSE BONE'}
+    ];
+    ticks.forEach(t=>{
+      const x=L+pw*t.u;
+      g+=`<line x1="${x.toFixed(1)}" y1="${(barY+barH).toFixed(1)}" x2="${x.toFixed(1)}" y2="${(barY+barH+8).toFixed(1)}" stroke="#6d727c" stroke-width="1"/>`;
+      g+=`<text x="${x.toFixed(1)}" y="${(barY+barH+18).toFixed(1)}" fill="#8f949d" font-size="6.5" font-family="Space Mono" text-anchor="middle">${t.v}</text>`;
+      g+=`<text x="${x.toFixed(1)}" y="${(barY+barH+27).toFixed(1)}" fill="#6d727c" font-size="6" font-family="Space Mono" text-anchor="middle" letter-spacing="0.5">${t.l}</text>`;
+    });
+    // pointer at water (0 HU)
+    const px=L+pw*0.5;
+    g+=`<polygon points="${(px-5).toFixed(1)} ${(barY-1).toFixed(1)} ${(px+5).toFixed(1)} ${(barY-1).toFixed(1)} ${px.toFixed(1)} ${(barY+6).toFixed(1)}" fill="#ff5c1a"/>`;
+    g+=`<text x="${(L+pw/2).toFixed(1)}" y="${(T+ph*0.06).toFixed(1)}" fill="#c7cbd1" font-size="8" font-family="Space Mono" text-anchor="middle" letter-spacing="1.5">HOUNSFIELD SCALE</text>`;
+    g+=`<text x="${(L+pw*0.02).toFixed(1)}" y="${(barY+barH/2+3).toFixed(1)}" fill="#5b606a" font-size="7" font-family="Space Mono" text-anchor="start">DARK</text>`;
+    g+=`<text x="${(L+pw*0.98).toFixed(1)}" y="${(barY+barH/2+3).toFixed(1)}" fill="#5b606a" font-size="7" font-family="Space Mono" text-anchor="end">BRIGHT</text>`;
+    return g;
+  })
+};
+
+/* ================= archive data ================= */
+const DECKS=[
+  {id:'p-solar',code:'PG-L-01',span:'span7',fig:'solarCell',href:LINKS.solarCell,
+   title:'SOLAR CELL CHARACTERISTICS',tag:'LAB EXPERIMENT · PRESENTATION',
+   meta:'PHYSICS LAB · SEMESTER 01 · IIT-H',
+   desc:"The photovoltaic effect in a working cell — open-circuit voltage, short-circuit current, the I–V curve and the maximum power point. How fill factor and conversion efficiency are read off the measured characteristic, and what the shape of the curve reveals about the cell's quality."},
+  {id:'p-xrd',code:'PG-L-02',span:'span5',fig:'xrd',href:LINKS.xrd,
+   title:'X-RAY DIFFRACTION',tag:'LAB EXPERIMENT · PRESENTATION',
+   meta:'PHYSICS LAB · SEMESTER 01 · IIT-H',
+   desc:"Bragg's law in action — how a crystalline sample diffracts monochromatic X-rays into a unique pattern of peaks. The experiment maps intensity against 2θ, indexes the reflections, and reads interplanar spacings straight off the Bragg relation to identify the crystal structure."},
+  {id:'p-dielectric',code:'PG-L-03',span:'span5',fig:'dielectric',href:LINKS.dielectric,
+   title:'DIELECTRIC CONSTANT BY MICROWAVES',tag:'LAB EXPERIMENT · PRESENTATION',
+   meta:'PHYSICS LAB · SEMESTER 01 · IIT-H',
+   desc:"How passing microwaves through dielectric materials allows us to measure the dielectric constant — the wavelength inside the slab compresses by a factor of √εr relative to free space. By tracking the standing-wave shift across the sample, εr is recovered directly from the geometry and the measured wavelength change."}
+];
+const PROJECTS=[
+  {id:'p-ct',code:'PG-P-01',span:'span12',fig:'ctHounsfield',
+   href:LINKS.ctHounsfield,pdfHref:LINKS.ctProjectPdf,
+   title:'CT AND HOUNSFIELD NUMBERS',tag:'PROJECT · PRESENTATION + PDF',
+   meta:'PROJECT REPORT · SEMESTER 01 · IIT-H',
+   desc:"Computed Tomography and the Hounsfield scale — how a linear attenuation coefficient map is converted into a clinically readable grey-scale image. The project traces the calibration against water (0 HU) and air (-1000 HU), and walks through how each tissue class lands at a characteristic number, from lung and fat through soft tissue to dense cortical bone."}
+];
+const ENTRIES=[
+  {code:'PG-L-01',ttl:'Lab Experiment — Solar Cell Characteristics',typ:'PRESENTATION · HTML',href:LINKS.solarCell},
+  {code:'PG-L-02',ttl:'Lab Experiment — X-ray Diffraction',typ:'PRESENTATION · HTML',href:LINKS.xrd},
+  {code:'PG-L-03',ttl:'Lab Experiment — Measurement of Dielectric Constant by using Microwaves',typ:'PRESENTATION · HTML',href:LINKS.dielectric},
+  {code:'PG-P-01',ttl:'CT and Hounsfield Numbers',typ:'PRESENTATION · HTML + PROJECT PDF',href:LINKS.ctHounsfield}
+];
+
+/* ================= render ================= */
+ $('#idxwrap').innerHTML=ENTRIES.map((e,i)=>`
+  <a class="irow mono" href="${e.href}" data-reveal style="--d:${i*70}ms">
+    <span class="code">${e.code}</span><span class="ttl">${e.ttl}</span><span class="typ">${e.typ}</span><span class="go">OPEN ${ico('ax')}</span>
+  </a>`).join('');
+
+ $('#deckgrid').innerHTML=DECKS.map((p,i)=>`
+  <article class="utile ${p.span}" id="${p.id}" data-reveal style="--d:${i*90}ms">
+    <header class="pc-h mono"><span class="pid">${p.code}</span><span class="tag">${p.tag}</span></header>
+    <h3>${p.title}</h3>
+    <div class="fig">${FIGS[p.fig]()}</div>
+    <p class="desc">${p.desc}</p>
+    <footer class="pc-f mono"><span>${p.meta}</span></footer>
+    <a class="pbtn primary block" href="${p.href}">${ico('screen')}VIEW PRESENTATION</a>
+  </article>`).join('');
+
+ $('#projgrid').innerHTML=PROJECTS.map((p,i)=>`
+  <article class="utile span12" id="${p.id}" data-reveal style="--d:${i*90}ms">
+    <header class="pc-h mono"><span class="pid">${p.code}</span><span class="tag">${p.tag}</span></header>
+    <h3>${p.title}</h3>
+    <div class="fig">${FIGS[p.fig]()}</div>
+    <p class="desc">${p.desc}</p>
+    <footer class="pc-f mono"><span>${p.meta}</span></footer>
+    <div class="pbtnrow">
+      <a class="pbtn primary" href="${p.href}">${ico('screen')}VIEW PRESENTATION</a>
+      <a class="pbtn" href="${p.pdfHref}" target="_blank" rel="noopener">${ico('doc')}VIEW PROJECT PDF</a>
+    </div>
+  </article>`).join('');
+injectIcons();
+
+/* ---------- starfield texture tiles (same generator as portfolio) ---------- */
+function starTile(n,size,rmax){
+  let x=n*13+size;
+  const R=()=>((x=(x*48271)%2147483647)/2147483647);
+  let s='';
+  for(let i=0;i<n;i++)s+=`<circle cx="${(R()*size).toFixed(1)}" cy="${(R()*size).toFixed(1)}" r="${(0.3+R()*rmax).toFixed(2)}" fill="#cfd4db" opacity="${(0.12+R()*0.5).toFixed(2)}"/>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">${s}</svg>`)}")`;
+}
+ $('#sf1').style.backgroundImage=starTile(46,520,1.0);
+ $('#sf2').style.backgroundImage=starTile(16,900,1.6);
+
+/* ---------- reading progress bar ---------- */
+const prog=$('#prog');
+addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.transform=`scaleX(${Math.min(1,scrollY/Math.max(1,h))})`;
+},{passive:true});
+
+/* ---------- scroll reveals ---------- */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}
+}),{threshold:0.12,rootMargin:'0px 0px -5% 0px'});
+ $$('[data-reveal]').forEach(el=>ro.observe(el));
+
+/* ---------- animated key numbers ---------- */
+function countUp(el){
+  if(el._c)return;el._c=1;
+  const t=parseFloat(el.dataset.count);
+  const t0=performance.now(),D=1200;
+  (function f(n){
+    const p=Math.min(1,(n-t0)/D),e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(t*e);
+    if(p<1)requestAnimationFrame(f);
+  })(t0);
+}
+const so=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.querySelectorAll('[data-count]').forEach(countUp);so.unobserve(e.target);}
+}),{threshold:0.3});
+ $$('.stats').forEach(el=>so.observe(el));
+
+/* ---------- toast + copy link ---------- */
+function toast(msg){
+  const t=$('#toast');t.textContent=msg;t.classList.add('on');
+  clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2400);
+}
+ $('#copyLink').addEventListener('click',()=>{
+  const url=location.href;
+  const done=()=>toast('ARCHIVE LINK COPIED — '+url);
+  const legacy=()=>{const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(_){toast('COPY FAILED — '+url);}ta.remove();};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(legacy);}
+  else legacy();
+});
+})();
+</script>
+</body>
+</html>
